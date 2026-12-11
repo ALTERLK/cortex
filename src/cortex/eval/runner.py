@@ -200,7 +200,10 @@ class EvalReport:
         rows = []
         for r in self.results:
             row = asdict(r)
-            row["answer_preview"] = row.pop("generated_answer")[:300]
+            # The preview feeds the dashboard; the full answer is kept for
+            # human grading and error analysis.
+            row["answer"] = row.pop("generated_answer")
+            row["answer_preview"] = row["answer"][:300]
             rows.append(row)
         payload = {"meta": self.meta, "summary": self.summary(), "results": rows}
         path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -220,7 +223,8 @@ class EvalReport:
         results = []
         for row in rows:
             row = dict(row)
-            row["generated_answer"] = row.pop("answer_preview", row.get("generated_answer", ""))
+            preview = row.pop("answer_preview", row.get("generated_answer", ""))
+            row["generated_answer"] = row.pop("answer", None) or preview
             results.append(EvalResult(**{k: v for k, v in row.items() if k in known}))
         return cls(results, meta)
 

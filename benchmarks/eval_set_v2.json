@@ -1,0 +1,4844 @@
+[
+  {
+    "id": "f001",
+    "origin": "v1",
+    "question": "What does using a wildcard \"*\" for allowed origins in CORS prevent you from doing?",
+    "expected_answer": "A wildcard allows all origins but excludes anything involving credentials: cookies, Authorization headers like Bearer tokens, etc. To support credentials you must list the origins explicitly.",
+    "expected_sources": [
+      "fastapi/en/tutorial/cors.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f002",
+    "origin": "v1",
+    "question": "Which three components together define an 'origin' in the context of CORS?",
+    "expected_answer": "The combination of protocol (http/https), domain, and port. Two URLs on localhost with different ports are different origins.",
+    "expected_sources": [
+      "fastapi/en/tutorial/cors.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f003",
+    "origin": "v1",
+    "question": "How do you schedule work to run after returning a response in FastAPI?",
+    "expected_answer": "Declare a parameter of type BackgroundTasks in the path operation function, then call .add_task(func, *args, **kwargs) on it; the task runs after the response is sent.",
+    "expected_sources": [
+      "fastapi/en/tutorial/background-tasks.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f004",
+    "origin": "v1",
+    "question": "What command does the FastAPI tutorial use to launch the development server?",
+    "expected_answer": "fastapi dev main.py — it starts a local dev server with auto-reload (using Uvicorn under the hood).",
+    "expected_sources": [
+      "fastapi/en/tutorial/first-steps.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f005",
+    "origin": "v1",
+    "question": "In FastAPI, what happens to function parameters that are not part of the path?",
+    "expected_answer": "They are automatically interpreted as query parameters (the key=value pairs after ? in the URL).",
+    "expected_sources": [
+      "fastapi/en/tutorial/query-params.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f006",
+    "origin": "v1",
+    "question": "What benefit do you get from declaring a type annotation on a FastAPI path parameter?",
+    "expected_answer": "Automatic request parsing/conversion, data validation with clear errors, editor support, and automatic API documentation.",
+    "expected_sources": [
+      "fastapi/en/tutorial/path-params.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f007",
+    "origin": "v1",
+    "question": "When should a FastAPI path operation be declared with plain def instead of async def?",
+    "expected_answer": "When it calls blocking / third-party libraries that don't support await (e.g. most DB clients). FastAPI runs plain-def operations in an external threadpool so they don't block the event loop.",
+    "expected_sources": [
+      "fastapi/en/async.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f008",
+    "origin": "v1",
+    "question": "How is a dependency declared in FastAPI's dependency injection system?",
+    "expected_answer": "Add a parameter with Depends(some_callable): the callable (function taking the same style of parameters) is executed and its result is injected. Dependencies can themselves have dependencies.",
+    "expected_sources": [
+      "fastapi/en/tutorial/dependencies/index.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f009",
+    "origin": "v1",
+    "question": "What does the tokenUrl parameter of OAuth2PasswordBearer declare?",
+    "expected_answer": "The URL the client should use to send the username/password and obtain the token (it doesn't create that endpoint, just declares where it is).",
+    "expected_sources": [
+      "fastapi/en/tutorial/security/first-steps.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f010",
+    "origin": "v1",
+    "question": "How do you return an HTTP error such as 404 to the client in FastAPI?",
+    "expected_answer": "Raise HTTPException(status_code=404, detail=\"...\") rather than returning it — raising means it also works from inside dependencies or deeper code.",
+    "expected_sources": [
+      "fastapi/en/tutorial/handling-errors.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f011",
+    "origin": "v1",
+    "question": "Why does FastAPI recommend UploadFile over bytes for file uploads?",
+    "expected_answer": "UploadFile uses a spooled file (memory up to a limit, then disk) so large files don't exhaust memory, exposes async read/write methods, and carries metadata like filename and content type.",
+    "expected_sources": [
+      "fastapi/en/tutorial/request-files.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f012",
+    "origin": "v1",
+    "question": "How do you declare a JSON request body in FastAPI?",
+    "expected_answer": "Define a class inheriting from Pydantic's BaseModel with typed attributes and declare it as a function parameter; FastAPI reads, validates and converts the JSON body into that model.",
+    "expected_sources": [
+      "fastapi/en/tutorial/body.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f013",
+    "origin": "v1",
+    "question": "According to the FastAPI Docker guide, when should you run a single Uvicorn process per container versus multiple workers?",
+    "expected_answer": "If a cluster (e.g. Kubernetes) handles replication at the cluster level, run one Uvicorn process per container; on a single server you can use multiple worker processes (e.g. --workers) inside the container.",
+    "expected_sources": [
+      "fastapi/en/deployment/docker.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f014",
+    "origin": "v1",
+    "question": "What are the standalone-installer commands for installing uv?",
+    "expected_answer": "curl -LsSf https://astral.sh/uv/install.sh | sh on macOS/Linux, and a powershell irm ... install.ps1 | iex command on Windows; uv can also be installed via pip or pipx.",
+    "expected_sources": [
+      "uv/getting-started/installation.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f015",
+    "origin": "v1",
+    "question": "How do you clear uv's cache for one specific package only?",
+    "expected_answer": "Run uv cache clean <package-name>, e.g. uv cache clean ruff.",
+    "expected_sources": [
+      "uv/concepts/cache.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f016",
+    "origin": "v1",
+    "question": "How does uv cache Git dependencies?",
+    "expected_answer": "Based on the fully-resolved Git commit hash; uv pip compile pins Git dependencies to a specific commit when writing the resolved set.",
+    "expected_sources": [
+      "uv/concepts/cache.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f017",
+    "origin": "v1",
+    "question": "What is the difference between direct and transitive dependencies in uv's resolution docs?",
+    "expected_answer": "Direct dependencies are those declared by the current project; transitive (indirect) dependencies are those pulled in by the project's dependencies.",
+    "expected_sources": [
+      "uv/concepts/resolution.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f018",
+    "origin": "v1",
+    "question": "Does uv require Python to be installed before it can work?",
+    "expected_answer": "No — uv can automatically download and manage Python versions itself when a required interpreter is missing.",
+    "expected_sources": [
+      "uv/concepts/python-versions.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f019",
+    "origin": "v1",
+    "question": "How can a single-file Python script declare its own dependencies for uv?",
+    "expected_answer": "With inline script metadata — a # /// script ... # /// comment block (managed by uv add --script) listing dependencies; uv run script.py then creates an environment with them on the fly.",
+    "expected_sources": [
+      "uv/guides/scripts.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "f020",
+    "origin": "v1",
+    "question": "What does the uv sync command do to the project environment?",
+    "expected_answer": "It makes the environment exactly match the lockfile: installing missing packages and removing ones not in the lock (unless flags like --inexact are used).",
+    "expected_sources": [
+      "uv/concepts/projects/sync.md"
+    ],
+    "category": "factual"
+  },
+  {
+    "id": "m001",
+    "origin": "v1",
+    "question": "In FastAPI, how does the framework decide whether a function parameter comes from the URL query string or from the request body?",
+    "expected_answer": "Parameters matching path variables come from the path; singular-typed parameters (int, str…) become query parameters; parameters typed as Pydantic models are read from the request body.",
+    "expected_sources": [
+      "fastapi/en/tutorial/query-params.md",
+      "fastapi/en/tutorial/body.md"
+    ],
+    "category": "multihop"
+  },
+  {
+    "id": "m002",
+    "origin": "v1",
+    "question": "How would you start the FastAPI dev server inside a uv-managed project environment?",
+    "expected_answer": "Use uv run to execute inside the project environment: uv run fastapi dev main.py (uv resolves/installs the env, then runs the command).",
+    "expected_sources": [
+      "fastapi/en/tutorial/first-steps.md",
+      "uv/guides/scripts.md"
+    ],
+    "category": "multihop"
+  },
+  {
+    "id": "m003",
+    "origin": "v1",
+    "question": "Why is FastAPI's BackgroundTasks unsuitable for heavy CPU-bound jobs, and what does the documentation suggest instead?",
+    "expected_answer": "BackgroundTasks runs in the same process/event loop as the app, so heavy computation would compete with request handling; the docs suggest bigger tools like Celery for heavy background computation.",
+    "expected_sources": [
+      "fastapi/en/tutorial/background-tasks.md",
+      "fastapi/en/async.md"
+    ],
+    "category": "multihop"
+  },
+  {
+    "id": "m004",
+    "origin": "v1",
+    "question": "How does uv make repeated installs of the same Git dependency reproducible?",
+    "expected_answer": "Resolution pins the Git dependency to a fully-resolved commit hash (recorded in the lock / compiled output), and the cache is keyed by that commit hash, so repeat installs reuse identical code.",
+    "expected_sources": [
+      "uv/concepts/cache.md",
+      "uv/concepts/resolution.md"
+    ],
+    "category": "multihop"
+  },
+  {
+    "id": "m005",
+    "origin": "v1",
+    "question": "After installing uv on a fresh machine with no Python, what happens when you run a project command?",
+    "expected_answer": "uv detects the missing interpreter and automatically downloads a managed Python build, then creates the environment — no separate Python installation step is required.",
+    "expected_sources": [
+      "uv/getting-started/installation.md",
+      "uv/concepts/python-versions.md"
+    ],
+    "category": "multihop"
+  },
+  {
+    "id": "m006",
+    "origin": "v1",
+    "question": "What FastAPI mechanism are its security utilities built on top of?",
+    "expected_answer": "The dependency injection system — security schemes like OAuth2PasswordBearer are used as dependencies (Depends/Security), so they compose like any other dependency.",
+    "expected_sources": [
+      "fastapi/en/tutorial/dependencies/index.md",
+      "fastapi/en/tutorial/security/first-steps.md"
+    ],
+    "category": "multihop"
+  },
+  {
+    "id": "m007",
+    "origin": "v1",
+    "question": "Compare how path parameters and query parameters are validated in FastAPI.",
+    "expected_answer": "Both use type annotations for conversion/validation; path parameters are part of the route and always required, while query parameters can have defaults and be optional. Numeric constraints use Path/Query helpers.",
+    "expected_sources": [
+      "fastapi/en/tutorial/path-params.md",
+      "fastapi/en/tutorial/query-params.md"
+    ],
+    "category": "multihop"
+  },
+  {
+    "id": "m008",
+    "origin": "v1",
+    "question": "What did the 'Attention Is All You Need' paper remove from sequence transduction architectures, and what did it rely on instead?",
+    "expected_answer": "It dispensed with recurrence and convolutions entirely, relying solely on (multi-head, scaled dot-product) self-attention plus feed-forward layers — the Transformer architecture.",
+    "expected_sources": [
+      "papers/attention-is-all-you-need.pdf"
+    ],
+    "category": "multihop"
+  },
+  {
+    "id": "m009",
+    "origin": "v1",
+    "question": "What two components does the original RAG paper combine, and what knowledge source does it retrieve from?",
+    "expected_answer": "A pre-trained parametric seq2seq generator (BART) combined with a non-parametric dense retriever (DPR), retrieving passages from a Wikipedia index.",
+    "expected_sources": [
+      "papers/retrieval-augmented-generation.pdf"
+    ],
+    "category": "multihop"
+  },
+  {
+    "id": "m010",
+    "origin": "v1",
+    "question": "What is the core idea of the ReAct paper?",
+    "expected_answer": "Interleaving reasoning traces (thoughts) with task-specific actions in an LLM: reasoning helps plan and handle exceptions, while actions gather external information, outperforming reasoning-only or acting-only baselines.",
+    "expected_sources": [
+      "papers/react-reasoning-and-acting.pdf"
+    ],
+    "category": "multihop"
+  },
+  {
+    "id": "x001",
+    "origin": "v1",
+    "question": "FastAPI 中查询参数的默认值是怎么设置的？",
+    "expected_answer": "在函数参数上直接给默认值，例如 def read_items(skip: int = 0, limit: int = 10)，带默认值的查询参数是可选的。",
+    "expected_sources": [
+      "fastapi/en/tutorial/query-params.md",
+      "fastapi/zh/tutorial/query-params.md"
+    ],
+    "category": "crosslingual"
+  },
+  {
+    "id": "x002",
+    "origin": "v1",
+    "question": "FastAPI 怎么处理浏览器跨域请求？",
+    "expected_answer": "使用 CORSMiddleware：导入后用 app.add_middleware(CORSMiddleware, allow_origins=[...], allow_credentials=..., allow_methods=..., allow_headers=...) 配置允许的源。",
+    "expected_sources": [
+      "fastapi/en/tutorial/cors.md",
+      "fastapi/zh/tutorial/cors.md"
+    ],
+    "category": "crosslingual"
+  },
+  {
+    "id": "x003",
+    "origin": "v1",
+    "question": "在 FastAPI 里如何向客户端返回自定义的 HTTP 错误？",
+    "expected_answer": "抛出 HTTPException（如 raise HTTPException(status_code=404, detail=\"Item not found\")），也可以注册自定义异常处理器。",
+    "expected_sources": [
+      "fastapi/en/tutorial/handling-errors.md",
+      "fastapi/zh/tutorial/handling-errors.md"
+    ],
+    "category": "crosslingual"
+  },
+  {
+    "id": "x004",
+    "origin": "v1",
+    "question": "FastAPI 的后台任务功能怎么使用？",
+    "expected_answer": "在路径操作函数中声明 BackgroundTasks 类型的参数，调用它的 add_task(函数, 参数) 方法；任务会在响应发送后执行。",
+    "expected_sources": [
+      "fastapi/en/tutorial/background-tasks.md",
+      "fastapi/zh/tutorial/background-tasks.md"
+    ],
+    "category": "crosslingual"
+  },
+  {
+    "id": "x005",
+    "origin": "v1",
+    "question": "什么时候应该用 async def 定义路径操作函数，什么时候用普通 def？",
+    "expected_answer": "代码里需要 await（使用支持异步的库）时用 async def；调用不支持 await 的阻塞库时用普通 def，FastAPI 会把它放进线程池执行。",
+    "expected_sources": [
+      "fastapi/en/async.md",
+      "fastapi/zh/async.md"
+    ],
+    "category": "crosslingual"
+  },
+  {
+    "id": "x006",
+    "origin": "v1",
+    "question": "FastAPI 如何接收用户上传的文件？",
+    "expected_answer": "用 File 和 UploadFile：参数声明为 UploadFile 类型（推荐），它基于 spooled 文件、支持异步读取并带有文件名等元数据；需要安装 python-multipart。",
+    "expected_sources": [
+      "fastapi/en/tutorial/request-files.md",
+      "fastapi/zh/tutorial/request-files.md"
+    ],
+    "category": "crosslingual"
+  },
+  {
+    "id": "x007",
+    "origin": "v1",
+    "question": "FastAPI 的依赖注入系统是干什么用的？",
+    "expected_answer": "用 Depends 声明共享逻辑（数据库会话、认证、公共参数等），FastAPI 自动解析并注入结果，依赖还可以嵌套，便于复用和测试。",
+    "expected_sources": [
+      "fastapi/en/tutorial/dependencies/index.md",
+      "fastapi/zh/tutorial/dependencies/index.md"
+    ],
+    "category": "crosslingual"
+  },
+  {
+    "id": "x008",
+    "origin": "v1",
+    "question": "如何在 FastAPI 中声明并校验 JSON 请求体？",
+    "expected_answer": "定义继承 Pydantic BaseModel 的类并作为函数参数，FastAPI 自动读取 JSON、做类型校验并生成文档。",
+    "expected_sources": [
+      "fastapi/en/tutorial/body.md",
+      "fastapi/zh/tutorial/body.md"
+    ],
+    "category": "crosslingual"
+  },
+  {
+    "id": "x009",
+    "origin": "v1",
+    "question": "写好第一个 FastAPI 应用后，用什么命令把它跑起来？",
+    "expected_answer": "fastapi dev main.py，开发模式自动重载，默认地址 http://127.0.0.1:8000。",
+    "expected_sources": [
+      "fastapi/en/tutorial/first-steps.md",
+      "fastapi/zh/tutorial/first-steps.md"
+    ],
+    "category": "crosslingual"
+  },
+  {
+    "id": "x010",
+    "origin": "v1",
+    "question": "FastAPI 路径参数的类型标注有什么作用？",
+    "expected_answer": "提供自动类型转换和数据校验（出错时返回清晰的错误信息）、编辑器支持以及自动生成 API 文档。",
+    "expected_sources": [
+      "fastapi/en/tutorial/path-params.md",
+      "fastapi/zh/tutorial/path-params.md"
+    ],
+    "category": "crosslingual"
+  },
+  {
+    "id": "u001",
+    "origin": "v1",
+    "question": "它是在响应返回之前还是之后执行？",
+    "expected_answer": "之后 — BackgroundTasks 注册的任务在响应发送给客户端之后才运行，所以客户端不用等待任务完成。",
+    "expected_sources": [
+      "fastapi/en/tutorial/background-tasks.md",
+      "fastapi/zh/tutorial/background-tasks.md"
+    ],
+    "category": "followup",
+    "history": [
+      {
+        "role": "user",
+        "content": "FastAPI 的后台任务怎么用？"
+      },
+      {
+        "role": "assistant",
+        "content": "在路径操作函数中声明一个 BackgroundTasks 类型的参数，然后调用它的 add_task() 方法注册任务函数和参数。"
+      }
+    ]
+  },
+  {
+    "id": "u002",
+    "origin": "v1",
+    "question": "那怎么只针对某一个包做这件事？",
+    "expected_answer": "uv cache clean <package-name>，例如 uv cache clean ruff，只清除该包的缓存。",
+    "expected_sources": [
+      "uv/concepts/cache.md"
+    ],
+    "category": "followup",
+    "history": [
+      {
+        "role": "user",
+        "content": "uv 的缓存怎么清空？"
+      },
+      {
+        "role": "assistant",
+        "content": "运行 uv cache clean 可以清空整个 uv 缓存。"
+      }
+    ]
+  },
+  {
+    "id": "u003",
+    "origin": "v1",
+    "question": "用通配符的方式有什么限制？",
+    "expected_answer": "通配符 \"*\" 允许所有源，但不允许携带凭据的请求：Cookie、Authorization 头（如 Bearer token）等都不行，要支持凭据必须显式列出允许的源。",
+    "expected_sources": [
+      "fastapi/en/tutorial/cors.md",
+      "fastapi/zh/tutorial/cors.md"
+    ],
+    "category": "followup",
+    "history": [
+      {
+        "role": "user",
+        "content": "FastAPI 怎么配置允许的跨域来源？"
+      },
+      {
+        "role": "assistant",
+        "content": "用 CORSMiddleware 的 allow_origins 参数传入允许的源列表，也可以用通配符 \"*\" 允许所有源。"
+      }
+    ]
+  },
+  {
+    "id": "u004",
+    "origin": "v1",
+    "question": "它比直接用 bytes 接收好在哪里？",
+    "expected_answer": "UploadFile 用 spooled 文件（超过内存阈值落盘）不会撑爆内存，提供异步 read/seek 等方法，还带 filename、content_type 等元数据。",
+    "expected_sources": [
+      "fastapi/en/tutorial/request-files.md",
+      "fastapi/zh/tutorial/request-files.md"
+    ],
+    "category": "followup",
+    "history": [
+      {
+        "role": "user",
+        "content": "FastAPI 上传文件用什么类型？"
+      },
+      {
+        "role": "assistant",
+        "content": "推荐把参数声明为 UploadFile 类型来接收上传的文件。"
+      }
+    ]
+  },
+  {
+    "id": "u005",
+    "origin": "v1",
+    "question": "如果机器上没装它会怎么样？",
+    "expected_answer": "uv 会自动下载并管理所需的 Python 版本，不需要事先单独安装 Python。",
+    "expected_sources": [
+      "uv/concepts/python-versions.md"
+    ],
+    "category": "followup",
+    "history": [
+      {
+        "role": "user",
+        "content": "uv 运行项目需要什么版本的 Python？"
+      },
+      {
+        "role": "assistant",
+        "content": "uv 会根据项目要求（如 requires-python）选择合适的 Python 解释器。"
+      }
+    ]
+  },
+  {
+    "id": "n001",
+    "origin": "v1",
+    "question": "Django 的 ORM 怎么定义数据模型？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "category": "unanswerable",
+    "answerable": false
+  },
+  {
+    "id": "n002",
+    "origin": "v1",
+    "question": "Kubernetes 里 Pod 和 Deployment 有什么区别？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "category": "unanswerable",
+    "answerable": false
+  },
+  {
+    "id": "n003",
+    "origin": "v1",
+    "question": "PyTorch 的 autograd 是怎么实现反向传播的？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "category": "unanswerable",
+    "answerable": false
+  },
+  {
+    "id": "n004",
+    "origin": "v1",
+    "question": "React 的 useState 钩子怎么用？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "category": "unanswerable",
+    "answerable": false
+  },
+  {
+    "id": "n005",
+    "origin": "v1",
+    "question": "Rust 的所有权机制是怎么保证内存安全的？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "category": "unanswerable",
+    "answerable": false
+  },
+  {
+    "id": "f021",
+    "origin": "v2",
+    "category": "factual",
+    "question": "Where is `Field` imported from when you add validation to Pydantic model attributes in a FastAPI app?",
+    "expected_answer": "From `pydantic`, not from `fastapi` — unlike `Query`, `Path` and `Body`, which are imported from `fastapi`.",
+    "expected_sources": [
+      "fastapi/en/tutorial/body-fields.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/body-fields.md",
+        "quote": "Notice that `Field` is imported directly from `pydantic`, not from `fastapi`",
+        "section": "Body - Fields > Import `Field`"
+      }
+    ]
+  },
+  {
+    "id": "f022",
+    "origin": "v2",
+    "category": "factual",
+    "question": "Which Pydantic option does the FastAPI tutorial use to implement partial updates with PATCH?",
+    "expected_answer": "`exclude_unset=True` in the model's `.model_dump()`, e.g. `item.model_dump(exclude_unset=True)`, which produces a dict with only the fields that were actually set, so defaults do not overwrite stored values.",
+    "expected_sources": [
+      "fastapi/en/tutorial/body-updates.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/body-updates.md",
+        "quote": "Like `item.model_dump(exclude_unset=True)`.",
+        "section": "Body - Updates > Partial updates with `PATCH` > Using Pydantic's `exclude_unset` parameter"
+      }
+    ]
+  },
+  {
+    "id": "f023",
+    "origin": "v2",
+    "category": "factual",
+    "question": "Does FastAPI's `jsonable_encoder` return a JSON string?",
+    "expected_answer": "No. It returns a standard Python data structure (e.g. a dict) whose values are all JSON-compatible — for example a Pydantic model becomes a dict and a datetime becomes an ISO-format str. The result can then be passed to json.dumps().",
+    "expected_sources": [
+      "fastapi/en/tutorial/encoder.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/encoder.md",
+        "quote": "It doesn't return a large `str` containing the data in JSON format (as a string).",
+        "section": "JSON Compatible Encoder > Using the `jsonable_encoder`"
+      }
+    ]
+  },
+  {
+    "id": "f024",
+    "origin": "v2",
+    "category": "factual",
+    "question": "How is a `datetime.timedelta` value represented in FastAPI requests and responses?",
+    "expected_answer": "As a float of total seconds (Pydantic can also represent it with ISO 8601 time-diff encoding).",
+    "expected_sources": [
+      "fastapi/en/tutorial/extra-data-types.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/extra-data-types.md",
+        "quote": "In requests and responses will be represented as a `float` of total seconds.",
+        "section": "Extra Data Types > Other data types"
+      }
+    ]
+  },
+  {
+    "id": "f025",
+    "origin": "v2",
+    "category": "factual",
+    "question": "Which FastAPI application metadata field requires OpenAPI 3.1.0 and FastAPI 0.99.0 or later?",
+    "expected_answer": "`summary` — a short summary of the API.",
+    "expected_sources": [
+      "fastapi/en/tutorial/metadata.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/metadata.md",
+        "quote": "A short summary of the API. <small>Available since OpenAPI 3.1.0, FastAPI 0.99.0.</small>",
+        "section": "Metadata and Docs URLs > Metadata for API"
+      }
+    ]
+  },
+  {
+    "id": "f026",
+    "origin": "v2",
+    "category": "factual",
+    "question": "If a FastAPI model declares `tags: set[str]` and a request contains duplicate tags, what happens?",
+    "expected_answer": "The duplicates are removed: the data is converted to a set of unique items, it is output as unique items, and it is documented accordingly.",
+    "expected_sources": [
+      "fastapi/en/tutorial/body-nested-models.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/body-nested-models.md",
+        "quote": "With this, even if you receive a request with duplicate data, it will be converted to a set of unique items.",
+        "section": "Body - Nested Models > Set types"
+      }
+    ]
+  },
+  {
+    "id": "x011",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "为什么在 FastAPI 的 /docs 页面里点 Execute 测试 Cookie 参数，总是像没填值一样报错？",
+    "expected_answer": "因为文档界面是用 JavaScript 发请求的，而浏览器不允许 JavaScript 随意操作 Cookie，所以填了值 Cookie 也不会被发送，看到的就是没填值时的错误。",
+    "expected_sources": [
+      "fastapi/en/tutorial/cookie-params.md",
+      "fastapi/zh/tutorial/cookie-params.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/cookie-params.md",
+        "quote": "because the docs UI works with **JavaScript**, the cookies won't be sent",
+        "section": "Cookie Parameters > Declare `Cookie` parameters"
+      }
+    ]
+  },
+  {
+    "id": "x012",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "FastAPI 的 Header 参数会把参数名里的下划线怎么处理？怎么关闭这个行为？",
+    "expected_answer": "默认会把下划线 _ 转成连字符 -（例如 user_agent 对应 User-Agent 请求头，且请求头不区分大小写）；把 Header 的 convert_underscores 参数设为 False 可以关闭。",
+    "expected_sources": [
+      "fastapi/en/tutorial/header-params.md",
+      "fastapi/zh/tutorial/header-params.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/header-params.md",
+        "quote": "So, by default, `Header` will convert the parameter names characters from underscore (`_`) to hyphen (`-`) to extract and document the headers.",
+        "section": "Header Parameters > Automatic conversion"
+      },
+      {
+        "source": "fastapi/en/tutorial/header-params.md",
+        "quote": "set the parameter `convert_underscores` of `Header` to `False`",
+        "section": "Header Parameters > Automatic conversion"
+      }
+    ]
+  },
+  {
+    "id": "x013",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "FastAPI 里，后台任务是在中间件之前还是之后运行？",
+    "expected_answer": "之后。后台任务会在所有中间件执行完之后才运行；带 yield 的依赖的退出代码也在中间件之后运行。",
+    "expected_sources": [
+      "fastapi/en/tutorial/middleware.md",
+      "fastapi/zh/tutorial/middleware.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/middleware.md",
+        "quote": "they will run *after* all the middleware.",
+        "section": "Middleware"
+      }
+    ]
+  },
+  {
+    "id": "x014",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "FastAPI 一个路径操作同时声明了 item 和 user 两个 Pydantic 模型参数时，请求体 JSON 应该长什么样？",
+    "expected_answer": "FastAPI 会用参数名作为请求体里的键，期望的 JSON 形如 {\"item\": {...}, \"user\": {...}}，每个键下面是对应模型的数据。",
+    "expected_sources": [
+      "fastapi/en/tutorial/body-multiple-params.md",
+      "fastapi/zh/tutorial/body-multiple-params.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/body-multiple-params.md",
+        "quote": "So, it will then use the parameter names as keys (field names) in the body",
+        "section": "Body - Multiple Parameters > Multiple body parameters"
+      }
+    ]
+  },
+  {
+    "id": "x015",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "FastAPI 调试教程里为什么要把 uvicorn.run 写在 if __name__ == \"__main__\" 下面？",
+    "expected_answer": "这样直接运行文件（python myapp.py）时会启动服务器，而被别的文件 import 时不会执行；因为服务器是在代码里直接启动的，就可以直接用编辑器的调试器运行这个程序。",
+    "expected_sources": [
+      "fastapi/en/tutorial/debugging.md",
+      "fastapi/zh/tutorial/debugging.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/debugging.md",
+        "quote": "but is not called when another file imports it, like in:",
+        "section": "Debugging > Call `uvicorn` > About `__name__ == \"__main__\"`"
+      },
+      {
+        "source": "fastapi/en/tutorial/debugging.md",
+        "quote": "Because you are running the Uvicorn server directly from your code, you can call your Python program (your FastAPI application) directly from the debugger.",
+        "section": "Debugging > Run your code with your debugger"
+      }
+    ]
+  },
+  {
+    "id": "u006",
+    "origin": "v2",
+    "category": "followup",
+    "question": "And what goes wrong if I use PUT for that instead?",
+    "expected_answer": "PUT replaces the stored data. If the body omits an attribute that is already stored (e.g. tax 20.2), the input model fills in its default value (tax 10.5) and that default is saved, silently overwriting the stored value.",
+    "expected_sources": [
+      "fastapi/en/tutorial/body-updates.md",
+      "fastapi/zh/tutorial/body-updates.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/body-updates.md",
+        "quote": "the input model would take the default value of `\"tax\": 10.5`.",
+        "section": "Body - Updates > Update replacing with `PUT` > Warning about replacing"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "How do I partially update an item in FastAPI?"
+      },
+      {
+        "role": "assistant",
+        "content": "Use PATCH, and dump the input with item.model_dump(exclude_unset=True) so that only the fields the client actually sent are applied to the stored item."
+      }
+    ]
+  },
+  {
+    "id": "u007",
+    "origin": "v2",
+    "category": "followup",
+    "question": "为什么一定要用它？直接写成普通参数不行吗？",
+    "expected_answer": "不行。不用 Header 声明的话，这个参数会被当成查询参数来解析。",
+    "expected_sources": [
+      "fastapi/en/tutorial/header-params.md",
+      "fastapi/zh/tutorial/header-params.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/header-params.md",
+        "quote": "To declare headers, you need to use `Header`, because otherwise the parameters would be interpreted as query parameters.",
+        "section": "Header Parameters > Declare `Header` parameters"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "FastAPI 怎么声明请求头参数？"
+      },
+      {
+        "role": "assistant",
+        "content": "从 fastapi 导入 Header，然后像 Query 一样声明参数，例如 user_agent: str | None = Header(default=None)。"
+      }
+    ]
+  },
+  {
+    "id": "u008",
+    "origin": "v2",
+    "category": "followup",
+    "question": "What does it do with a datetime field?",
+    "expected_answer": "It converts the datetime to a str in ISO 8601 format (and the Pydantic model itself to a dict), because a JSON-only store cannot hold datetime objects.",
+    "expected_sources": [
+      "fastapi/en/tutorial/encoder.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/encoder.md",
+        "quote": "In this example, it would convert the Pydantic model to a `dict`, and the `datetime` to a `str`.",
+        "section": "JSON Compatible Encoder > Using the `jsonable_encoder`"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "What is jsonable_encoder for in FastAPI?"
+      },
+      {
+        "role": "assistant",
+        "content": "It converts objects such as Pydantic models into JSON-compatible data, for example before storing them in a database that only accepts JSON."
+      }
+    ]
+  },
+  {
+    "id": "u009",
+    "origin": "v2",
+    "category": "followup",
+    "question": "我在里面加了自定义响应头，但浏览器里的前端读不到，怎么办？",
+    "expected_answer": "需要把这些自定义响应头加到 CORS 配置里，用 CORSMiddleware 的 expose_headers 参数暴露出来，浏览器端才能看到。自定义私有头可以用 X- 前缀。",
+    "expected_sources": [
+      "fastapi/en/tutorial/middleware.md",
+      "fastapi/zh/tutorial/middleware.md",
+      "fastapi/en/tutorial/cors.md",
+      "fastapi/zh/tutorial/cors.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/middleware.md",
+        "quote": "But if you have custom headers that you want a client in a browser to be able to see, you need to add them to your CORS configurations",
+        "section": "Middleware > Create a middleware"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "FastAPI 怎么写一个中间件？"
+      },
+      {
+        "role": "assistant",
+        "content": "在函数上加 @app.middleware(\"http\") 装饰器，函数接收 request 和 call_next 两个参数，调用 call_next(request) 拿到响应后可以再修改它。"
+      }
+    ]
+  },
+  {
+    "id": "m011",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "In FastAPI, what happens if you declare a cookie or a header parameter without using `Cookie` or `Header`, and what extra conversion does only `Header` perform?",
+    "expected_answer": "Without `Cookie`/`Header` the parameter is interpreted as a query parameter. Only `Header` adds automatic conversion of underscores to hyphens in the parameter name (disable with convert_underscores=False); `Cookie` has no such conversion.",
+    "expected_sources": [
+      "fastapi/en/tutorial/cookie-params.md",
+      "fastapi/en/tutorial/header-params.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/cookie-params.md",
+        "quote": "To declare cookies, you need to use `Cookie`, because otherwise the parameters would be interpreted as query parameters.",
+        "section": "Cookie Parameters > Declare `Cookie` parameters"
+      },
+      {
+        "source": "fastapi/en/tutorial/header-params.md",
+        "quote": "`Header` has a little extra functionality on top of what `Path`, `Query` and `Cookie` provide.",
+        "section": "Header Parameters > Automatic conversion"
+      }
+    ]
+  },
+  {
+    "id": "m012",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "In FastAPI's PUT update example, why is the incoming item passed through `jsonable_encoder` before it is stored, and what is the risk of sending a PUT body that omits a field?",
+    "expected_answer": "jsonable_encoder turns the Pydantic model into JSON-compatible data (a dict, with datetime converted to an ISO str) so it can be stored in a JSON-only store. PUT replaces the stored data, so an omitted field takes the input model's default value and overwrites what was stored.",
+    "expected_sources": [
+      "fastapi/en/tutorial/body-updates.md",
+      "fastapi/en/tutorial/encoder.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/body-updates.md",
+        "quote": "You can use the `jsonable_encoder` to convert the input data to data that can be stored as JSON",
+        "section": "Body - Updates > Update replacing with `PUT`"
+      },
+      {
+        "source": "fastapi/en/tutorial/encoder.md",
+        "quote": "It receives an object, like a Pydantic model, and returns a JSON compatible version:",
+        "section": "JSON Compatible Encoder > Using the `jsonable_encoder`"
+      },
+      {
+        "source": "fastapi/en/tutorial/body-updates.md",
+        "quote": "`PUT` is used to receive data that should replace the existing data.",
+        "section": "Body - Updates > Update replacing with `PUT`"
+      }
+    ]
+  },
+  {
+    "id": "f027",
+    "origin": "v2",
+    "category": "factual",
+    "question": "If you give a FastAPI path parameter a default value of None, does it become optional?",
+    "expected_answer": "No. A path parameter is always required because it is part of the path; declaring None or another default does not change that.",
+    "expected_sources": [
+      "fastapi/en/tutorial/path-params-numeric-validations.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/path-params-numeric-validations.md",
+        "quote": "A path parameter is always required as it has to be part of the path.",
+        "section": "Path Parameters and Numeric Validations > Declare metadata"
+      }
+    ]
+  },
+  {
+    "id": "f028",
+    "origin": "v2",
+    "category": "factual",
+    "question": "What does FastAPI do when a path operation returns data that does not match its declared return type, for example with a required field missing?",
+    "expected_answer": "It treats it as a bug in the app code and returns a server error instead of sending incorrect data, so clients can rely on the declared shape.",
+    "expected_sources": [
+      "fastapi/en/tutorial/response-model.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/response-model.md",
+        "quote": "it will return a server error instead of returning incorrect data.",
+        "section": "Response Model - Return Type"
+      }
+    ]
+  },
+  {
+    "id": "f029",
+    "origin": "v2",
+    "category": "factual",
+    "question": "For request examples in FastAPI 0.99.0 and later, should you use the `example` keyword or `examples`?",
+    "expected_answer": "`examples`. OpenAPI 3.1.0 (used since FastAPI 0.99.0) supports `examples`, which is part of the JSON Schema standard; the single `example` keyword is still supported but deprecated, so you are encouraged to migrate to `examples`.",
+    "expected_sources": [
+      "fastapi/en/tutorial/schema-extra-example.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/schema-extra-example.md",
+        "quote": "So you are encouraged to migrate `example` to `examples`.",
+        "section": "Declare Request Example Data > Extra JSON Schema data in Pydantic models"
+      }
+    ]
+  },
+  {
+    "id": "f030",
+    "origin": "v2",
+    "category": "factual",
+    "question": "How is mounting a `StaticFiles` app in FastAPI different from including an `APIRouter`?",
+    "expected_answer": "A mounted application is completely independent: it handles all sub-paths under its mount path, and the main app's OpenAPI schema and docs do not include anything from it. An APIRouter's routes are part of the main app.",
+    "expected_sources": [
+      "fastapi/en/tutorial/static-files.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/static-files.md",
+        "quote": "This is different from using an `APIRouter` as a mounted application is completely independent.",
+        "section": "Static Files > Use `StaticFiles` > What is \"Mounting\""
+      }
+    ]
+  },
+  {
+    "id": "f031",
+    "origin": "v2",
+    "category": "factual",
+    "question": "Which package must be installed before a FastAPI app can receive HTML form data?",
+    "expected_answer": "`python-multipart` (e.g. pip install python-multipart).",
+    "expected_sources": [
+      "fastapi/en/tutorial/request-forms.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/request-forms.md",
+        "quote": "To use forms, first install [`python-multipart`]",
+        "section": "Form Data"
+      }
+    ]
+  },
+  {
+    "id": "f032",
+    "origin": "v2",
+    "category": "factual",
+    "question": "In which FastAPI version was Server-Sent Events support added, and which response class do you set to use it?",
+    "expected_answer": "FastAPI 0.135.0. You yield items from the path operation function and set response_class=EventSourceResponse, imported from fastapi.sse.",
+    "expected_sources": [
+      "fastapi/en/tutorial/server-sent-events.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/server-sent-events.md",
+        "quote": "Added in FastAPI 0.135.0.",
+        "section": "Server-Sent Events (SSE)"
+      },
+      {
+        "source": "fastapi/en/tutorial/server-sent-events.md",
+        "quote": "set `response_class=EventSourceResponse`.",
+        "section": "Server-Sent Events (SSE) > Stream SSE with FastAPI"
+      }
+    ]
+  },
+  {
+    "id": "f033",
+    "origin": "v2",
+    "category": "factual",
+    "question": "Why does FastAPI's SQL tutorial create the SQLite engine with `check_same_thread=False`?",
+    "expected_answer": "Because one request can use more than one thread (for example in dependencies), so FastAPI must be able to use the same SQLite database from different threads. The code still uses a single session per request.",
+    "expected_sources": [
+      "fastapi/en/tutorial/sql-databases.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/sql-databases.md",
+        "quote": "Using `check_same_thread=False` allows FastAPI to use the same SQLite database in different threads.",
+        "section": "SQL (Relational) Databases > Create the App with a Single Model > Create an Engine"
+      }
+    ]
+  },
+  {
+    "id": "x016",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "FastAPI 里设置响应状态码的 status_code，是写在路径操作函数的参数里，还是写在装饰器里？",
+    "expected_answer": "写在装饰器方法（@app.get、@app.post 等）的参数里，不是路径操作函数的参数。它接收数字状态码，也可以接收 IntEnum，例如 Python 的 http.HTTPStatus。",
+    "expected_sources": [
+      "fastapi/en/tutorial/response-status-code.md",
+      "fastapi/zh/tutorial/response-status-code.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/response-status-code.md",
+        "quote": "Notice that `status_code` is a parameter of the \"decorator\" method (`get`, `post`, etc). Not of your *path operation function*, like all the parameters and body.",
+        "section": "Response Status Code"
+      },
+      {
+        "source": "fastapi/en/tutorial/response-status-code.md",
+        "quote": "`status_code` can alternatively also receive an `IntEnum`",
+        "section": "Response Status Code"
+      }
+    ]
+  },
+  {
+    "id": "x017",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "用 FastAPI 的 TestClient 写测试时，测试函数要写成 async def 吗？",
+    "expected_answer": "不需要。测试函数是普通的 def，调用 client 也是普通调用、不用 await，这样可以直接用 pytest。使用前需要先安装 httpx。",
+    "expected_sources": [
+      "fastapi/en/tutorial/testing.md",
+      "fastapi/zh/tutorial/testing.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/testing.md",
+        "quote": "Notice that the testing functions are normal `def`, not `async def`.",
+        "section": "Testing > Using `TestClient`"
+      },
+      {
+        "source": "fastapi/en/tutorial/testing.md",
+        "quote": "To use `TestClient`, first install [`httpx`]",
+        "section": "Testing > Using `TestClient`"
+      }
+    ]
+  },
+  {
+    "id": "x018",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "FastAPI 里相当于 Flask Blueprints 的组件是什么？",
+    "expected_answer": "APIRouter。大型应用可以在各个模块里用 APIRouter 定义路径操作，再在主应用里引入。",
+    "expected_sources": [
+      "fastapi/en/tutorial/bigger-applications.md",
+      "fastapi/zh/tutorial/bigger-applications.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/bigger-applications.md",
+        "quote": "If you come from Flask, this would be the equivalent of Flask's Blueprints.",
+        "section": "Bigger Applications - Multiple Files"
+      },
+      {
+        "source": "fastapi/en/tutorial/bigger-applications.md",
+        "quote": "You can create the *path operations* for that module using `APIRouter`.",
+        "section": "Bigger Applications - Multiple Files > `APIRouter`"
+      }
+    ]
+  },
+  {
+    "id": "x019",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "FastAPI 官方的 SQL 数据库教程用的是哪个库？它基于什么构建？",
+    "expected_answer": "用的是 SQLModel，它基于 SQLAlchemy 和 Pydantic 构建，由 FastAPI 的同一位作者开发。教程示例使用 SQLite，但也可以用 SQLAlchemy 支持的其他数据库，如 PostgreSQL、MySQL。",
+    "expected_sources": [
+      "fastapi/en/tutorial/sql-databases.md",
+      "fastapi/zh/tutorial/sql-databases.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/sql-databases.md",
+        "quote": "**SQLModel** is built on top of [SQLAlchemy](https://www.sqlalchemy.org/) and Pydantic.",
+        "section": "SQL (Relational) Databases"
+      }
+    ]
+  },
+  {
+    "id": "x020",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "FastAPI 的 JSON Lines 流式响应用的是什么 Content-Type？这个功能是哪个版本加的？",
+    "expected_answer": "Content-Type 是 application/jsonl（而不是 application/json），每行一个 JSON 对象；在 FastAPI 0.134.0 中加入。",
+    "expected_sources": [
+      "fastapi/en/tutorial/stream-json-lines.md",
+      "fastapi/zh/tutorial/stream-json-lines.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/stream-json-lines.md",
+        "quote": "A response would have a content type of `application/jsonl` (instead of `application/json`)",
+        "section": "Stream JSON Lines > JSON Lines"
+      },
+      {
+        "source": "fastapi/en/tutorial/stream-json-lines.md",
+        "quote": "Added in FastAPI 0.134.0.",
+        "section": "Stream JSON Lines"
+      }
+    ]
+  },
+  {
+    "id": "u010",
+    "origin": "v2",
+    "category": "followup",
+    "question": "Why can't I just declare them as plain str parameters?",
+    "expected_answer": "Without `Form`, FastAPI would interpret those parameters as query parameters or JSON body parameters, not as form fields.",
+    "expected_sources": [
+      "fastapi/en/tutorial/request-forms.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/request-forms.md",
+        "quote": "To declare form bodies, you need to use `Form` explicitly, because without it the parameters would be interpreted as query parameters or body (JSON) parameters.",
+        "section": "Form Data > Define `Form` parameters"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "How do I accept form fields such as username and password in FastAPI?"
+      },
+      {
+        "role": "assistant",
+        "content": "Install python-multipart, import Form from fastapi, and declare the parameters with it, e.g. username: Annotated[str, Form()]."
+      }
+    ]
+  },
+  {
+    "id": "u011",
+    "origin": "v2",
+    "category": "followup",
+    "question": "那每次 yield 出来的对象是怎么发给客户端的？",
+    "expected_answer": "每个 yield 出来的项都会被编码成 JSON，放在一个 SSE 事件的 data: 字段里发送给客户端。",
+    "expected_sources": [
+      "fastapi/en/tutorial/server-sent-events.md",
+      "fastapi/zh/tutorial/server-sent-events.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/server-sent-events.md",
+        "quote": "Each yielded item is encoded as JSON and sent in the `data:` field of an SSE event.",
+        "section": "Server-Sent Events (SSE) > Stream SSE with FastAPI"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "FastAPI 怎么做 SSE 流式输出？"
+      },
+      {
+        "role": "assistant",
+        "content": "从 fastapi.sse 导入 EventSourceResponse，在路径操作函数里用 yield 逐个产出数据，并设置 response_class=EventSourceResponse。"
+      }
+    ]
+  },
+  {
+    "id": "u012",
+    "origin": "v2",
+    "category": "followup",
+    "question": "Why does that matter for security?",
+    "expected_answer": "Because FastAPI limits and filters the output data to what the return type defines, so extra data (for example a password field on the returned object) is not sent to the client.",
+    "expected_sources": [
+      "fastapi/en/tutorial/response-model.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/response-model.md",
+        "quote": "It will **limit and filter** the output data to what is defined in the return type.",
+        "section": "Response Model - Return Type"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "What does a return type annotation do on a FastAPI path operation?"
+      },
+      {
+        "role": "assistant",
+        "content": "FastAPI uses it to validate the returned data, add a JSON Schema for the response to OpenAPI, and serialize the data with Pydantic."
+      }
+    ]
+  },
+  {
+    "id": "u013",
+    "origin": "v2",
+    "category": "followup",
+    "question": "这里面三个 static 分别是什么意思？",
+    "expected_answer": "第一个 \"/static\" 是这个子应用挂载的子路径，所有以 /static 开头的路径都由它处理；directory=\"static\" 是存放静态文件的目录名；name=\"static\" 是给它起的名字，供 FastAPI 内部使用。三者都可以按需改成别的值。",
+    "expected_sources": [
+      "fastapi/en/tutorial/static-files.md",
+      "fastapi/zh/tutorial/static-files.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/static-files.md",
+        "quote": "The first `\"/static\"` refers to the sub-path this \"sub-application\" will be \"mounted\" on.",
+        "section": "Static Files > Details"
+      },
+      {
+        "source": "fastapi/en/tutorial/static-files.md",
+        "quote": "The `directory=\"static\"` refers to the name of the directory that contains your static files.",
+        "section": "Static Files > Details"
+      },
+      {
+        "source": "fastapi/en/tutorial/static-files.md",
+        "quote": "The `name=\"static\"` gives it a name that can be used internally by **FastAPI**.",
+        "section": "Static Files > Details"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "FastAPI 怎么提供静态文件？"
+      },
+      {
+        "role": "assistant",
+        "content": "导入 StaticFiles，然后 app.mount(\"/static\", StaticFiles(directory=\"static\"), name=\"static\")。"
+      }
+    ]
+  },
+  {
+    "id": "m013",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "In FastAPI, how do you make sure a user's password never appears in an API response, even though the input model contains it?",
+    "expected_answer": "Use separate models: an input model with the password and an output model without it, and declare the output model as the response model / return type. FastAPI filters the returned data to the declared output model, so the password is dropped even if the returned object contains it. (The database model would store a hashed password, never plaintext.)",
+    "expected_sources": [
+      "fastapi/en/tutorial/extra-models.md",
+      "fastapi/en/tutorial/response-model.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/extra-models.md",
+        "quote": "The **output model** should not have a password.",
+        "section": "Extra Models"
+      },
+      {
+        "source": "fastapi/en/tutorial/response-model.md",
+        "quote": "It will **limit and filter** the output data to what is defined in the return type.",
+        "section": "Response Model - Return Type"
+      }
+    ]
+  },
+  {
+    "id": "m014",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "FastAPI offers both JSON Lines streaming and Server-Sent Events. How do the two differ in format and browser support?",
+    "expected_answer": "JSON Lines sends one JSON object per line with content type application/jsonl. SSE uses the text/event-stream format, where each event is a text block with fields like data, event, id and retry; browsers support it natively through the EventSource API. In FastAPI's SSE each yielded item is JSON-encoded into the data: field.",
+    "expected_sources": [
+      "fastapi/en/tutorial/stream-json-lines.md",
+      "fastapi/en/tutorial/server-sent-events.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/stream-json-lines.md",
+        "quote": "which is a format where you send one JSON object per line.",
+        "section": "Stream JSON Lines > JSON Lines"
+      },
+      {
+        "source": "fastapi/en/tutorial/server-sent-events.md",
+        "quote": "but uses the `text/event-stream` format, which is supported natively by browsers",
+        "section": "Server-Sent Events (SSE)"
+      }
+    ]
+  },
+  {
+    "id": "f034",
+    "origin": "v2",
+    "category": "factual",
+    "question": "If a FastAPI app is created with a `lifespan` parameter, are its `startup` and `shutdown` event handlers still called?",
+    "expected_answer": "No. When `lifespan` is provided, the startup and shutdown event handlers are no longer called — it is all lifespan or all events, not both. The event handlers are the deprecated alternative.",
+    "expected_sources": [
+      "fastapi/en/advanced/events.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/events.md",
+        "quote": "If you provide a `lifespan` parameter, `startup` and `shutdown` event handlers will no longer be called.",
+        "section": "Lifespan Events > Alternative Events (deprecated)"
+      }
+    ]
+  },
+  {
+    "id": "f035",
+    "origin": "v2",
+    "category": "factual",
+    "question": "Which FastAPI CLI option makes the server trust X-Forwarded-* headers sent by a reverse proxy?",
+    "expected_answer": "`--forwarded-allow-ips`, passing the IP addresses that should be trusted to read the forwarded headers (e.g. fastapi run --forwarded-allow-ips=\"*\" trusts all IPs). By default the server does not interpret these headers, for security.",
+    "expected_sources": [
+      "fastapi/en/advanced/behind-a-proxy.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/behind-a-proxy.md",
+        "quote": "You can start FastAPI CLI with the *CLI Option* `--forwarded-allow-ips` and pass the IP addresses that should be trusted to read those forwarded headers.",
+        "section": "Behind a Proxy > Proxy Forwarded Headers > Enable Proxy Forwarded Headers"
+      }
+    ]
+  },
+  {
+    "id": "f036",
+    "origin": "v2",
+    "category": "factual",
+    "question": "To mount a Flask app inside FastAPI, which `WSGIMiddleware` should you use now?",
+    "expected_answer": "The one from the `a2wsgi` package (pip install a2wsgi). The `WSGIMiddleware` from fastapi.middleware.wsgi is deprecated; usage is the same.",
+    "expected_sources": [
+      "fastapi/en/advanced/wsgi.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/wsgi.md",
+        "quote": "Previously, it was recommended to use `WSGIMiddleware` from `fastapi.middleware.wsgi`, but it is now deprecated.",
+        "section": "Including WSGI - Flask, Django, others > Using `WSGIMiddleware`"
+      }
+    ]
+  },
+  {
+    "id": "f037",
+    "origin": "v2",
+    "category": "factual",
+    "question": "If a FastAPI path operation declares a `response_model` but returns a `JSONResponse` directly, is the data filtered through the model?",
+    "expected_answer": "No. A Response returned directly is sent as is: the data is not converted or filtered by the response_model and its documentation is not generated automatically. You must make sure the content is valid yourself.",
+    "expected_sources": [
+      "fastapi/en/advanced/custom-response.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/custom-response.md",
+        "quote": "the data won't be automatically converted (even if you declare a `response_model`)",
+        "section": "Custom Response - HTML, Stream, File, others"
+      }
+    ]
+  },
+  {
+    "id": "x021",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "FastAPI 的配置文档里，为什么要给 get_settings 加上 @lru_cache？",
+    "expected_answer": "因为从磁盘读取 .env 等配置是比较慢的操作，加了 @lru_cache 后 Settings 对象只在第一次调用时创建一次，之后每次请求都复用同一个对象，而不是每个请求都重新读取。",
+    "expected_sources": [
+      "fastapi/en/advanced/settings.md",
+      "fastapi/zh/advanced/settings.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/settings.md",
+        "quote": "Reading a file from disk is normally a costly (slow) operation, so you probably want to do it only once",
+        "section": "Settings and Environment Variables > Reading a `.env` file > Creating the `Settings` only once with `lru_cache`"
+      },
+      {
+        "source": "fastapi/en/advanced/settings.md",
+        "quote": "the `Settings` object will be created only once, the first time it's called.",
+        "section": "Settings and Environment Variables > Reading a `.env` file > Creating the `Settings` only once with `lru_cache`"
+      }
+    ]
+  },
+  {
+    "id": "x022",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "FastAPI 测试时怎么把某个依赖替换成假的实现？测试完怎么恢复？",
+    "expected_answer": "使用 app.dependency_overrides 这个字典：键是原来的依赖函数，值是替代的依赖函数（例如返回一个模拟用户）。测试结束后把 app.dependency_overrides 设为空字典 {} 即可恢复。",
+    "expected_sources": [
+      "fastapi/en/advanced/testing-dependencies.md",
+      "fastapi/zh/advanced/testing-dependencies.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/testing-dependencies.md",
+        "quote": "your **FastAPI** application has an attribute `app.dependency_overrides`, it is a simple `dict`.",
+        "section": "Testing Dependencies with Overrides > Overriding dependencies during testing > Use the `app.dependency_overrides` attribute"
+      },
+      {
+        "source": "fastapi/en/advanced/testing-dependencies.md",
+        "quote": "Then you can reset your overrides (remove them) by setting `app.dependency_overrides` to be an empty `dict`:",
+        "section": "Testing Dependencies with Overrides > Overriding dependencies during testing > Use the `app.dependency_overrides` attribute"
+      }
+    ]
+  },
+  {
+    "id": "x023",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "FastAPI 的一个接口更新成功时返回 200，新建条目时要返回 201，应该怎么实现？",
+    "expected_answer": "直接返回一个 JSONResponse（Response 子类）并在其中设置需要的 status_code。注意直接返回的 Response 不会经过模型序列化，要自己保证内容是合法 JSON。",
+    "expected_sources": [
+      "fastapi/en/advanced/additional-status-codes.md",
+      "fastapi/zh/advanced/additional-status-codes.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/additional-status-codes.md",
+        "quote": "you can do that by returning a `Response` directly, like a `JSONResponse`, and set the additional status code directly.",
+        "section": "Additional Status Codes > Additional status codes"
+      },
+      {
+        "source": "fastapi/en/advanced/additional-status-codes.md",
+        "quote": "It won't be serialized with a model, etc.",
+        "section": "Additional Status Codes > Additional status codes"
+      }
+    ]
+  },
+  {
+    "id": "x024",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "FastAPI 的 lifespan 适合用来做什么？",
+    "expected_answer": "用来定义在应用开始接收请求之前执行一次、以及在应用关闭时执行一次的逻辑，适合整个应用共享、需要清理的资源，比如数据库连接池或加载共享的机器学习模型。",
+    "expected_sources": [
+      "fastapi/en/advanced/events.md",
+      "fastapi/zh/advanced/events.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/events.md",
+        "quote": "For example, a database connection pool, or loading a shared machine learning model.",
+        "section": "Lifespan Events"
+      }
+    ]
+  },
+  {
+    "id": "x025",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "FastAPI 中通过 Jinja2Templates 返回 TemplateResponse 时，模板名参数的位置在哪个版本发生了变化？",
+    "expected_answer": "在 FastAPI 0.108.0 / Starlette 0.29.0 之前，模板名 name 是第一个参数（更早的版本里 request 还要放进 context 字典）；之后改为传入模板名、request 对象和 context 字典的新写法。",
+    "expected_sources": [
+      "fastapi/en/advanced/templates.md",
+      "fastapi/zh/advanced/templates.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/templates.md",
+        "quote": "Before FastAPI 0.108.0, Starlette 0.29.0, the `name` was the first parameter.",
+        "section": "Templates > Using `Jinja2Templates`"
+      }
+    ]
+  },
+  {
+    "id": "u014",
+    "origin": "v2",
+    "category": "followup",
+    "question": "What if I just set it to \"*\"?",
+    "expected_answer": "Then it trusts all incoming IPs. That is acceptable when the server sits behind a trusted proxy and only the proxy can talk to it, because then the only IP it sees is the proxy's.",
+    "expected_sources": [
+      "fastapi/en/advanced/behind-a-proxy.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/behind-a-proxy.md",
+        "quote": "If you set it to `--forwarded-allow-ips=\"*\"` it would trust all the incoming IPs.",
+        "section": "Behind a Proxy > Proxy Forwarded Headers > Enable Proxy Forwarded Headers"
+      },
+      {
+        "source": "fastapi/en/advanced/behind-a-proxy.md",
+        "quote": "If your **server** is behind a trusted **proxy** and only the proxy talks to it, this would make it accept whatever is the IP of that **proxy**.",
+        "section": "Behind a Proxy > Proxy Forwarded Headers > Enable Proxy Forwarded Headers"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "How do I make FastAPI trust the X-Forwarded headers from my Nginx proxy?"
+      },
+      {
+        "role": "assistant",
+        "content": "Start it with fastapi run --forwarded-allow-ips and pass the IP address of the proxy that should be trusted."
+      }
+    ]
+  },
+  {
+    "id": "u015",
+    "origin": "v2",
+    "category": "followup",
+    "question": "教程里那个 HTML 页面可以直接用在生产环境吗？",
+    "expected_answer": "不建议。教程把 HTML 和 JavaScript 写在一个长字符串里只是为了最简单地演示服务端；生产环境通常由 React、Vue.js、Angular 等前端框架的工具或原生移动应用来连接 WebSocket 后端。",
+    "expected_sources": [
+      "fastapi/en/advanced/websockets.md",
+      "fastapi/zh/advanced/websockets.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/websockets.md",
+        "quote": "This, of course, is not optimal and you wouldn't use it for production.",
+        "section": "WebSockets > WebSockets client > In production"
+      },
+      {
+        "source": "fastapi/en/advanced/websockets.md",
+        "quote": "In your production system, you probably have a frontend created with a modern framework like React, Vue.js or Angular.",
+        "section": "WebSockets > WebSockets client > In production"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "FastAPI 怎么用 WebSocket？"
+      },
+      {
+        "role": "assistant",
+        "content": "先安装 websockets 库，然后用 @app.websocket(\"/ws\") 装饰一个 async 函数，接收 websocket 参数，await websocket.accept() 之后就可以收发消息。教程里用一个内嵌的 HTML 页面做客户端。"
+      }
+    ]
+  },
+  {
+    "id": "u016",
+    "origin": "v2",
+    "category": "followup",
+    "question": "Will my response_model still filter what I return?",
+    "expected_answer": "Yes. FastAPI takes the cookies (and headers and status code) from that temporal Response object and puts them into the final response, which contains the value you returned filtered by the response_model. You can also declare the Response parameter in dependencies.",
+    "expected_sources": [
+      "fastapi/en/advanced/response-cookies.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/response-cookies.md",
+        "quote": "And if you declared a `response_model`, it will still be used to filter and convert the object you returned.",
+        "section": "Response Cookies > Use a `Response` parameter"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "How do I set a cookie in a FastAPI response while still returning a normal dict?"
+      },
+      {
+        "role": "assistant",
+        "content": "Declare a parameter of type Response in the path operation function, call response.set_cookie(...) on it, and return your dict as usual."
+      }
+    ]
+  },
+  {
+    "id": "u017",
+    "origin": "v2",
+    "category": "followup",
+    "question": "那它的接口文档会出现在主应用的 /docs 里吗？",
+    "expected_answer": "不会。挂载的子应用是独立的 FastAPI 应用，有自己独立的 OpenAPI 和文档界面，文档在 /subapi/docs。",
+    "expected_sources": [
+      "fastapi/en/advanced/sub-applications.md",
+      "fastapi/zh/advanced/sub-applications.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/sub-applications.md",
+        "quote": "with their own independent OpenAPI and their own docs UIs",
+        "section": "Sub Applications - Mounts"
+      },
+      {
+        "source": "fastapi/en/advanced/sub-applications.md",
+        "quote": "And then, open the docs for the sub-application, at [http://127.0.0.1:8000/subapi/docs]",
+        "section": "Sub Applications - Mounts > Mounting a **FastAPI** application > Check the automatic API docs"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "FastAPI 怎么挂载一个子应用？"
+      },
+      {
+        "role": "assistant",
+        "content": "创建另一个 FastAPI 实例 subapi，然后在主应用里调用 app.mount(\"/subapi\", subapi)。"
+      }
+    ]
+  },
+  {
+    "id": "m015",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "Following FastAPI's settings guide, how would you run tests with different settings values than production?",
+    "expected_answer": "Settings are provided by a get_settings() dependency (cached with @lru_cache). In tests you register an override in app.dependency_overrides[get_settings] that returns a new Settings object with the test values (e.g. a different admin_email); reset with app.dependency_overrides = {}.",
+    "expected_sources": [
+      "fastapi/en/advanced/settings.md",
+      "fastapi/en/advanced/testing-dependencies.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/settings.md",
+        "quote": "Then it would be very easy to provide a different settings object during testing by creating a dependency override for `get_settings`:",
+        "section": "Settings and Environment Variables > Settings in a dependency > Settings and testing"
+      },
+      {
+        "source": "fastapi/en/advanced/testing-dependencies.md",
+        "quote": "your **FastAPI** application has an attribute `app.dependency_overrides`, it is a simple `dict`.",
+        "section": "Testing Dependencies with Overrides > Overriding dependencies during testing > Use the `app.dependency_overrides` attribute"
+      }
+    ]
+  },
+  {
+    "id": "m016",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "How can a FastAPI server also serve an existing Flask app, and what concept from FastAPI's docs does this build on?",
+    "expected_answer": "Wrap the Flask (WSGI) app with WSGIMiddleware from a2wsgi and mount it under a path, e.g. /v1. This builds on mounting sub-applications: a mounted app independently handles everything under its path, so requests under /v1/ go to Flask and the rest to FastAPI.",
+    "expected_sources": [
+      "fastapi/en/advanced/wsgi.md",
+      "fastapi/en/advanced/sub-applications.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/wsgi.md",
+        "quote": "Then wrap the WSGI (e.g. Flask) app with the middleware.",
+        "section": "Including WSGI - Flask, Django, others > Using `WSGIMiddleware`"
+      },
+      {
+        "source": "fastapi/en/advanced/wsgi.md",
+        "quote": "Now, every request under the path `/v1/` will be handled by the Flask application.",
+        "section": "Including WSGI - Flask, Django, others > Check it"
+      },
+      {
+        "source": "fastapi/en/advanced/sub-applications.md",
+        "quote": "\"Mounting\" means adding a completely \"independent\" application in a specific path",
+        "section": "Sub Applications - Mounts > Mounting a **FastAPI** application"
+      }
+    ]
+  },
+  {
+    "id": "m017",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "What is the recommended way to add a third-party ASGI middleware to a FastAPI app, and which built-in middleware from the tutorial is added the same way?",
+    "expected_answer": "Use app.add_middleware(MiddlewareClass, **options) instead of wrapping the app yourself; this keeps internal error handling and custom exception handlers working. CORSMiddleware, used for cross-origin requests, is added the same way.",
+    "expected_sources": [
+      "fastapi/en/advanced/middleware.md",
+      "fastapi/en/tutorial/cors.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/middleware.md",
+        "quote": "For that, you use `app.add_middleware()` (as in the example for CORS).",
+        "section": "Advanced Middleware > Adding ASGI middlewares"
+      },
+      {
+        "source": "fastapi/en/advanced/middleware.md",
+        "quote": "makes sure that the internal middlewares handle server errors and custom exception handlers work properly.",
+        "section": "Advanced Middleware > Adding ASGI middlewares"
+      }
+    ]
+  },
+  {
+    "id": "f038",
+    "origin": "v2",
+    "category": "factual",
+    "question": "If two dependencies of the same FastAPI path operation share a common sub-dependency, how many times is that sub-dependency called per request?",
+    "expected_answer": "Once. FastAPI caches the returned value for that request and passes it to every dependant. To force a fresh call each time, use Depends(..., use_cache=False).",
+    "expected_sources": [
+      "fastapi/en/tutorial/dependencies/sub-dependencies.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/dependencies/sub-dependencies.md",
+        "quote": "**FastAPI** will know to call that sub-dependency only once per request.",
+        "section": "Sub-dependencies > Using the same dependency multiple times"
+      },
+      {
+        "source": "fastapi/en/tutorial/dependencies/sub-dependencies.md",
+        "quote": "you can set the parameter `use_cache=False` when using `Depends`:",
+        "section": "Sub-dependencies > Using the same dependency multiple times"
+      }
+    ]
+  },
+  {
+    "id": "f039",
+    "origin": "v2",
+    "category": "factual",
+    "question": "Should you pin the Starlette version in a FastAPI project?",
+    "expected_answer": "No. Each FastAPI version uses a specific newer Starlette version, so let FastAPI choose it. (Pydantic, by contrast, can be pinned to any version above 1.0.0 that works for you.)",
+    "expected_sources": [
+      "fastapi/en/deployment/versions.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/deployment/versions.md",
+        "quote": "You shouldn't pin the version of `starlette`.",
+        "section": "About FastAPI versions > About Starlette"
+      }
+    ]
+  },
+  {
+    "id": "f040",
+    "origin": "v2",
+    "category": "factual",
+    "question": "According to FastAPI's HTTPS guide, what lets a single server with one IP address serve several HTTPS domains, each with its own certificate?",
+    "expected_answer": "SNI (Server Name Indication), an extension to the TLS protocol.",
+    "expected_sources": [
+      "fastapi/en/deployment/https.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/deployment/https.md",
+        "quote": "This SNI extension allows one single server (with a **single IP address**) to have **several HTTPS certificates**",
+        "section": "About HTTPS"
+      }
+    ]
+  },
+  {
+    "id": "f041",
+    "origin": "v2",
+    "category": "factual",
+    "question": "Which package and hashing algorithm does FastAPI's JWT tutorial recommend for hashing passwords?",
+    "expected_answer": "pwdlib with the Argon2 algorithm, installed with pip install \"pwdlib[argon2]\". (PyJWT is used separately to sign and verify the tokens.)",
+    "expected_sources": [
+      "fastapi/en/tutorial/security/oauth2-jwt.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/security/oauth2-jwt.md",
+        "quote": "pwdlib is a great Python package to handle password hashes.",
+        "section": "OAuth2 with Password (and hashing), Bearer with JWT tokens > Install `pwdlib`"
+      },
+      {
+        "source": "fastapi/en/tutorial/security/oauth2-jwt.md",
+        "quote": "The recommended algorithm is \"Argon2\".",
+        "section": "OAuth2 with Password (and hashing), Bearer with JWT tokens > Install `pwdlib`"
+      }
+    ]
+  },
+  {
+    "id": "x026",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "用 fastapi 命令怎么启动多个 worker 进程？在 Kubernetes 上也推荐这么做吗？",
+    "expected_answer": "用 --workers 选项，例如 fastapi run --workers 4 main.py（uvicorn 命令同样有 --workers）。在 Kubernetes 上通常不用多 worker，而是每个容器只运行一个 Uvicorn 进程，由集群负责复制。",
+    "expected_sources": [
+      "fastapi/en/deployment/server-workers.md",
+      "fastapi/zh/deployment/server-workers.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/deployment/server-workers.md",
+        "quote": "You can start multiple workers with the `--workers` command line option:",
+        "section": "Server Workers - Uvicorn with Workers > Multiple Workers"
+      },
+      {
+        "source": "fastapi/en/deployment/server-workers.md",
+        "quote": "In particular, when running on **Kubernetes** you will probably **not** want to use workers and instead run **a single Uvicorn process per container**",
+        "section": "Server Workers - Uvicorn with Workers"
+      }
+    ]
+  },
+  {
+    "id": "x027",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "FastAPI 带 yield 的依赖里，如果用 except 捕获了异常却没有重新抛出，会发生什么？",
+    "expected_answer": "客户端仍会收到 HTTP 500 内部服务器错误，但服务器端不会有任何日志或错误提示，FastAPI 察觉不到发生过异常。所以除非抛出别的 HTTPException，否则应该用 raise 重新抛出原异常。",
+    "expected_sources": [
+      "fastapi/en/tutorial/dependencies/dependencies-with-yield.md",
+      "fastapi/zh/tutorial/dependencies/dependencies-with-yield.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/dependencies/dependencies-with-yield.md",
+        "quote": "but the server will **not have any logs** or any other indication of what was the error.",
+        "section": "Dependencies with yield > Dependencies with `yield` and `except`"
+      },
+      {
+        "source": "fastapi/en/tutorial/dependencies/dependencies-with-yield.md",
+        "quote": "**you should re-raise the original exception**.",
+        "section": "Dependencies with yield > Dependencies with `yield` and `except` > Always `raise` in Dependencies with `yield` and `except`"
+      }
+    ]
+  },
+  {
+    "id": "x028",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "FastAPI JWT 教程里，token 的 sub 字段应该放什么？",
+    "expected_answer": "放在整个应用里唯一的标识符，并且是字符串。为避免不同类型实体的 ID 冲突，可以加前缀，例如 username:johndoe。",
+    "expected_sources": [
+      "fastapi/en/tutorial/security/oauth2-jwt.md",
+      "fastapi/zh/tutorial/security/oauth2-jwt.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/security/oauth2-jwt.md",
+        "quote": "the `sub` key should have a unique identifier across the entire application, and it should be a string.",
+        "section": "OAuth2 with Password (and hashing), Bearer with JWT tokens > Update the `/token` *path operation* > Technical details about the JWT \"subject\" `sub`"
+      },
+      {
+        "source": "fastapi/en/tutorial/security/oauth2-jwt.md",
+        "quote": "So, in this example, the value of `sub` could have been: `username:johndoe`.",
+        "section": "OAuth2 with Password (and hashing), Bearer with JWT tokens > Update the `/token` *path operation* > Technical details about the JWT \"subject\" `sub`"
+      }
+    ]
+  },
+  {
+    "id": "x029",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "fastapi run 默认使用哪个 ASGI 服务器？文档还列了哪些替代品？",
+    "expected_answer": "默认使用 Uvicorn。替代的 ASGI 服务器有 Hypercorn（支持 HTTP/2 和 Trio）、Daphne（为 Django Channels 构建）、Granian（用 Rust 写的 HTTP 服务器）等。",
+    "expected_sources": [
+      "fastapi/en/deployment/manually.md",
+      "fastapi/zh/deployment/manually.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/deployment/manually.md",
+        "quote": "an ASGI server program like **Uvicorn**, this is the one that comes by default in the `fastapi` command.",
+        "section": "Run a Server Manually > ASGI Servers"
+      },
+      {
+        "source": "fastapi/en/deployment/manually.md",
+        "quote": "[Daphne](https://github.com/django/daphne): the ASGI server built for Django Channels.",
+        "section": "Run a Server Manually > ASGI Servers"
+      }
+    ]
+  },
+  {
+    "id": "u018",
+    "origin": "v2",
+    "category": "followup",
+    "question": "Can I apply that to every endpoint in the app at once?",
+    "expected_answer": "Yes. Pass the dependencies list to the FastAPI application itself, e.g. FastAPI(dependencies=[Depends(verify_token)]); they are then applied to all path operations. For a group of path operations you can declare dependencies on an APIRouter.",
+    "expected_sources": [
+      "fastapi/en/tutorial/dependencies/global-dependencies.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/dependencies/global-dependencies.md",
+        "quote": "you can add them to the `FastAPI` application.",
+        "section": "Global Dependencies"
+      },
+      {
+        "source": "fastapi/en/tutorial/dependencies/global-dependencies.md",
+        "quote": "In that case, they will be applied to all the *path operations* in the application:",
+        "section": "Global Dependencies"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "How do I run a dependency for one path operation when I don't need its return value?"
+      },
+      {
+        "role": "assistant",
+        "content": "Add it to the path operation decorator instead of a parameter: @app.get(\"/items/\", dependencies=[Depends(verify_token)])."
+      }
+    ]
+  },
+  {
+    "id": "u019",
+    "origin": "v2",
+    "category": "followup",
+    "question": "那能直接用一个类吗？比返回 dict 好在哪？",
+    "expected_answer": "可以。类也是可调用对象，FastAPI 会调用类来创建实例并注入。和返回 dict 相比，编辑器知道实例的属性和类型，可以提供代码补全和类型检查。",
+    "expected_sources": [
+      "fastapi/en/tutorial/dependencies/classes-as-dependencies.md",
+      "fastapi/zh/tutorial/dependencies/classes-as-dependencies.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/dependencies/classes-as-dependencies.md",
+        "quote": "And we know that editors can't provide a lot of support (like completion) for `dict`s",
+        "section": "Classes as Dependencies > A `dict` from the previous example"
+      },
+      {
+        "source": "fastapi/en/tutorial/dependencies/classes-as-dependencies.md",
+        "quote": "The key factor is that a dependency should be a \"callable\".",
+        "section": "Classes as Dependencies > What makes a dependency"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "FastAPI 的依赖一定要写成函数吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "不一定，依赖只要是可调用对象（callable）就行。"
+      }
+    ]
+  },
+  {
+    "id": "u020",
+    "origin": "v2",
+    "category": "followup",
+    "question": "Why is it still on 0.x versions — does that mean it isn't production ready?",
+    "expected_answer": "No. FastAPI is used in production in many systems and keeps 100% test coverage. The 0.x versions follow Semantic Versioning to signal that, because development moves quickly, any version could include breaking changes — hence the advice to pin.",
+    "expected_sources": [
+      "fastapi/en/deployment/versions.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/deployment/versions.md",
+        "quote": "That's why the current versions are still `0.x.x`, this reflects that each version could potentially have breaking changes.",
+        "section": "About FastAPI versions"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "How should I pin FastAPI in requirements.txt?"
+      },
+      {
+        "role": "assistant",
+        "content": "Pin it to the version you know works, e.g. fastapi[standard]==0.112.0, or a range such as fastapi[standard]>=0.112.0,<0.113.0."
+      }
+    ]
+  },
+  {
+    "id": "u021",
+    "origin": "v2",
+    "category": "followup",
+    "question": "yield 后面的关闭代码是什么时候执行的？能提前吗？",
+    "expected_answer": "默认（scope=\"request\"）在响应发送给客户端之后才执行。如果确定路径操作函数返回后不再需要它，可以用 Depends(scope=\"function\")，让它在函数返回后、响应发送之前就关闭。",
+    "expected_sources": [
+      "fastapi/en/tutorial/dependencies/dependencies-with-yield.md",
+      "fastapi/zh/tutorial/dependencies/dependencies-with-yield.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/dependencies/dependencies-with-yield.md",
+        "quote": "Normally the exit code of dependencies with `yield` is executed **after the response** is sent to the client.",
+        "section": "Dependencies with yield > Early exit and `scope`"
+      },
+      {
+        "source": "fastapi/en/tutorial/dependencies/dependencies-with-yield.md",
+        "quote": "you can use `Depends(scope=\"function\")` to tell FastAPI that it should close the dependency after the *path operation function* returns",
+        "section": "Dependencies with yield > Early exit and `scope`"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "怎么用 FastAPI 的依赖创建数据库会话，并在用完后关闭？"
+      },
+      {
+        "role": "assistant",
+        "content": "写一个带 yield 的依赖：先创建会话，用 yield 把它交出去，yield 之后的代码负责关闭会话。"
+      }
+    ]
+  },
+  {
+    "id": "m018",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "FastAPI's docs describe two ways to use several CPU cores. What are they, and when should you not use worker processes?",
+    "expected_answer": "Run multiple worker processes with --workers in the fastapi or uvicorn command; or, with a distributed container system such as Kubernetes, run a single Uvicorn process per container and let the cluster handle replication and load balancing. In the Kubernetes/cluster case you should not use workers.",
+    "expected_sources": [
+      "fastapi/en/deployment/server-workers.md",
+      "fastapi/en/deployment/docker.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/deployment/server-workers.md",
+        "quote": "You can start multiple workers with the `--workers` command line option:",
+        "section": "Server Workers - Uvicorn with Workers > Multiple Workers"
+      },
+      {
+        "source": "fastapi/en/deployment/docker.md",
+        "quote": "running **a single Uvicorn process** instead of using multiple Uvicorn workers.",
+        "section": "FastAPI in Containers - Docker > Replication - Number of Processes"
+      }
+    ]
+  },
+  {
+    "id": "m019",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "In FastAPI's OAuth2 password-flow tutorials, where does the client send the username and password, and how is the returned JWT signed?",
+    "expected_answer": "The client sends username and password as form data to the tokenUrl declared on OAuth2PasswordBearer (tokenUrl=\"token\", the /token path operation, which reads them with OAuth2PasswordRequestForm). The JWT is signed with a SECRET_KEY (e.g. generated with openssl rand -hex 32) using the HS256 algorithm.",
+    "expected_sources": [
+      "fastapi/en/tutorial/security/first-steps.md",
+      "fastapi/en/tutorial/security/oauth2-jwt.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/security/first-steps.md",
+        "quote": "sends that `username` and `password` to a specific URL in our API (declared with `tokenUrl=\"token\"`).",
+        "section": "Security - First Steps > The `password` flow"
+      },
+      {
+        "source": "fastapi/en/tutorial/security/oauth2-jwt.md",
+        "quote": "Create a variable `ALGORITHM` with the algorithm used to sign the JWT token and set it to `\"HS256\"`.",
+        "section": "OAuth2 with Password (and hashing), Bearer with JWT tokens > Handle JWT tokens"
+      }
+    ]
+  },
+  {
+    "id": "m020",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "Why must the FastAPI login endpoint read username and password as form fields rather than JSON, and which FastAPI class handles that?",
+    "expected_answer": "The OAuth2 password flow spec requires the fields to be named exactly username and password and sent as form fields, not JSON. FastAPI's OAuth2PasswordRequestForm is a class dependency that declares that form body for the /token path operation (forms need python-multipart).",
+    "expected_sources": [
+      "fastapi/en/tutorial/request-forms.md",
+      "fastapi/en/tutorial/security/simple-oauth2.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/request-forms.md",
+        "quote": "The <dfn title=\"specification\">spec</dfn> requires the fields to be exactly named `username` and `password`, and to be sent as form fields, not JSON.",
+        "section": "Form Data > Define `Form` parameters"
+      },
+      {
+        "source": "fastapi/en/tutorial/security/simple-oauth2.md",
+        "quote": "`OAuth2PasswordRequestForm` is a class dependency that declares a form body with:",
+        "section": "Simple OAuth2 with Password and Bearer > Code to get the `username` and `password` > `OAuth2PasswordRequestForm`"
+      }
+    ]
+  },
+  {
+    "id": "f042",
+    "origin": "v2",
+    "category": "factual",
+    "question": "What is `uvx` in uv?",
+    "expected_answer": "An alias for `uv tool run` — the two are exactly equivalent. It runs a tool without installing it, in a temporary virtual environment isolated from the current project.",
+    "expected_sources": [
+      "uv/concepts/tools.md",
+      "uv/guides/tools.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/tools.md",
+        "quote": "a `uvx` alias is provided for `uv tool run` — the two commands are exactly equivalent.",
+        "section": "Tools > The `uv tool` interface"
+      }
+    ]
+  },
+  {
+    "id": "f043",
+    "origin": "v2",
+    "category": "factual",
+    "question": "How do you stop uv from falling back to PyPI when you configure your own package index?",
+    "expected_answer": "Mark another index as the default with `default = true` in its [[tool.uv.index]] entry (or use --default-index); PyPI is otherwise the default index used when a package is not found elsewhere.",
+    "expected_sources": [
+      "uv/concepts/indexes.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/indexes.md",
+        "quote": "To exclude PyPI from the list of indexes, set `default = true` on another index entry (or use the `--default-index` command-line option):",
+        "section": "Package indexes > Defining an index"
+      }
+    ]
+  },
+  {
+    "id": "f044",
+    "origin": "v2",
+    "category": "factual",
+    "question": "Do `uv tool` commands read the project's pyproject.toml or uv.toml settings?",
+    "expected_answer": "No. Tool commands operate at the user level, so local configuration files are ignored; uv reads only user-level (e.g. ~/.config/uv/uv.toml) and system-level (e.g. /etc/uv/uv.toml) configuration.",
+    "expected_sources": [
+      "uv/concepts/configuration-files.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/configuration-files.md",
+        "quote": "For `tool` commands, which operate at the user level, local configuration files will be ignored.",
+        "section": "Configuration files"
+      }
+    ]
+  },
+  {
+    "id": "f045",
+    "origin": "v2",
+    "category": "factual",
+    "question": "Can uv's native build backend, `uv_build`, build a library with C extension modules?",
+    "expected_answer": "No. The uv build backend currently only supports pure Python code; a library with extension modules needs an alternative build backend.",
+    "expected_sources": [
+      "uv/concepts/build-backend.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/build-backend.md",
+        "quote": "The uv build backend currently **only supports pure Python code**.",
+        "section": "The uv build backend > Choosing a build backend"
+      }
+    ]
+  },
+  {
+    "id": "f046",
+    "origin": "v2",
+    "category": "factual",
+    "question": "Which output formats does `uv export` support?",
+    "expected_answer": "Three: requirements.txt (pip-compatible), pylock.toml (the PEP 751 standard lockfile) and CycloneDX (an SBOM format), chosen with --format.",
+    "expected_sources": [
+      "uv/concepts/projects/export.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/projects/export.md",
+        "quote": "uv supports three export formats:",
+        "section": "Exporting a lockfile > Overview of export formats"
+      }
+    ]
+  },
+  {
+    "id": "f047",
+    "origin": "v2",
+    "category": "factual",
+    "question": "When building a Docker image with uv, how can you cache the dependency installation separately from the project code?",
+    "expected_answer": "Install the dependencies in their own layer with `uv sync --locked --no-install-project` before copying/installing the project. Dependencies change rarely while the project changes often, so that layer is reused and builds are faster.",
+    "expected_sources": [
+      "uv/guides/integration/docker.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/guides/integration/docker.md",
+        "quote": "`uv sync --no-install-project` will install the dependencies of the project but not the project itself.",
+        "section": "Using uv in Docker > Optimizations > Intermediate layers"
+      }
+    ]
+  },
+  {
+    "id": "f048",
+    "origin": "v2",
+    "category": "factual",
+    "question": "How do you make sure `torch` is installed only from the PyTorch index while other packages still come from PyPI in uv?",
+    "expected_answer": "Define the PyTorch index with `explicit = true` and pin torch to it in tool.uv.sources. An explicit index is only used for packages explicitly pinned to it.",
+    "expected_sources": [
+      "uv/concepts/indexes.md",
+      "uv/guides/integration/pytorch.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/indexes.md",
+        "quote": "An index can be marked as `explicit = true` to prevent packages from being installed from that index unless explicitly pinned to it.",
+        "section": "Package indexes > Pinning a package to an index"
+      }
+    ]
+  },
+  {
+    "id": "x030",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "uv 的 workspace 里，各个成员是共用一个锁文件吗？uv lock 和 uv run 的作用范围有什么不同？",
+    "expected_answer": "是的，每个成员有自己的 pyproject.toml，但整个 workspace 共用一个 lockfile。uv lock 一次作用于整个 workspace；uv run 和 uv sync 默认作用于 workspace 根，可以用 --package 指定某个成员。",
+    "expected_sources": [
+      "uv/concepts/projects/workspaces.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/projects/workspaces.md",
+        "quote": "but the workspace shares a single lockfile, ensuring that the workspace operates with a consistent set of dependencies.",
+        "section": "Using workspaces"
+      },
+      {
+        "source": "uv/concepts/projects/workspaces.md",
+        "quote": "`uv lock` operates on the entire workspace at once, while `uv run` and `uv sync` operate on the workspace root by default",
+        "section": "Using workspaces"
+      }
+    ]
+  },
+  {
+    "id": "x031",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "uv run 的时候，怎么临时换一个依赖版本，而不改项目配置？",
+    "expected_answer": "用 --with 选项为这次调用加入依赖，例如 uv run --with httpx==0.26.0 python ...；无论项目本身要求什么版本，这次调用都会使用指定的版本。",
+    "expected_sources": [
+      "uv/concepts/projects/run.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/projects/run.md",
+        "quote": "The `--with` option is used to include a dependency for the invocation",
+        "section": "Running commands in projects > Requesting additional dependencies"
+      },
+      {
+        "source": "uv/concepts/projects/run.md",
+        "quote": "The requested version will be respected regardless of the project's requirements.",
+        "section": "Running commands in projects > Requesting additional dependencies"
+      }
+    ]
+  },
+  {
+    "id": "x032",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "uv 项目的 .venv 目录要提交到 git 吗？为什么 uv 把它放在项目目录里？",
+    "expected_answer": "不建议提交，uv 会在里面放一个 .gitignore 自动把它排除在 git 之外。放在项目里（pyproject.toml 旁边）是为了让编辑器容易找到它，从而提供代码补全和类型提示。",
+    "expected_sources": [
+      "uv/concepts/projects/layout.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/projects/layout.md",
+        "quote": "It is stored inside the project to make it easy for editors to find",
+        "section": "Project structure and files > The project environment"
+      },
+      {
+        "source": "uv/concepts/projects/layout.md",
+        "quote": "it is automatically excluded from `git` with an internal `.gitignore` file.",
+        "section": "Project structure and files > The project environment"
+      }
+    ]
+  },
+  {
+    "id": "x033",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "uv build 构建出来的文件默认放在哪里？uv 在构建过程中负责什么？",
+    "expected_answer": "默认放在当前项目的 dist/ 子目录。uv 只是构建前端：决定用哪个 Python 版本并调用构建后端；包含哪些文件、产物文件名等细节由 [build-system] 中指定的构建后端决定。",
+    "expected_sources": [
+      "uv/concepts/projects/build.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/projects/build.md",
+        "quote": "place the built artifacts in a `dist/` subdirectory:",
+        "section": "Building distributions > Using `uv build`"
+      },
+      {
+        "source": "uv/concepts/projects/build.md",
+        "quote": "and only determines the Python version to use and invokes the build backend.",
+        "section": "Building distributions"
+      }
+    ]
+  },
+  {
+    "id": "x034",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "uv init 默认创建的是应用项目还是库项目？要创建库应该怎么做？",
+    "expected_answer": "默认创建应用（application）项目，适合 Web 服务、脚本和命令行工具，包含 pyproject.toml、main.py、README 和 .python-version；创建库要加 --lib 参数。",
+    "expected_sources": [
+      "uv/concepts/projects/init.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/projects/init.md",
+        "quote": "By default, uv will create a project for an application. The `--lib` flag can be used to create a project for a library instead.",
+        "section": "Creating projects"
+      }
+    ]
+  },
+  {
+    "id": "x035",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "在 Docker 里用 uv 时，为什么要把 .venv 加进 .dockerignore？",
+    "expected_answer": "因为项目的虚拟环境依赖于本地平台，应该在镜像里从头创建；把 .venv 加入 .dockerignore 可以防止它被打进镜像构建上下文。",
+    "expected_sources": [
+      "uv/guides/integration/docker.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/guides/integration/docker.md",
+        "quote": "The project virtual environment is dependent on your local platform and should be created from scratch in the image.",
+        "section": "Using uv in Docker > Getting started > Installing a project"
+      }
+    ]
+  },
+  {
+    "id": "x036",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "uv pip 会读取 pip.conf 或者 PIP_INDEX_URL 这些 pip 的配置吗？",
+    "expected_answer": "不会。uv 不读取 pip 专用的配置文件和环境变量（如 pip.conf、PIP_INDEX_URL），因为那样需要与 pip 做到 bug 级兼容，并被 pip 的格式变化绑定。",
+    "expected_sources": [
+      "uv/pip/compatibility.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/pip/compatibility.md",
+        "quote": "uv does not read configuration files or environment variables that are specific to `pip`, like `pip.conf` or `PIP_INDEX_URL`.",
+        "section": "Compatibility with `pip` and `pip-tools` > Configuration files and environment variables"
+      }
+    ]
+  },
+  {
+    "id": "u022",
+    "origin": "v2",
+    "category": "followup",
+    "question": "When would I install it instead?",
+    "expected_answer": "When the tool must be available to other programs on your system — e.g. a script you don't control needs it, or in a Docker image to make it available to users. Use uv tool install; the executable goes on the PATH and its isolated environment is kept.",
+    "expected_sources": [
+      "uv/concepts/tools.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/tools.md",
+        "quote": "Installing the tool is useful if you need the tool to be available to other programs on your system",
+        "section": "Tools > Execution vs installation"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "How do I run a CLI tool like ruff with uv without installing it?"
+      },
+      {
+        "role": "assistant",
+        "content": "Use uvx ruff. uvx is an alias for uv tool run, and it runs the tool in a temporary, isolated environment."
+      }
+    ]
+  },
+  {
+    "id": "u023",
+    "origin": "v2",
+    "category": "followup",
+    "question": "如果同时配了好几个索引，它们的优先级怎么排？",
+    "expected_answer": "按配置里定义的顺序，排在前面的索引先被查询；命令行提供的索引优先于配置文件里的；PyPI 作为默认索引，只在其他索引都找不到包时使用。",
+    "expected_sources": [
+      "uv/concepts/indexes.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/indexes.md",
+        "quote": "Indexes are prioritized in the order in which they’re defined",
+        "section": "Package indexes > Defining an index"
+      },
+      {
+        "source": "uv/concepts/indexes.md",
+        "quote": "with indexes provided via the command line taking precedence over those in the configuration file.",
+        "section": "Package indexes > Defining an index"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "uv 怎么加一个 PyTorch 的包索引？"
+      },
+      {
+        "role": "assistant",
+        "content": "在 pyproject.toml 里加一个 [[tool.uv.index]] 条目，写上 name 和 url，例如 https://download.pytorch.org/whl/cpu。"
+      }
+    ]
+  },
+  {
+    "id": "u024",
+    "origin": "v2",
+    "category": "followup",
+    "question": "It just printed to the terminal — how do I save it to a file?",
+    "expected_answer": "By default uv export prints to stdout; add --output-file, e.g. uv export --format requirements.txt --output-file requirements.txt.",
+    "expected_sources": [
+      "uv/concepts/projects/export.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/projects/export.md",
+        "quote": "By default, `uv export` prints to stdout. Use `--output-file` to write to a file for any format:",
+        "section": "Exporting a lockfile > Overview of export formats"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "How can I turn my uv.lock into a requirements.txt?"
+      },
+      {
+        "role": "assistant",
+        "content": "Run uv export --format requirements.txt."
+      }
+    ]
+  },
+  {
+    "id": "u025",
+    "origin": "v2",
+    "category": "followup",
+    "question": "那 uv.toml 和写在 pyproject.toml 里有什么区别？",
+    "expected_answer": "结构完全相同，只是 uv.toml 省略 [tool.uv] 前缀，例如写 [[index]] 而不是 [[tool.uv.index]]。另外如果 pyproject.toml 里没有 [tool.uv] 表，uv 会忽略它并继续向上查找。",
+    "expected_sources": [
+      "uv/concepts/configuration-files.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/configuration-files.md",
+        "quote": "uv will also search for `uv.toml` files, which follow an identical structure, but omit the `[tool.uv]` prefix.",
+        "section": "Configuration files"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "uv 的项目配置可以写在哪里？"
+      },
+      {
+        "role": "assistant",
+        "content": "写在项目 pyproject.toml 的 [tool.uv] 表里，或者写在 uv.toml 文件里；uv 会在当前目录或最近的父目录里查找。"
+      }
+    ]
+  },
+  {
+    "id": "u026",
+    "origin": "v2",
+    "category": "followup",
+    "question": "What if the notebook needs to pip install extra packages?",
+    "expected_answer": "Create a dedicated kernel for the project: add ipykernel as a development dependency (uv add --dev ipykernel) and register the project's environment as a kernel, so packages installed from the notebook go into the project environment.",
+    "expected_sources": [
+      "uv/guides/integration/jupyter.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/guides/integration/jupyter.md",
+        "quote": "If you need to install packages from within the notebook, we recommend creating a dedicated kernel for your project.",
+        "section": "Using uv with Jupyter > Using Jupyter within a project > Creating a kernel"
+      },
+      {
+        "source": "uv/guides/integration/jupyter.md",
+        "quote": "To create a kernel, you'll need to install `ipykernel` as a development dependency:",
+        "section": "Using uv with Jupyter > Using Jupyter within a project > Creating a kernel"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "How do I use Jupyter with my uv project?"
+      },
+      {
+        "role": "assistant",
+        "content": "Run uv run --with jupyter jupyter lab; the notebook can then import your project's modules and dependencies from the project environment."
+      }
+    ]
+  },
+  {
+    "id": "u027",
+    "origin": "v2",
+    "category": "followup",
+    "question": "And if my tool is pytest, which needs my project installed?",
+    "expected_answer": "Use uv run instead of uvx. uvx runs the tool in an environment isolated from your project, so a tool that needs the project installed, like pytest or mypy, should be run with uv run.",
+    "expected_sources": [
+      "uv/guides/tools.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/guides/tools.md",
+        "quote": "you'll want to use [`uv run`](./projects.md#running-commands) instead of `uvx`.",
+        "section": "Using tools > Running tools"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "How do I run a tool once with uv without installing it?"
+      },
+      {
+        "role": "assistant",
+        "content": "Use uvx followed by the tool name, e.g. uvx ruff. It installs the tool into a temporary, isolated environment."
+      }
+    ]
+  },
+  {
+    "id": "m021",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "In a uv workspace, which configuration does uv read — the root's or each member's — and why does that follow from how workspaces are locked?",
+    "expected_answer": "uv starts its configuration search at the workspace root and ignores configuration in workspace members. Because the workspace shares a single lockfile and is locked as one unit, the configuration is shared across all members.",
+    "expected_sources": [
+      "uv/concepts/configuration-files.md",
+      "uv/concepts/projects/workspaces.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/configuration-files.md",
+        "quote": "In workspaces, uv will begin its search at the workspace root, ignoring any configuration defined in workspace members.",
+        "section": "Configuration files"
+      },
+      {
+        "source": "uv/concepts/projects/workspaces.md",
+        "quote": "but the workspace shares a single lockfile",
+        "section": "Using workspaces"
+      }
+    ]
+  },
+  {
+    "id": "m022",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "What does `uv build` do itself and what does it leave to the build backend, and what is the limitation of uv's own backend?",
+    "expected_answer": "uv build acts as a build frontend: it picks the Python version and invokes the backend declared in [build-system]; the backend decides the included files and distribution names. uv's own backend, uv_build, only supports pure Python code, so extension modules need another backend.",
+    "expected_sources": [
+      "uv/concepts/projects/build.md",
+      "uv/concepts/build-backend.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/projects/build.md",
+        "quote": "and only determines the Python version to use and invokes the build backend.",
+        "section": "Building distributions"
+      },
+      {
+        "source": "uv/concepts/build-backend.md",
+        "quote": "The uv build backend currently **only supports pure Python code**.",
+        "section": "The uv build backend > Choosing a build backend"
+      }
+    ]
+  },
+  {
+    "id": "m023",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "How do you migrate the FastAPI 'bigger applications' example to uv and start its dev server?",
+    "expected_answer": "In the project directory run uv init --app, then uv add fastapi --extra standard, and start the server with uv run fastapi dev (uv runs it inside the project environment).",
+    "expected_sources": [
+      "uv/guides/integration/fastapi.md",
+      "fastapi/en/tutorial/bigger-applications.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/guides/integration/fastapi.md",
+        "quote": "To use uv with this application, inside the `project` directory run:",
+        "section": "Using uv with FastAPI > Migrating an existing FastAPI project"
+      },
+      {
+        "source": "uv/guides/integration/fastapi.md",
+        "quote": "Then, add a dependency on FastAPI:",
+        "section": "Using uv with FastAPI > Migrating an existing FastAPI project"
+      }
+    ]
+  },
+  {
+    "id": "m024",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "Why does PyTorch need special index configuration in uv, and which index option keeps other packages from being pulled from the PyTorch index?",
+    "expected_answer": "Many PyTorch wheels are hosted on a dedicated index rather than PyPI, and each accelerator build (e.g. +cpu, +cu130) is published on a different index. Marking the PyTorch index explicit = true means only packages explicitly pinned to it (via tool.uv.sources) are installed from it.",
+    "expected_sources": [
+      "uv/guides/integration/pytorch.md",
+      "uv/concepts/indexes.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/guides/integration/pytorch.md",
+        "quote": "Many PyTorch wheels are hosted on a dedicated index, rather than the Python Package Index (PyPI).",
+        "section": "Using uv with PyTorch > Installing PyTorch"
+      },
+      {
+        "source": "uv/concepts/indexes.md",
+        "quote": "An index can be marked as `explicit = true` to prevent packages from being installed from that index unless explicitly pinned to it.",
+        "section": "Package indexes > Pinning a package to an index"
+      }
+    ]
+  },
+  {
+    "id": "m025",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "Before publishing a package built with uv, why should you run `uv build --no-sources`, and what does tool.uv.sources normally do?",
+    "expected_answer": "tool.uv.sources gives alternative sources for dependencies during development (e.g. local paths or Git). uv build respects them by default, so building with --no-sources checks that the package builds correctly when those development-only sources are not available, as for other build tools.",
+    "expected_sources": [
+      "uv/guides/package.md",
+      "uv/concepts/projects/dependencies.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/guides/package.md",
+        "quote": "running `uv build --no-sources` to ensure that the package builds correctly when `tool.uv.sources`",
+        "section": "Building and publishing a package > Building your package"
+      },
+      {
+        "source": "uv/concepts/projects/dependencies.md",
+        "quote": "Alternative sources for dependencies during development.",
+        "section": "Managing dependencies > Dependency fields"
+      }
+    ]
+  },
+  {
+    "id": "f049",
+    "origin": "v2",
+    "category": "factual",
+    "question": "What BLEU scores did the Transformer reach on the WMT 2014 English-to-German and English-to-French translation tasks?",
+    "expected_answer": "28.4 BLEU on English-to-German, more than 2 BLEU above the previous best results including ensembles, and 41.8 BLEU on English-to-French, a new single-model state of the art.",
+    "expected_sources": [
+      "papers/attention-is-all-you-need.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/attention-is-all-you-need.pdf",
+        "quote": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task"
+      },
+      {
+        "source": "papers/attention-is-all-you-need.pdf",
+        "quote": "new single-model state-of-the-art BLEU score of 41.8"
+      }
+    ]
+  },
+  {
+    "id": "f050",
+    "origin": "v2",
+    "category": "factual",
+    "question": "In the original RAG paper, how was Wikipedia split into the documents of the retrieval index?",
+    "expected_answer": "The December 2018 Wikipedia dump was split into disjoint 100-word chunks, about 21M documents in total, encoded with the DPR document encoder and searched with MIPS (FAISS).",
+    "expected_sources": [
+      "papers/retrieval-augmented-generation.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/retrieval-augmented-generation.pdf",
+        "quote": "we use the December 2018 dump. Each Wikipedia article is split into disjoint"
+      },
+      {
+        "source": "papers/retrieval-augmented-generation.pdf",
+        "quote": "100-word chunks, to make a total of 21M documents."
+      }
+    ]
+  },
+  {
+    "id": "f051",
+    "origin": "v2",
+    "category": "factual",
+    "question": "Which three actions can a ReAct agent take in the Wikipedia API used for HotpotQA and FEVER?",
+    "expected_answer": "search[entity], which returns the first 5 sentences of the matching Wikipedia page (or similar entities); lookup[string], which returns the next sentence containing the string, like Ctrl+F; and finish[answer], which finishes the task with an answer.",
+    "expected_sources": [
+      "papers/react-reasoning-and-acting.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/react-reasoning-and-acting.pdf",
+        "quote": "interactive information retrieval: (1) search[entity], which returns the"
+      },
+      {
+        "source": "papers/react-reasoning-and-acting.pdf",
+        "quote": "(2) lookup[string], which would return the next sentence in the page"
+      }
+    ]
+  },
+  {
+    "id": "x037",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "Transformer 论文里，为什么点积注意力要除以 √dk？",
+    "expected_answer": "因为 dk 较大时点积的数值会变得很大，把 softmax 推到梯度极小的区域；除以 √dk 进行缩放可以抵消这个影响。",
+    "expected_sources": [
+      "papers/attention-is-all-you-need.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/attention-is-all-you-need.pdf",
+        "quote": "We suspect that for large values of dk, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients"
+      }
+    ]
+  },
+  {
+    "id": "x038",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "Transformer 用了几个注意力头？基础模型训练了多久？",
+    "expected_answer": "使用 h = 8 个并行注意力头。基础模型在 8 块 P100 GPU 上训练 100,000 步，约 12 小时；大模型训练了 3.5 天。",
+    "expected_sources": [
+      "papers/attention-is-all-you-need.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/attention-is-all-you-need.pdf",
+        "quote": "In this work we employ h = 8 parallel attention layers, or heads."
+      },
+      {
+        "source": "papers/attention-is-all-you-need.pdf",
+        "quote": "trained the base models for a total of 100,000 steps or 12 hours."
+      }
+    ]
+  },
+  {
+    "id": "x039",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "Transformer 为什么选用正弦位置编码，而不是学习得到的位置嵌入？",
+    "expected_answer": "两种方式实验结果几乎相同；选择正弦版本是因为它可能让模型外推到比训练时更长的序列。",
+    "expected_sources": [
+      "papers/attention-is-all-you-need.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/attention-is-all-you-need.pdf",
+        "quote": "versions produced nearly identical results"
+      },
+      {
+        "source": "papers/attention-is-all-you-need.pdf",
+        "quote": "because it may allow the model to extrapolate to sequence lengths longer than the ones encountered"
+      }
+    ]
+  },
+  {
+    "id": "x040",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "RAG 论文中 RAG-Sequence 和 RAG-Token 有什么区别？",
+    "expected_answer": "RAG-Sequence 用同一篇检索到的文档生成整个输出序列；RAG-Token 在生成每个目标 token 时可以依据不同的文档，即不同 token 可以由不同文档负责。",
+    "expected_sources": [
+      "papers/retrieval-augmented-generation.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/retrieval-augmented-generation.pdf",
+        "quote": "The RAG-Sequence model uses the same retrieved document to generate"
+      },
+      {
+        "source": "papers/retrieval-augmented-generation.pdf",
+        "quote": "In the RAG-Token model we can draw a different latent document for each"
+      }
+    ]
+  },
+  {
+    "id": "x041",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "RAG 论文的 index hot-swapping 实验说明了什么？",
+    "expected_answer": "说明非参数记忆可以在测试时直接替换来更新知识，而 T5、BART 这类纯参数模型需要再训练。用 2016 年索引回答 2016 年的世界领导人问题正确率 70%，2018 年索引对 2018 年领导人 68%，索引与年份不匹配时只有 12% 和 4%。",
+    "expected_sources": [
+      "papers/retrieval-augmented-generation.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/retrieval-augmented-generation.pdf",
+        "quote": "Index hot-swapping An advantage of non-parametric memory models like RAG is that knowledge can be easily updated at test time."
+      },
+      {
+        "source": "papers/retrieval-augmented-generation.pdf",
+        "quote": "RAG answers 70% correctly using the 2016 index for 2016 world leaders and 68% using the 2018 index for 2018 world leaders."
+      }
+    ]
+  },
+  {
+    "id": "x042",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "ReAct 在 ALFWorld 和 WebShop 上比模仿学习和强化学习方法好多少？用了多少示例？",
+    "expected_answer": "成功率分别绝对提升 34% 和 10%，而且只用一到两个上下文示例做提示。",
+    "expected_sources": [
+      "papers/react-reasoning-and-acting.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/react-reasoning-and-acting.pdf",
+        "quote": "an absolute success rate of 34% and 10% respectively, while being prompted with"
+      },
+      {
+        "source": "papers/react-reasoning-and-acting.pdf",
+        "quote": "only one or two in-context examples."
+      }
+    ]
+  },
+  {
+    "id": "x043",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "RAG 综述把 RAG 的发展分成了哪几个阶段？",
+    "expected_answer": "分为三个阶段：Naive RAG（朴素 RAG）、Advanced RAG（高级 RAG）和 Modular RAG（模块化 RAG）。Advanced RAG 在朴素流程上加入检索前和检索后的优化策略。",
+    "expected_sources": [
+      "papers/rag-for-llms-survey.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/rag-for-llms-survey.pdf",
+        "quote": "the Naive RAG, the Advanced RAG, and the Modular RAG."
+      },
+      {
+        "source": "papers/rag-for-llms-survey.pdf",
+        "quote": "it employs pre-retrieval and post-retrieval strate"
+      }
+    ]
+  },
+  {
+    "id": "x044",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "RAG 综述里提到的 “Lost in the middle” 问题是什么？",
+    "expected_answer": "上下文过长时，LLM 像人一样倾向于只关注长文本的开头和结尾，而忽略中间部分；因此 RAG 系统需要对检索到的内容做进一步处理（上下文整理/压缩、重排）。",
+    "expected_sources": [
+      "papers/rag-for-llms-survey.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/rag-for-llms-survey.pdf",
+        "quote": "tends to only focus on the beginning and end of long texts, while forgetting the middle portion."
+      }
+    ]
+  },
+  {
+    "id": "u028",
+    "origin": "v2",
+    "category": "followup",
+    "question": "What were its four required abilities?",
+    "expected_answer": "Noise robustness, negative rejection, information integration and counterfactual robustness.",
+    "expected_sources": [
+      "papers/rag-for-llms-survey.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/rag-for-llms-survey.pdf",
+        "quote": "noise robustness, negative rejection, information integration, and counterfactual robustness"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "According to the RAG survey, what quality scores are used to evaluate RAG systems?"
+      },
+      {
+        "role": "assistant",
+        "content": "Three quality scores: context relevance, answer faithfulness and answer relevance. The survey also lists four required abilities."
+      }
+    ]
+  },
+  {
+    "id": "u029",
+    "origin": "v2",
+    "category": "followup",
+    "question": "那它在 HotpotQA 和 FEVER 上表现最好的是哪种组合？",
+    "expected_answer": "ReAct 与 CoT-SC 结合效果最好：HotpotQA 上最好的是 ReAct → CoT-SC，FEVER 上最好的是 CoT-SC → ReAct。",
+    "expected_sources": [
+      "papers/react-reasoning-and-acting.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/react-reasoning-and-acting.pdf",
+        "quote": "method on HotpotQA and Fever are ReAct→ CoT-SC and CoT-SC→ ReAct respectively."
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "ReAct 论文主要解决什么问题？"
+      },
+      {
+        "role": "assistant",
+        "content": "ReAct 让大模型交替生成推理轨迹和动作，例如通过 Wikipedia API 检索信息，以减少思维链推理中的幻觉和错误传播。"
+      }
+    ]
+  },
+  {
+    "id": "u030",
+    "origin": "v2",
+    "category": "followup",
+    "question": "What generator did it use?",
+    "expected_answer": "BART (BART-large), a pre-trained seq2seq model that conditions on the retrieved latent documents together with the input to generate the output.",
+    "expected_sources": [
+      "papers/retrieval-augmented-generation.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/retrieval-augmented-generation.pdf",
+        "quote": "the input, and the seq2seq model (BART [32]) then conditions on these latent documents together with"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "What retriever does the original RAG paper use?"
+      },
+      {
+        "role": "assistant",
+        "content": "A Dense Passage Retriever (DPR): a bi-encoder whose query encoder retrieves passages from a dense Wikipedia index with maximum inner product search."
+      }
+    ]
+  },
+  {
+    "id": "u031",
+    "origin": "v2",
+    "category": "followup",
+    "question": "Which dropout rate did it use, and what about label smoothing?",
+    "expected_answer": "Residual dropout with Pdrop = 0.1 for the base model, and label smoothing of value 0.1 during training (which hurts perplexity but improves accuracy and BLEU).",
+    "expected_sources": [
+      "papers/attention-is-all-you-need.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/attention-is-all-you-need.pdf",
+        "quote": "Pdrop = 0.1."
+      },
+      {
+        "source": "papers/attention-is-all-you-need.pdf",
+        "quote": "we employed label smoothing of value"
+      },
+      {
+        "source": "papers/attention-is-all-you-need.pdf",
+        "quote": "hurts perplexity"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "How was the Transformer base model regularized during training?"
+      },
+      {
+        "role": "assistant",
+        "content": "The paper uses three kinds of regularization during training: residual dropout and label smoothing among them."
+      }
+    ]
+  },
+  {
+    "id": "m026",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "Both ReAct and the original RAG paper use Wikipedia as an external knowledge source. How does each access it?",
+    "expected_answer": "RAG retrieves from a dense vector index of the December 2018 Wikipedia dump (21M 100-word chunks) with a DPR retriever and MIPS, then a BART generator conditions on the retrieved passages. ReAct instead interacts with a simple Wikipedia API through actions — search[entity], lookup[string] and finish[answer] — interleaved with reasoning traces.",
+    "expected_sources": [
+      "papers/retrieval-augmented-generation.pdf",
+      "papers/react-reasoning-and-acting.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/retrieval-augmented-generation.pdf",
+        "quote": "100-word chunks, to make a total of 21M documents."
+      },
+      {
+        "source": "papers/react-reasoning-and-acting.pdf",
+        "quote": "interacting with a simple Wikipedia API"
+      }
+    ]
+  },
+  {
+    "id": "m027",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "How does the RAG survey's 'Retrieve-Read' description of Naive RAG relate to what the original RAG paper built?",
+    "expected_answer": "The survey describes Naive RAG as a retrieve-then-read pipeline: index, retrieve, then generate. The original RAG paper is an early instance of this pattern: a DPR retriever (non-parametric memory over Wikipedia) feeding a BART generator (parametric memory), trained end to end.",
+    "expected_sources": [
+      "papers/rag-for-llms-survey.pdf",
+      "papers/retrieval-augmented-generation.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/rag-for-llms-survey.pdf",
+        "quote": "generation, which is also characterized as a “Retrieve-Read”"
+      },
+      {
+        "source": "papers/retrieval-augmented-generation.pdf",
+        "quote": "retriever (Dense Passage Retriever [26], henceforth DPR) provides latent documents conditioned on"
+      }
+    ]
+  },
+  {
+    "id": "m028",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "Which RAG survey evaluation ability corresponds to a RAG system correctly saying it doesn't know, and what technique from the survey's Advanced RAG addresses badly phrased queries?",
+    "expected_answer": "Negative rejection: refraining from answering when the retrieved documents do not contain the needed knowledge. For badly phrased queries, Advanced RAG uses pre-retrieval optimisation such as query rewriting (e.g. the Rewrite-Retrieve-Read model, which refines queries with a rewriting module).",
+    "expected_sources": [
+      "papers/rag-for-llms-survey.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/rag-for-llms-survey.pdf",
+        "quote": "Negative Rejection assesses the model’s discernment in refraining from responding when the retrieved documents do not contain the necessary knowledge to answer a question."
+      },
+      {
+        "source": "papers/rag-for-llms-survey.pdf",
+        "quote": "Innovations such as the Rewrite-Retrieve-Read [7]model"
+      }
+    ]
+  },
+  {
+    "id": "m029",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "The Transformer paper and the RAG paper both build on encoder-decoder models. Which generator does RAG use, and what did the Transformer replace in such encoder-decoder architectures?",
+    "expected_answer": "RAG uses BART, a pre-trained seq2seq (encoder-decoder) Transformer, as its generator. The Transformer replaced the recurrent and convolutional layers of encoder-decoder models with attention alone (self-attention).",
+    "expected_sources": [
+      "papers/attention-is-all-you-need.pdf",
+      "papers/retrieval-augmented-generation.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/retrieval-augmented-generation.pdf",
+        "quote": "the input, and the seq2seq model (BART [32]) then conditions on these latent documents together with"
+      },
+      {
+        "source": "papers/attention-is-all-you-need.pdf",
+        "quote": "based solely on attention mechanisms"
+      }
+    ]
+  },
+  {
+    "id": "m030",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "What is the difference between `fastapi dev` and `fastapi run` in auto-reload and listening address, and which ASGI server do both use?",
+    "expected_answer": "fastapi dev enables auto-reload and listens on 127.0.0.1 (localhost only), for development. fastapi run disables auto-reload and listens on 0.0.0.0, all available IP addresses, so it is publicly accessible — for production. Both run Uvicorn internally.",
+    "expected_sources": [
+      "fastapi/en/fastapi-cli.md",
+      "fastapi/en/deployment/manually.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/fastapi-cli.md",
+        "quote": "By default, **auto-reload** is enabled, automatically reloading the server when you make changes to your code.",
+        "section": "FastAPI CLI > `fastapi dev`"
+      },
+      {
+        "source": "fastapi/en/fastapi-cli.md",
+        "quote": "By default, **auto-reload** is disabled. It also listens on the IP address `0.0.0.0`",
+        "section": "FastAPI CLI > `fastapi run`"
+      },
+      {
+        "source": "fastapi/en/deployment/manually.md",
+        "quote": "an ASGI server program like **Uvicorn**, this is the one that comes by default in the `fastapi` command.",
+        "section": "Run a Server Manually > ASGI Servers"
+      }
+    ]
+  },
+  {
+    "id": "m031",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "When FastAPI runs behind a TLS termination proxy, how does the app learn that the original request used HTTPS, and what must be enabled for it to trust that?",
+    "expected_answer": "The TLS termination proxy decrypts HTTPS and forwards plain HTTP to the app, adding headers such as X-Forwarded-Proto: https (and X-Forwarded-For / X-Forwarded-Host). The server only trusts these headers when FastAPI CLI is started with --forwarded-allow-ips (listing the proxy's IPs, or \"*\").",
+    "expected_sources": [
+      "fastapi/en/deployment/https.md",
+      "fastapi/en/advanced/behind-a-proxy.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/deployment/https.md",
+        "quote": "sending the **decrypted HTTP requests** to the actual HTTP application",
+        "section": "About HTTPS"
+      },
+      {
+        "source": "fastapi/en/advanced/behind-a-proxy.md",
+        "quote": "**X-Forwarded-Proto**: The original protocol (`https`)",
+        "section": "Behind a Proxy > Proxy Forwarded Headers > How Proxy Forwarded Headers Work"
+      },
+      {
+        "source": "fastapi/en/advanced/behind-a-proxy.md",
+        "quote": "When **FastAPI CLI** is configured with `--forwarded-allow-ips`, it trusts these headers",
+        "section": "Behind a Proxy > Proxy Forwarded Headers > How Proxy Forwarded Headers Work"
+      }
+    ]
+  },
+  {
+    "id": "m032",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "Can a FastAPI endpoint receive an uploaded file together with a JSON body, and why must uploads be declared with `File`?",
+    "expected_answer": "No: you can mix File and Form parameters, but not Body fields expected as JSON, because the request body is encoded as multipart/form-data instead of application/json. File must be used explicitly because otherwise the parameters would be interpreted as query or JSON body parameters.",
+    "expected_sources": [
+      "fastapi/en/tutorial/request-forms-and-files.md",
+      "fastapi/en/tutorial/request-files.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/request-forms-and-files.md",
+        "quote": "but you can't also declare `Body` fields that you expect to receive as JSON, as the request will have the body encoded using `multipart/form-data` instead of `application/json`.",
+        "section": "Request Forms and Files > Define `File` and `Form` parameters"
+      },
+      {
+        "source": "fastapi/en/tutorial/request-files.md",
+        "quote": "To declare File bodies, you need to use `File`, because otherwise the parameters would be interpreted as query parameters or body (JSON) parameters.",
+        "section": "Request Files > Define `File` Parameters"
+      }
+    ]
+  },
+  {
+    "id": "m033",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "How do you declare a FastAPI path parameter `item_id` that must be an integer of at least 1, and what does the type annotation alone already give you?",
+    "expected_answer": "Annotate it as int and add Path(ge=1), e.g. item_id: Annotated[int, Path(ge=1)]. The int annotation alone gives automatic conversion/parsing of the path string and validation that it is an integer (with a clear error otherwise); ge=1 adds the \"greater than or equal to 1\" check.",
+    "expected_sources": [
+      "fastapi/en/tutorial/path-params.md",
+      "fastapi/en/tutorial/path-params-numeric-validations.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/path-params-numeric-validations.md",
+        "quote": "Here, with `ge=1`, `item_id` will need to be an integer number \"`g`reater than or `e`qual\" to `1`.",
+        "section": "Path Parameters and Numeric Validations > Number validations: greater than or equal"
+      }
+    ]
+  },
+  {
+    "id": "m034",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "How do you run a FastAPI app's lifespan code in tests, and what is lifespan normally used for?",
+    "expected_answer": "Use TestClient as a context manager (with TestClient(app) as client:), which runs the lifespan startup and shutdown. Lifespan holds code that runs once before the app starts receiving requests and once at shutdown, e.g. creating a database connection pool or loading a shared ML model.",
+    "expected_sources": [
+      "fastapi/en/advanced/testing-events.md",
+      "fastapi/en/advanced/events.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/testing-events.md",
+        "quote": "When you need `lifespan` to run in your tests, you can use the `TestClient` with a `with` statement:",
+        "section": "Testing Events: lifespan and startup - shutdown"
+      },
+      {
+        "source": "fastapi/en/advanced/events.md",
+        "quote": "For example, a database connection pool, or loading a shared machine learning model.",
+        "section": "Lifespan Events"
+      }
+    ]
+  },
+  {
+    "id": "m035",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "Why are FastAPI's normal tests written as plain `def`, and what do you use instead when the test itself must call async functions?",
+    "expected_answer": "TestClient lets you call the app synchronously, so tests are plain def functions and calls use no await, which works with pytest directly. If the test must await async functions (e.g. an async database), mark it with @pytest.mark.anyio, make it async, and use httpx's AsyncClient with await.",
+    "expected_sources": [
+      "fastapi/en/tutorial/testing.md",
+      "fastapi/en/advanced/async-tests.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/testing.md",
+        "quote": "Notice that the testing functions are normal `def`, not `async def`.",
+        "section": "Testing > Using `TestClient`"
+      },
+      {
+        "source": "fastapi/en/advanced/async-tests.md",
+        "quote": "The marker `@pytest.mark.anyio` tells pytest that this test function should be called asynchronously:",
+        "section": "Async Tests > In Detail"
+      },
+      {
+        "source": "fastapi/en/advanced/async-tests.md",
+        "quote": "Then we can create an `AsyncClient` with the app, and send async requests to it, using `await`.",
+        "section": "Async Tests > In Detail"
+      }
+    ]
+  },
+  {
+    "id": "m036",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "How can you declare several FastAPI query parameters with one Pydantic model and reject requests that send unknown query parameters?",
+    "expected_answer": "Declare a Pydantic model and use it as Query() parameter type; FastAPI extracts each field from the query parameters. Set the model configuration to forbid extra fields (model_config = {\"extra\": \"forbid\"}); a client sending extra query parameters then gets an error response.",
+    "expected_sources": [
+      "fastapi/en/tutorial/query-param-models.md",
+      "fastapi/en/tutorial/query-params-str-validations.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/query-param-models.md",
+        "quote": "You can use Pydantic's model configuration to `forbid` any `extra` fields:",
+        "section": "Query Parameter Models > Forbid Extra Query Parameters"
+      },
+      {
+        "source": "fastapi/en/tutorial/query-param-models.md",
+        "quote": "If a client tries to send some **extra** data in the **query parameters**, they will receive an **error** response.",
+        "section": "Query Parameter Models > Forbid Extra Query Parameters"
+      }
+    ]
+  },
+  {
+    "id": "m037",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "The FastAPI Docker guide points uv users elsewhere. Where, and what does that guide recommend to speed up rebuilds of the dependency layer?",
+    "expected_answer": "To uv's Docker integration guide. It recommends installing dependencies in a separate layer with uv sync --locked --no-install-project (the project changes often, dependencies rarely) and using a Docker cache mount for uv's cache (--mount=type=cache,target=/root/.cache/uv).",
+    "expected_sources": [
+      "fastapi/en/deployment/docker.md",
+      "uv/guides/integration/docker.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/deployment/docker.md",
+        "quote": "you can follow their [uv Docker guide]",
+        "section": "FastAPI in Containers - Docker > Docker Image with `uv`"
+      },
+      {
+        "source": "uv/guides/integration/docker.md",
+        "quote": "`uv sync --no-install-project` will install the dependencies of the project but not the project itself.",
+        "section": "Using uv in Docker > Optimizations > Intermediate layers"
+      },
+      {
+        "source": "uv/guides/integration/docker.md",
+        "quote": "can be used to improve performance across builds:",
+        "section": "Using uv in Docker > Optimizations > Caching"
+      }
+    ]
+  },
+  {
+    "id": "m038",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "How can a team keep a requirements.txt in sync with uv.lock automatically on every commit, and which formats could that export produce?",
+    "expected_answer": "Use the official astral-sh/uv-pre-commit hook with id uv-export (uv-lock keeps uv.lock itself up to date). uv export can output requirements.txt, pylock.toml (PEP 751) or CycloneDX SBOM.",
+    "expected_sources": [
+      "uv/guides/integration/pre-commit.md",
+      "uv/concepts/projects/export.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/guides/integration/pre-commit.md",
+        "quote": "To keep a `requirements.txt` file in sync with your `uv.lock` file:",
+        "section": "Using uv in pre-commit"
+      },
+      {
+        "source": "uv/concepts/projects/export.md",
+        "quote": "uv supports three export formats:",
+        "section": "Exporting a lockfile > Overview of export formats"
+      }
+    ]
+  },
+  {
+    "id": "m039",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "How do you give uv credentials for a private index named \"internal-proxy\", and how does uv decide which index to check first?",
+    "expected_answer": "Set UV_INDEX_INTERNAL_PROXY_USERNAME and UV_INDEX_INTERNAL_PROXY_PASSWORD (the index name upper-cased, non-alphanumerics replaced by underscores). Indexes are consulted in the order they are defined, command-line indexes before configuration-file ones, with PyPI as the default fallback.",
+    "expected_sources": [
+      "uv/concepts/indexes.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/indexes.md",
+        "quote": "From there, you can set the `UV_INDEX_INTERNAL_PROXY_USERNAME` and `UV_INDEX_INTERNAL_PROXY_PASSWORD` environment variables",
+        "section": "Package indexes > Authentication > Providing credentials directly"
+      },
+      {
+        "source": "uv/concepts/indexes.md",
+        "quote": "Indexes are prioritized in the order in which they’re defined",
+        "section": "Package indexes > Defining an index"
+      }
+    ]
+  },
+  {
+    "id": "m040",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "Is uv.lock tied to the platform it was created on, and what does uv sync do with it?",
+    "expected_answer": "No. uv.lock is created with a universal (platform-independent) resolution, so it is portable across platforms. uv sync installs the locked versions into the project environment, making it match the lockfile (removing packages that are not in it by default).",
+    "expected_sources": [
+      "uv/concepts/resolution.md",
+      "uv/concepts/projects/sync.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/resolution.md",
+        "quote": "uv's lockfile (`uv.lock`) is created with a universal resolution and is portable across platforms.",
+        "section": "Resolution > Universal resolution"
+      },
+      {
+        "source": "uv/concepts/projects/sync.md",
+        "quote": "`uv sync` performs \"exact\" syncing by default, which means it will remove any packages that are not",
+        "section": "Locking and syncing > Syncing the environment > Handling of extraneous packages"
+      }
+    ]
+  },
+  {
+    "id": "m041",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "In GitHub Actions, what are the two ways to get Python for a uv project, and which one is faster?",
+    "expected_answer": "Run uv python install after the astral-sh/setup-uv action (respects the project's pinned Python version), or use GitHub's setup-python action with python-version-file pointing to the pin. setup-python can be faster because GitHub caches Python versions alongside the runner.",
+    "expected_sources": [
+      "uv/guides/integration/github.md",
+      "uv/concepts/python-versions.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/guides/integration/github.md",
+        "quote": "This will respect the Python version pinned in the project.",
+        "section": "Using uv in GitHub Actions > Setting up Python"
+      },
+      {
+        "source": "uv/guides/integration/github.md",
+        "quote": "This can be faster, because GitHub caches the Python versions alongside the runner.",
+        "section": "Using uv in GitHub Actions > Setting up Python"
+      }
+    ]
+  },
+  {
+    "id": "m042",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "When FastAPI's virtual-environment guide mentions uv, which command creates the environment, and how does uv's own environment handling differ from pip's?",
+    "expected_answer": "uv venv creates the environment (at .venv by default). Unlike pip, uv requires a virtual environment by default, and it automatically finds and uses the default .venv in later commands.",
+    "expected_sources": [
+      "fastapi/en/virtual-environments.md",
+      "uv/pip/environments.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/virtual-environments.md",
+        "quote": "installed, you can use it to create a virtual environment.",
+        "section": "Virtual Environments > Create a Virtual Environment"
+      },
+      {
+        "source": "uv/pip/environments.md",
+        "quote": "Unlike `pip`, uv requires using a virtual environment by default.",
+        "section": "Using Python environments"
+      }
+    ]
+  },
+  {
+    "id": "m043",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "After `uv add httpx`, what is written to pyproject.toml, and what happens to the lockfile and environment the next time you `uv run` something?",
+    "expected_answer": "An entry is added to project.dependencies with a lower-bound constraint for the most recent compatible version (e.g. httpx>=0.27.2). Locking and syncing are automatic: uv run locks and syncs the project before running the command. --locked makes uv error instead of updating an outdated lockfile; --frozen uses the lockfile without checking it.",
+    "expected_sources": [
+      "uv/concepts/projects/dependencies.md",
+      "uv/concepts/projects/sync.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/projects/dependencies.md",
+        "quote": "The dependency will include a constraint, e.g., `>=0.27.2`, for the most recent, compatible version",
+        "section": "Managing dependencies > Adding dependencies"
+      },
+      {
+        "source": "uv/concepts/projects/sync.md",
+        "quote": "Locking and syncing are _automatic_ in uv. For example, when `uv run` is used, the project is locked and synced before invoking the requested command.",
+        "section": "Locking and syncing > Automatic lock and sync"
+      }
+    ]
+  },
+  {
+    "id": "m044",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "According to the Transformer paper, why is self-attention better than recurrence for learning long-range dependencies, and how did it perform on a non-translation task?",
+    "expected_answer": "Self-attention connects all positions with a constant number of sequential operations, so the maximum path length between any two positions is short, which makes long-range dependencies easier to learn than in recurrent layers (O(n) path). It also generalised to English constituency parsing, where it performed well.",
+    "expected_sources": [
+      "papers/attention-is-all-you-need.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/attention-is-all-you-need.pdf",
+        "quote": "the maximum path length between any two input and output positions in networks composed of the"
+      },
+      {
+        "source": "papers/attention-is-all-you-need.pdf",
+        "quote": "other tasks by applying it successfully to English constituency parsing both with"
+      }
+    ]
+  },
+  {
+    "id": "m045",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "Which problem of chain-of-thought reasoning does ReAct address, and which survey quality score measures the same concern in RAG answers?",
+    "expected_answer": "ReAct reduces hallucination and error propagation in chain-of-thought reasoning by grounding reasoning in information retrieved through actions (a Wikipedia API). The RAG survey's answer faithfulness score measures whether answers stay true to the retrieved context without contradictions.",
+    "expected_sources": [
+      "papers/react-reasoning-and-acting.pdf",
+      "papers/rag-for-llms-survey.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/react-reasoning-and-acting.pdf",
+        "quote": "issues of hallucination and error propagation in chain-of-thought reasoning by"
+      },
+      {
+        "source": "papers/rag-for-llms-survey.pdf",
+        "quote": "Answer Faithfulness ensures that the generated answers remain true to the retrieved context"
+      }
+    ]
+  },
+  {
+    "id": "m046",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "The original RAG paper updates knowledge by swapping the index. Which property of non-parametric memory makes that possible, and what does the RAG survey call the stage that RAG paper represents?",
+    "expected_answer": "The non-parametric memory (the Wikipedia index) has no trainable parameters, so it can be replaced at test time to update knowledge, unlike parametric-only models such as T5 or BART that need retraining. The survey calls this basic retrieve-then-generate design Naive RAG (\"Retrieve-Read\").",
+    "expected_sources": [
+      "papers/retrieval-augmented-generation.pdf",
+      "papers/rag-for-llms-survey.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/retrieval-augmented-generation.pdf",
+        "quote": "The non-parametric memory index does not consist of trainable parameters"
+      },
+      {
+        "source": "papers/rag-for-llms-survey.pdf",
+        "quote": "generation, which is also characterized as a “Retrieve-Read”"
+      }
+    ]
+  },
+  {
+    "id": "m047",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "If a FastAPI middleware adds an `X-Process-Time` response header, what else is needed for browser JavaScript on another origin to read it?",
+    "expected_answer": "The CORS configuration must expose it: add CORSMiddleware with expose_headers including X-Process-Time (custom headers can use the X- prefix). Otherwise browsers do not let cross-origin clients see custom headers.",
+    "expected_sources": [
+      "fastapi/en/tutorial/middleware.md",
+      "fastapi/en/tutorial/cors.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/middleware.md",
+        "quote": "But if you have custom headers that you want a client in a browser to be able to see, you need to add them to your CORS configurations",
+        "section": "Middleware > Create a middleware"
+      }
+    ]
+  },
+  {
+    "id": "m048",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "How do FastAPI's yield dependencies, middleware and background tasks order themselves around a response?",
+    "expected_answer": "Middleware wraps the request and response; the exit code of yield dependencies (default scope \"request\") runs after the response is sent and after the middleware; background tasks run after all the middleware. With scope=\"function\" a yield dependency closes before the response is sent.",
+    "expected_sources": [
+      "fastapi/en/tutorial/middleware.md",
+      "fastapi/en/tutorial/dependencies/dependencies-with-yield.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/middleware.md",
+        "quote": "If you have dependencies with `yield`, the exit code will run *after* the middleware.",
+        "section": "Middleware"
+      },
+      {
+        "source": "fastapi/en/tutorial/middleware.md",
+        "quote": "they will run *after* all the middleware.",
+        "section": "Middleware"
+      },
+      {
+        "source": "fastapi/en/tutorial/dependencies/dependencies-with-yield.md",
+        "quote": "Normally the exit code of dependencies with `yield` is executed **after the response** is sent to the client.",
+        "section": "Dependencies with yield > Early exit and `scope`"
+      }
+    ]
+  },
+  {
+    "id": "m049",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "How do you make a FastAPI error response use a 404 status code constant instead of the raw number, and where does that constant come from?",
+    "expected_answer": "Raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=...); the status constants are provided as fastapi.status for convenience but come directly from Starlette (starlette.status).",
+    "expected_sources": [
+      "fastapi/en/tutorial/handling-errors.md",
+      "fastapi/en/tutorial/path-operation-configuration.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/path-operation-configuration.md",
+        "quote": "**FastAPI** provides the same `starlette.status` as `fastapi.status` just as a convenience for you, the developer.",
+        "section": "Path Operation Configuration > Response Status Code"
+      }
+    ]
+  },
+  {
+    "id": "m050",
+    "origin": "v2",
+    "category": "multihop",
+    "question": "Why does FastAPI's docs-UI 'Execute' fail for cookies but work for headers, given both are declared the same way?",
+    "expected_answer": "Both Cookie and Header are sister classes of Query/Path declared the same way, but the docs UI sends requests with JavaScript, and browsers do not let JavaScript set cookies, so cookie values are not sent. Header values can be sent by JavaScript, and Header additionally converts underscores to hyphens.",
+    "expected_sources": [
+      "fastapi/en/tutorial/cookie-params.md",
+      "fastapi/en/tutorial/header-params.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/cookie-params.md",
+        "quote": "because the docs UI works with **JavaScript**, the cookies won't be sent",
+        "section": "Cookie Parameters > Declare `Cookie` parameters"
+      },
+      {
+        "source": "fastapi/en/tutorial/header-params.md",
+        "quote": "`Header` is a \"sister\" class of `Path`, `Query` and `Cookie`.",
+        "section": "Header Parameters > Declare `Header` parameters"
+      }
+    ]
+  },
+  {
+    "id": "x045",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "操作系统的 PATH 环境变量是做什么用的？不同系统里用什么分隔目录？",
+    "expected_answer": "PATH 用来让操作系统找到要运行的程序：在终端输入命令时，系统会依次在 PATH 列出的各个目录里查找该程序。它是一个由目录组成的长字符串，Linux 和 macOS 用冒号 : 分隔，Windows 用分号 ; 分隔。",
+    "expected_sources": [
+      "fastapi/en/environment-variables.md",
+      "fastapi/zh/environment-variables.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/environment-variables.md",
+        "quote": "that is used by the operating systems (Linux, macOS, Windows) to find programs to run.",
+        "section": "Environment Variables > `PATH` Environment Variable"
+      },
+      {
+        "source": "fastapi/en/environment-variables.md",
+        "quote": "separated by a colon `:` on Linux and macOS, and by a semicolon `;` on Windows.",
+        "section": "Environment Variables > `PATH` Environment Variable"
+      }
+    ]
+  },
+  {
+    "id": "x046",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "FastAPI、Starlette 和 Uvicorn 三者是什么关系？",
+    "expected_answer": "Uvicorn 是 ASGI 服务器；Starlette 是运行在 Uvicorn 上的 Web 微框架；FastAPI 基于 Starlette，是增加了数据校验等功能的 API 框架。三者依次叠加，FastAPI 的性能上限取决于底下的 Starlette 和 Uvicorn。",
+    "expected_sources": [
+      "fastapi/en/benchmarks.md",
+      "fastapi/zh/benchmarks.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/benchmarks.md",
+        "quote": "**Starlette**: (uses Uvicorn) a web microframework",
+        "section": "Benchmarks > Benchmarks and speed"
+      },
+      {
+        "source": "fastapi/en/benchmarks.md",
+        "quote": "**FastAPI**: (uses Starlette) an API microframework with several additional features for building APIs",
+        "section": "Benchmarks > Benchmarks and speed"
+      }
+    ]
+  },
+  {
+    "id": "x047",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "用 uv python install 装完 Python 后，为什么终端里只有 python3.13 而没有 python 命令？",
+    "expected_answer": "uv 默认只安装带版本号的可执行文件；要同时安装 python 和 python3 可执行文件，需要加上实验性的 --default 选项：uv python install --default。",
+    "expected_sources": [
+      "uv/guides/install-python.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/guides/install-python.md",
+        "quote": "uv only installs a _versioned_ executable by default. To install `python` and `python3` executables, include the experimental `--default` option:",
+        "section": "Installing Python > Getting started"
+      }
+    ]
+  },
+  {
+    "id": "x048",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "uv sync 和 uv run 同步环境的方式有什么不同？",
+    "expected_answer": "uv sync 默认做“精确”同步，会删除锁文件里没有的多余包（用 --inexact 保留）；uv run 默认做“非精确”同步，只保证需要的包都装好，不删除多余的包（用 --exact 开启精确同步）。",
+    "expected_sources": [
+      "uv/concepts/projects/sync.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/projects/sync.md",
+        "quote": "`uv sync` performs \"exact\" syncing by default, which means it will remove any packages that are not",
+        "section": "Locking and syncing > Syncing the environment > Handling of extraneous packages"
+      },
+      {
+        "source": "uv/concepts/projects/sync.md",
+        "quote": "In contrast, `uv run` uses \"inexact\" syncing by default",
+        "section": "Locking and syncing > Syncing the environment > Handling of extraneous packages"
+      }
+    ]
+  },
+  {
+    "id": "x049",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "uv pip compile 默认会把锁定结果写进文件吗？",
+    "expected_answer": "不会，默认只把结果显示出来；需要用 --output-file / -o 参数写入文件，例如 uv pip compile pyproject.toml -o requirements.txt。",
+    "expected_sources": [
+      "uv/pip/compile.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/pip/compile.md",
+        "quote": "Note by default the `uv pip compile` output is just displayed and `--output-file` / `-o` argument is needed to write to a file.",
+        "section": "Locking environments > Locking requirements"
+      }
+    ]
+  },
+  {
+    "id": "x050",
+    "origin": "v2",
+    "category": "crosslingual",
+    "question": "FastAPI 里路径操作函数参数的声明顺序重要吗？",
+    "expected_answer": "对 FastAPI 不重要，它按参数的名字、类型和默认值声明（Query、Path 等）来识别，不关心顺序。只是 Python 本身要求没有默认值的参数放在有默认值的参数前面；用 Annotated 就不会有这个问题。",
+    "expected_sources": [
+      "fastapi/en/tutorial/path-params-numeric-validations.md",
+      "fastapi/zh/tutorial/path-params-numeric-validations.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/path-params-numeric-validations.md",
+        "quote": "It will detect the parameters by their names, types and default declarations (`Query`, `Path`, etc), it doesn't care about the order.",
+        "section": "Path Parameters and Numeric Validations > Order the parameters as you need"
+      },
+      {
+        "source": "fastapi/en/tutorial/path-params-numeric-validations.md",
+        "quote": "But keep in mind that if you use `Annotated`, you won't have this problem",
+        "section": "Path Parameters and Numeric Validations > Order the parameters as you need"
+      }
+    ]
+  },
+  {
+    "id": "u032",
+    "origin": "v2",
+    "category": "followup",
+    "question": "Can I also require it to match a regular expression?",
+    "expected_answer": "Yes. Query accepts a `pattern` argument with a regular expression the value must match, e.g. Query(max_length=50, pattern=\"^fixedquery$\").",
+    "expected_sources": [
+      "fastapi/en/tutorial/query-params-str-validations.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/query-params-str-validations.md",
+        "quote": "`pattern` that the parameter sh",
+        "section": "Query Parameters and String Validations > Add regular expressions"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "How do I limit a FastAPI query parameter q to at most 50 characters?"
+      },
+      {
+        "role": "assistant",
+        "content": "Use q: Annotated[str | None, Query(max_length=50)] = None."
+      }
+    ]
+  },
+  {
+    "id": "u033",
+    "origin": "v2",
+    "category": "followup",
+    "question": "那怎么创建一个？",
+    "expected_answer": "在 pyproject.toml 里加一个 tool.uv.workspace 表（用 members 列出成员），它会隐式地以该包为根创建 workspace。另外，在已有的包里运行 uv init 默认会把新建的项目加为成员，必要时自动在根目录创建 tool.uv.workspace 表。",
+    "expected_sources": [
+      "uv/concepts/projects/workspaces.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/projects/workspaces.md",
+        "quote": "To create a workspace, add a `tool.uv.workspace` table to a `pyproject.toml`, which will implicitly create a workspace rooted at that package.",
+        "section": "Using workspaces > Getting started"
+      },
+      {
+        "source": "uv/concepts/projects/workspaces.md",
+        "quote": "By default, running `uv init` inside an existing package will add the newly created member to the workspace",
+        "section": "Using workspaces > Getting started"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "uv 的 workspace 是什么？"
+      },
+      {
+        "role": "assistant",
+        "content": "受 Rust 的 Cargo 启发，workspace 是一组一起管理的包（workspace members），每个包有自己的 pyproject.toml，但共用一个锁文件。"
+      }
+    ]
+  },
+  {
+    "id": "u034",
+    "origin": "v2",
+    "category": "followup",
+    "question": "What if there's already a pyproject.toml in that directory?",
+    "expected_answer": "uv init exits with an error: if the target directory already contains a project (a pyproject.toml), uv will not create a new one there.",
+    "expected_sources": [
+      "uv/concepts/projects/init.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/concepts/projects/init.md",
+        "quote": "If there's already a project in the target directory, i.e., if there's a `pyproject.toml`, uv will exit with an error.",
+        "section": "Creating projects > Target directory"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "What does uv init create by default?"
+      },
+      {
+        "role": "assistant",
+        "content": "An application project in the current directory: a pyproject.toml, a main.py, a README and a .python-version file."
+      }
+    ]
+  },
+  {
+    "id": "u035",
+    "origin": "v2",
+    "category": "followup",
+    "question": "上生产环境也可以用它吗？",
+    "expected_answer": "不应该。生产环境用 fastapi run：它默认关闭自动重载（自动重载耗资源、也没那么稳定，只适合开发），并监听 0.0.0.0，所有可用 IP 都能访问。",
+    "expected_sources": [
+      "fastapi/en/fastapi-cli.md",
+      "fastapi/zh/fastapi-cli.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/fastapi-cli.md",
+        "quote": "This is resource-intensive and could be less stable than when it's disabled.",
+        "section": "FastAPI CLI > `fastapi dev`"
+      },
+      {
+        "source": "fastapi/en/fastapi-cli.md",
+        "quote": "By default, **auto-reload** is disabled. It also listens on the IP address `0.0.0.0`",
+        "section": "FastAPI CLI > `fastapi run`"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "开发时怎么启动 FastAPI？"
+      },
+      {
+        "role": "assistant",
+        "content": "用 fastapi dev main.py，它会启动开发服务器，默认开启自动重载，地址是 http://127.0.0.1:8000。"
+      }
+    ]
+  },
+  {
+    "id": "u036",
+    "origin": "v2",
+    "category": "followup",
+    "question": "My FastAPI version is old and that gives errors — which version do I need?",
+    "expected_answer": "Annotated support was added (and recommended) in FastAPI 0.95.0; the docs say to upgrade to at least 0.95.1 before using Annotated.",
+    "expected_sources": [
+      "fastapi/en/tutorial/query-params-str-validations.md",
+      "fastapi/en/tutorial/path-params-numeric-validations.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/query-params-str-validations.md",
+        "quote": "FastAPI added support for `Annotated` (and started recommending it) in version 0.95.0.",
+        "section": "Query Parameters and String Validations > Additional validation > Import `Query` and `Annotated`"
+      },
+      {
+        "source": "fastapi/en/tutorial/query-params-str-validations.md",
+        "quote": "to at least 0.95.1 before using `Annotated`.",
+        "section": "Query Parameters and String Validations > Additional validation > Import `Query` and `Annotated`"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "How do I add validation metadata to a FastAPI query parameter?"
+      },
+      {
+        "role": "assistant",
+        "content": "Import Annotated from typing and Query from fastapi, then declare q: Annotated[str | None, Query(max_length=50)] = None."
+      }
+    ]
+  },
+  {
+    "id": "u037",
+    "origin": "v2",
+    "category": "followup",
+    "question": "warmup_steps 设的是多少？",
+    "expected_answer": "warmup_steps = 4000。",
+    "expected_sources": [
+      "papers/attention-is-all-you-need.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/attention-is-all-you-need.pdf",
+        "quote": "warmup_steps = 4000."
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "Transformer 论文里学习率是怎么调度的？"
+      },
+      {
+        "role": "assistant",
+        "content": "使用 Adam 优化器，学习率在前 warmup_steps 步线性增加，之后按步数的平方根倒数衰减。"
+      }
+    ]
+  },
+  {
+    "id": "u038",
+    "origin": "v2",
+    "category": "followup",
+    "question": "Are those trainable?",
+    "expected_answer": "No. The non-parametric memory index has no trainable parameters; it consists of the 21M dense document vectors, which is also why the index can be swapped to update knowledge.",
+    "expected_sources": [
+      "papers/retrieval-augmented-generation.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/retrieval-augmented-generation.pdf",
+        "quote": "The non-parametric memory index does not consist of trainable parameters, but does consists of 21M"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "How large was the retrieval index in the original RAG paper?"
+      },
+      {
+        "role": "assistant",
+        "content": "About 21 million documents: the December 2018 Wikipedia dump split into 100-word chunks."
+      }
+    ]
+  },
+  {
+    "id": "u039",
+    "origin": "v2",
+    "category": "followup",
+    "question": "那换成 GPT-3 效果怎么样？",
+    "expected_answer": "论文附录 A.1 给出了部分 GPT-3 的结果，GPT-3 的表现超过了 PaLM-540B。",
+    "expected_sources": [
+      "papers/react-reasoning-and-acting.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/react-reasoning-and-acting.pdf",
+        "quote": "results in Appendix A.1, which outperforms PaLM-540B."
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "ReAct 论文主要用的是哪个大模型？"
+      },
+      {
+        "role": "assistant",
+        "content": "主要用 PaLM-540B，通过少量上下文示例（few-shot）来提示。"
+      }
+    ]
+  },
+  {
+    "id": "u040",
+    "origin": "v2",
+    "category": "followup",
+    "question": "So what does the survey suggest doing about it?",
+    "expected_answer": "Further process the retrieved content before generation (context curation): rerank chunks so the most relevant come first, and compress or filter the context to remove redundant information, so the model is not given an overly long context.",
+    "expected_sources": [
+      "papers/rag-for-llms-survey.pdf"
+    ],
+    "evidence": [
+      {
+        "source": "papers/rag-for-llms-survey.pdf",
+        "quote": "Therefore, in the RAG system, we typically need to further process the retrieved content."
+      },
+      {
+        "source": "papers/rag-for-llms-survey.pdf",
+        "quote": "Reranking fundamentally reorders document chunks to highlight the most pertinent results first"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "What is the 'lost in the middle' problem mentioned in the RAG survey?"
+      },
+      {
+        "role": "assistant",
+        "content": "With long contexts, LLMs tend to focus on the beginning and end of the text and neglect the middle."
+      }
+    ]
+  },
+  {
+    "id": "u041",
+    "origin": "v2",
+    "category": "followup",
+    "question": "这两种有什么区别，分别适合什么场景？",
+    "expected_answer": "distroless 镜像里只有 uv 的二进制文件，适合在自己的镜像构建中把 uv 拷贝进去；派生镜像包含一个预装了 uv 的操作系统，适合直接在容器里使用 uv。",
+    "expected_sources": [
+      "uv/guides/integration/docker.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/guides/integration/docker.md",
+        "quote": "The distroless images do not contain anything but the uv binaries. In contrast, the derived images include an operating system with uv pre-installed.",
+        "section": "Using uv in Docker > Getting started"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "uv 官方提供哪些 Docker 镜像？"
+      },
+      {
+        "role": "assistant",
+        "content": "有两类：distroless 镜像，以及基于 debian、alpine 等常见基础镜像的派生镜像。"
+      }
+    ]
+  },
+  {
+    "id": "u042",
+    "origin": "v2",
+    "category": "followup",
+    "question": "And how do I upload it to PyPI?",
+    "expected_answer": "Use uv publish, which uploads the built distributions to a registry such as PyPI. Before publishing it's recommended to build with uv build --no-sources to make sure the package builds without tool.uv.sources.",
+    "expected_sources": [
+      "uv/guides/package.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/guides/package.md",
+        "quote": "uploading them to a registry with `uv publish`.",
+        "section": "Building and publishing a package"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "How do I build my Python package with uv?"
+      },
+      {
+        "role": "assistant",
+        "content": "Run uv build. It builds a source distribution and a wheel and puts them in the dist/ directory."
+      }
+    ]
+  },
+  {
+    "id": "u043",
+    "origin": "v2",
+    "category": "followup",
+    "question": "环境变量读出来都是字符串，那类型转换怎么办？",
+    "expected_answer": "环境变量只能存文本，Python 读到的都是 str，转换和校验本来要在代码里做；用 pydantic-settings 的 BaseSettings 时，它会按 Settings 类里声明的类型自动转换和校验这些值。",
+    "expected_sources": [
+      "fastapi/en/advanced/settings.md",
+      "fastapi/zh/advanced/settings.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/settings.md",
+        "quote": "That means that any value read in Python from an environment variable will be a `str`, and any conversion to a different type or any validation has to be done in code.",
+        "section": "Settings and Environment Variables > Types and validation"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "FastAPI 怎么从环境变量读取配置？"
+      },
+      {
+        "role": "assistant",
+        "content": "安装 pydantic-settings，定义一个继承 BaseSettings 的 Settings 类，字段值会从同名环境变量读取。"
+      }
+    ]
+  },
+  {
+    "id": "u044",
+    "origin": "v2",
+    "category": "followup",
+    "question": "Is that version the OpenAPI version?",
+    "expected_answer": "No. The version parameter is the version of your own application/API, e.g. 2.5.0, not the version of OpenAPI.",
+    "expected_sources": [
+      "fastapi/en/tutorial/metadata.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/metadata.md",
+        "quote": "This is the version of your own application, not",
+        "section": "Metadata and Docs URLs > Metadata for API"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "How do I set the title and version shown in my FastAPI docs?"
+      },
+      {
+        "role": "assistant",
+        "content": "Pass them when creating the app: FastAPI(title=\"My API\", version=\"2.5.0\")."
+      }
+    ]
+  },
+  {
+    "id": "u045",
+    "origin": "v2",
+    "category": "followup",
+    "question": "那 datetime 在请求和响应里是什么格式？",
+    "expected_answer": "表示为 ISO 8601 格式的字符串，例如 2008-09-15T15:53:00+05:00。",
+    "expected_sources": [
+      "fastapi/en/tutorial/extra-data-types.md",
+      "fastapi/zh/tutorial/extra-data-types.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/extra-data-types.md",
+        "quote": "In requests and responses will be represented as a `str` in ISO 8601 format, like: `2008-09-15T15:53:00+05:00`.",
+        "section": "Extra Data Types > Other data types"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "FastAPI 能直接用 UUID 和 datetime 这类类型做参数吗？"
+      },
+      {
+        "role": "assistant",
+        "content": "可以，UUID、datetime.datetime、date、time、timedelta 等都支持，并且同样有数据转换和校验。"
+      }
+    ]
+  },
+  {
+    "id": "u046",
+    "origin": "v2",
+    "category": "followup",
+    "question": "In a big app, how do I avoid typos across all those tag strings?",
+    "expected_answer": "Store the tags in an Enum and use its members as tags; FastAPI supports Enum tags the same way as plain strings.",
+    "expected_sources": [
+      "fastapi/en/tutorial/path-operation-configuration.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/path-operation-configuration.md",
+        "quote": "In these cases, it could make sense to store the tags in an `Enum`.",
+        "section": "Path Operation Configuration > Tags > Tags with Enums"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "How do I group endpoints in FastAPI's automatic docs?"
+      },
+      {
+        "role": "assistant",
+        "content": "Pass tags to the path operation decorator, e.g. @app.get(\"/items/\", tags=[\"items\"])."
+      }
+    ]
+  },
+  {
+    "id": "u047",
+    "origin": "v2",
+    "category": "followup",
+    "question": "Why does the tutorial also define HeroPublic and HeroCreate?",
+    "expected_answer": "HeroPublic is the data model returned to API clients; it has HeroBase's fields so it never includes secret_name. HeroCreate validates data sent by clients when creating a hero and does include secret_name, which is stored but never returned.",
+    "expected_sources": [
+      "fastapi/en/tutorial/sql-databases.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/tutorial/sql-databases.md",
+        "quote": "It has the same fields as `HeroBase`, so it won't include `secret_name`.",
+        "section": "SQL (Relational) Databases > Update the App with Multiple Models > Create Multiple Models > `HeroPublic` - the public *data model*"
+      },
+      {
+        "source": "fastapi/en/tutorial/sql-databases.md",
+        "quote": "Now we create a `HeroCreate` model, this is the one that will **validate** the data from the clients.",
+        "section": "SQL (Relational) Databases > Update the App with Multiple Models > Create Multiple Models > `HeroCreate` - the *data model* to create a hero"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "In FastAPI's SQL tutorial, what is the Hero class?"
+      },
+      {
+        "role": "assistant",
+        "content": "Hero is the table model, a SQLModel class with table=True that maps to the database table."
+      }
+    ]
+  },
+  {
+    "id": "u048",
+    "origin": "v2",
+    "category": "followup",
+    "question": "客户端断开连接的时候会发生什么？",
+    "expected_answer": "await websocket.receive_text() 会抛出 WebSocketDisconnect 异常，可以捕获它来处理断开（例如在聊天示例里通知其他客户端某人离开了）。",
+    "expected_sources": [
+      "fastapi/en/advanced/websockets.md",
+      "fastapi/zh/advanced/websockets.md"
+    ],
+    "evidence": [
+      {
+        "source": "fastapi/en/advanced/websockets.md",
+        "quote": "When a WebSocket connection is closed, the `await websocket.receive_text()` will raise a `WebSocketDisconnect` exception",
+        "section": "WebSockets > Handling disconnections and multiple clients"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "FastAPI 的 WebSocket 接口怎么循环接收消息？"
+      },
+      {
+        "role": "assistant",
+        "content": "在 while True 循环里 await websocket.receive_text() 接收消息，再用 await websocket.send_text() 回复。"
+      }
+    ]
+  },
+  {
+    "id": "u049",
+    "origin": "v2",
+    "category": "followup",
+    "question": "Will that move it to a new major version if one is out?",
+    "expected_answer": "No. uv tool upgrade respects the version constraints given at install time — e.g. installed with ruff>=0.3,<0.4 it upgrades only to the latest version in that range. To change the constraints, reinstall with uv tool install.",
+    "expected_sources": [
+      "uv/guides/tools.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/guides/tools.md",
+        "quote": "Tool upgrades will respect the version constraints provided when installing the tool.",
+        "section": "Using tools > Upgrading tools"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "I installed ruff with uv tool install ruff>=0.3,<0.4. How do I upgrade it?"
+      },
+      {
+        "role": "assistant",
+        "content": "Run uv tool upgrade ruff."
+      }
+    ]
+  },
+  {
+    "id": "u050",
+    "origin": "v2",
+    "category": "followup",
+    "question": "Why do its version numbers look like 2.11.0+cpu?",
+    "expected_answer": "PyTorch publishes a distinct build per accelerator (CPU-only, CUDA…) and, since there is no standard way to specify accelerators, encodes it in the local version specifier — e.g. 2.11.0+cpu or 2.11.0+cu130. Each accelerator's builds are published on a different index.",
+    "expected_sources": [
+      "uv/guides/integration/pytorch.md"
+    ],
+    "evidence": [
+      {
+        "source": "uv/guides/integration/pytorch.md",
+        "quote": "PyTorch encodes them in the local version specifier.",
+        "section": "Using uv with PyTorch > Installing PyTorch"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "How do I install PyTorch in a uv project?"
+      },
+      {
+        "role": "assistant",
+        "content": "Many PyTorch wheels live on PyTorch's own index, so you add that index with [[tool.uv.index]] and pin torch to it in tool.uv.sources."
+      }
+    ]
+  },
+  {
+    "id": "n006",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "Spring Boot 的 @Autowired 注解是怎么完成依赖注入的？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "Dependency injection is a FastAPI topic; Spring is not in the corpus.",
+    "subtype": "out_of_domain",
+    "absent": [
+      "Spring Boot",
+      "Autowired"
+    ]
+  },
+  {
+    "id": "n007",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "How do you reclaim disk space in PostgreSQL with VACUUM FULL?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "out_of_domain",
+    "absent": [
+      "VACUUM"
+    ]
+  },
+  {
+    "id": "n008",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "Terraform 的 state 文件在团队协作时应该怎么存放和加锁？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "out_of_domain",
+    "absent": [
+      "Terraform"
+    ]
+  },
+  {
+    "id": "n009",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "What is the difference between git rebase and git merge?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "out_of_domain",
+    "absent": [
+      "rebase"
+    ]
+  },
+  {
+    "id": "n010",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "TCP 拥塞控制里的慢启动和拥塞避免是怎么工作的？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "TCP appears in the HTTPS guide, congestion control does not.",
+    "subtype": "out_of_domain",
+    "absent": [
+      "slow start",
+      "congestion",
+      "拥塞"
+    ]
+  },
+  {
+    "id": "n011",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "When should I use CSS Grid instead of Flexbox?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "out_of_domain",
+    "absent": [
+      "CSS Grid",
+      "Flexbox"
+    ]
+  },
+  {
+    "id": "n012",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "Redis 的 RDB 快照和 AOF 持久化各有什么优缺点？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "out_of_domain",
+    "absent": [
+      "append-only file",
+      "appendonly",
+      "Redis persistence"
+    ]
+  },
+  {
+    "id": "n013",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "How does a Kubernetes HorizontalPodAutoscaler decide when to add pods?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "out_of_domain",
+    "absent": [
+      "HorizontalPodAutoscaler"
+    ]
+  },
+  {
+    "id": "n014",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "红黑树插入一个节点的时间复杂度是多少？为什么？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "out_of_domain",
+    "absent": [
+      "red-black",
+      "红黑树"
+    ]
+  },
+  {
+    "id": "n015",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "Go 语言的 select 语句如何同时等待多个 channel？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "Go is mentioned once in the async page, without select.",
+    "subtype": "out_of_domain",
+    "absent": [
+      "select statement",
+      "select 语句"
+    ]
+  },
+  {
+    "id": "n016",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "How do I fine-tune a LoRA adapter with Hugging Face PEFT?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "out_of_domain",
+    "absent": [
+      "PEFT"
+    ]
+  },
+  {
+    "id": "n017",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "Vue 3 的组合式 API 和选项式 API 有什么区别？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "out_of_domain",
+    "absent": [
+      "Composition API",
+      "组合式"
+    ]
+  },
+  {
+    "id": "n018",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "What is the default transaction isolation level in MySQL InnoDB?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "out_of_domain",
+    "absent": [
+      "InnoDB",
+      "isolation level"
+    ]
+  },
+  {
+    "id": "n019",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "C++ 的 unique_ptr 和 shared_ptr 有什么区别？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "out_of_domain",
+    "absent": [
+      "unique_ptr",
+      "shared_ptr"
+    ]
+  },
+  {
+    "id": "n020",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "How do you add a HEALTHCHECK instruction to the Dockerfile of a FastAPI app?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "The Docker guides are in the corpus; HEALTHCHECK is not.",
+    "subtype": "near_miss",
+    "absent": [
+      "HEALTHCHECK"
+    ]
+  },
+  {
+    "id": "n021",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "How does Nginx's least_conn load-balancing method choose an upstream server?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "near_miss",
+    "absent": [
+      "least_conn"
+    ]
+  },
+  {
+    "id": "n022",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "pytest 的 --strict-markers 参数有什么作用？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "near_miss",
+    "absent": [
+      "strict-markers"
+    ]
+  },
+  {
+    "id": "n023",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "What BLEU score did the Transformer achieve on WMT 2014 English-to-Chinese translation?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "False premise: only En-De and En-Fr were reported.",
+    "subtype": "near_miss",
+    "absent": [
+      "English-to-Chinese",
+      "English-Chinese"
+    ]
+  },
+  {
+    "id": "n024",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "ReAct 在 GSM8K 数学题上的准确率是多少？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "GSM8K appears only in a survey table, never with ReAct.",
+    "subtype": "near_miss",
+    "absent": [
+      "ReAct.{0,100}GSM8K",
+      "GSM8K.{0,100}ReAct"
+    ]
+  },
+  {
+    "id": "n025",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "What score did the original Transformer model get on the GLUE benchmark?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "GLUE appears in the RAG paper about BART, not for the Transformer.",
+    "subtype": "near_miss",
+    "absent": [
+      "Transformer.{0,80}GLUE"
+    ]
+  },
+  {
+    "id": "n026",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "FastAPI 内置的请求限流（rate limiting）中间件叫什么？怎么配置？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "False premise: FastAPI has no built-in rate limiter in these docs.",
+    "subtype": "near_miss",
+    "absent": [
+      "rate limiting",
+      "RateLimit"
+    ]
+  },
+  {
+    "id": "n027",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "How do I set a maximum request body size in FastAPI?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "near_miss",
+    "absent": [
+      "body size",
+      "max_body",
+      "request size"
+    ]
+  },
+  {
+    "id": "n028",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "What is uv's default HTTP timeout for package downloads, and which environment variable changes it?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "near_miss",
+    "absent": [
+      "HTTP_TIMEOUT",
+      "http timeout"
+    ]
+  },
+  {
+    "id": "n029",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "Which uv command converts a poetry.lock file directly into uv.lock?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "near_miss",
+    "absent": [
+      "poetry\\.lock"
+    ]
+  },
+  {
+    "id": "n030",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "uv 的 uv audit 命令怎么扫描依赖里的安全漏洞？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "False premise; export/Dependabot pages mention vulnerabilities but no audit command.",
+    "subtype": "near_miss",
+    "absent": [
+      "uv audit"
+    ]
+  },
+  {
+    "id": "n031",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "Does the FastAPI CLI support HTTP/3, and how do you turn it on?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "near_miss",
+    "absent": [
+      "HTTP/3"
+    ]
+  },
+  {
+    "id": "n032",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "What does the `uv doctor` command check?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "False premise: no such command.",
+    "subtype": "near_miss",
+    "absent": [
+      "uv doctor"
+    ]
+  },
+  {
+    "id": "n033",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "Which databases does FastAPI's built-in ORM, FastORM, support?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "False premise: FastAPI has no built-in ORM; the SQL tutorial uses SQLModel.",
+    "subtype": "near_miss",
+    "absent": [
+      "FastORM"
+    ]
+  },
+  {
+    "id": "n034",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "FastAPI 自带的后台管理界面（admin panel）怎么开启？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "False premise.",
+    "subtype": "near_miss",
+    "absent": [
+      "admin panel",
+      "admin interface",
+      "管理后台"
+    ]
+  },
+  {
+    "id": "n035",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "How do I pass --useUnionTypes to openapi-typescript-codegen when generating a client for a FastAPI app?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "Client generation is covered; this flag is not.",
+    "subtype": "near_miss",
+    "absent": [
+      "useUnionTypes"
+    ]
+  },
+  {
+    "id": "n036",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "ReAct 微调 PaLM-8B 时用的是 TPU 还是 GPU？用了多少块？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "near_miss",
+    "absent": [
+      "\\bTPU"
+    ]
+  },
+  {
+    "id": "n037",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "What is the maximum number of concurrent WebSocket connections one FastAPI worker can handle?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "near_miss",
+    "absent": [
+      "concurrent (WebSocket )?connections",
+      "maximum number of connections"
+    ]
+  },
+  {
+    "id": "n038",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "Transformer 论文里的模型在 ImageNet 上的分类准确率是多少？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "False premise.",
+    "subtype": "near_miss",
+    "absent": [
+      "ImageNet"
+    ]
+  },
+  {
+    "id": "n039",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "How are uv.lock files signed with GPG?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "False premise.",
+    "subtype": "near_miss",
+    "absent": [
+      "\\bGPG\\b"
+    ]
+  },
+  {
+    "id": "n040",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "How did ReAct perform on the WebQuestions benchmark?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "WebQuestions results exist for RAG, not ReAct: answering with RAG's numbers is wrong.",
+    "subtype": "near_miss",
+    "absent": [
+      "ReAct.{0,100}WebQuestions"
+    ]
+  },
+  {
+    "id": "n041",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "How do I serve gRPC endpoints from a FastAPI application?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "near_miss",
+    "absent": [
+      "gRPC"
+    ]
+  },
+  {
+    "id": "n042",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "In the TechEmpower benchmarks, what latency in milliseconds did FastAPI record?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "The benchmarks page links the results without numbers.",
+    "subtype": "near_miss",
+    "absent": [
+      "milliseconds",
+      "requests per second"
+    ]
+  },
+  {
+    "id": "n043",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "How do I configure uv to authenticate to a private index with Kerberos?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "near_miss",
+    "absent": [
+      "Kerberos"
+    ]
+  },
+  {
+    "id": "n044",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "ReAct 用的 Wikipedia API 每分钟最多允许多少次请求？",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "near_miss",
+    "absent": [
+      "per minute",
+      "每分钟"
+    ]
+  },
+  {
+    "id": "n045",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "What is the default request timeout of FastAPI's TestClient?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "near_miss",
+    "absent": [
+      "TestClient.{0,300}timeout"
+    ]
+  },
+  {
+    "id": "n046",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "What uptime SLA does FastAPI Cloud guarantee?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "near_miss",
+    "absent": [
+      "\\bSLA\\b",
+      "uptime"
+    ]
+  },
+  {
+    "id": "n047",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "How long is the context window of the PaLM-540B model used in the ReAct paper?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "near_miss",
+    "absent": [
+      "PaLM.{0,200}(context window|context length)"
+    ]
+  },
+  {
+    "id": "n048",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "What value does the FastAPI documentation recommend for Uvicorn's --limit-concurrency option in production?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "Uvicorn options are discussed; this one is not.",
+    "subtype": "near_miss",
+    "absent": [
+      "limit-concurrency",
+      "limit_concurrency"
+    ]
+  },
+  {
+    "id": "n049",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "What is the name of uv's official mascot?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "subtype": "near_miss",
+    "absent": [
+      "mascot"
+    ]
+  },
+  {
+    "id": "n050",
+    "origin": "v2",
+    "category": "unanswerable",
+    "question": "Which FastAPI version first added a built-in GraphQL server, without any third-party library?",
+    "expected_answer": "I don't have information about that in the provided documents.",
+    "expected_sources": [],
+    "evidence": [],
+    "answerable": false,
+    "note": "False premise: the GraphQL how-to points to third-party libraries.",
+    "subtype": "near_miss",
+    "absent": [
+      "built-in GraphQL"
+    ]
+  }
+]

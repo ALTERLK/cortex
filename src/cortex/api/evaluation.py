@@ -45,7 +45,7 @@ def eval_results() -> dict:
                     "tool_calls": r.tool_calls,
                     "tokens": r.input_tokens + r.output_tokens,
                     "latency_ms": r.latency_ms,
-                    "answer_preview": r.generated_answer,
+                    "answer_preview": r.generated_answer[:300],
                 }
                 for r in report.results
             ],
