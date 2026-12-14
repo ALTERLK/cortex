@@ -47,6 +47,7 @@ def doc_text(source: str) -> str:
         path = CORPUS / source
         if path.suffix == ".pdf":
             from cortex.ingest.loader import load_document
+
             _cache[source] = load_document(path).text
         else:
             _cache[source] = path.read_text(encoding="utf-8")
@@ -98,7 +99,9 @@ def main() -> None:
     out = []
     for item in v1:
         counters[item["category"]] += 1
-        out.append({"id": f"{prefix[item['category']]}{counters[item['category']]:03d}", "origin": "v1", **item})
+        out.append(
+            {"id": f"{prefix[item['category']]}{counters[item['category']]:03d}", "origin": "v1", **item}
+        )
 
     errors: list[str] = []
     seen = {norm(i["question"]) for i in v1}
@@ -138,8 +141,9 @@ def main() -> None:
                 elif ev["source"].endswith(".md"):
                     ev["section"] = section_of(text, ev["quote"])
             counters[item["category"]] += 1
-            out.append({"id": f"{prefix[item['category']]}{counters[item['category']]:03d}",
-                        "origin": "v2", **item})
+            out.append(
+                {"id": f"{prefix[item['category']]}{counters[item['category']]:03d}", "origin": "v2", **item}
+            )
 
     by_cat = collections.Counter(i["category"] for i in out)
     new = collections.Counter(i["category"] for i in out if i["origin"] == "v2")

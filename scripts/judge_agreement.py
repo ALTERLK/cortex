@@ -62,35 +62,56 @@ def sample(args: argparse.Namespace) -> None:
         run_names = list(runs)
         for k in range(per_cat):
             run = run_names[k % len(run_names)]
-            pool = [r for r in runs[run]
-                    if r["category"] == cat and r["answerable"] and r["question"] not in used]
+            pool = [
+                r for r in runs[run] if r["category"] == cat and r["answerable"] and r["question"] not in used
+            ]
             row = rng.choice(pool)
             used.add(row["question"])
             q = dataset[row["question"]]
-            items.append({
-                "item": 0, "id": q["id"], "run": run, "category": cat,
-                "question": q["question"], "history": q.get("history", []),
-                "reference": q["expected_answer"],
-                "answer": row.get("answer") or row["answer_preview"],
-                "llm_score": row["correctness"],
-            })
+            items.append(
+                {
+                    "item": 0,
+                    "id": q["id"],
+                    "run": run,
+                    "category": cat,
+                    "question": q["question"],
+                    "history": q.get("history", []),
+                    "reference": q["expected_answer"],
+                    "answer": row.get("answer") or row["answer_preview"],
+                    "llm_score": row["correctness"],
+                }
+            )
     rng.shuffle(items)  # mix categories and runs so neither is graded in a block
     for i, it in enumerate(items, 1):
         it["item"] = i
 
     OUT.mkdir(parents=True, exist_ok=True)
-    lines = ["# Human grading sheet", "",
-             f"{len(items)} answers, shuffled. Grade each answer's **correctness** against the reference "
-             "answer, the same scale the LLM judge uses. Enter scores in `sheet.csv` (`human_score`), "
-             "or list them as `item: score`.", "", RUBRIC]
+    lines = [
+        "# Human grading sheet",
+        "",
+        f"{len(items)} answers, shuffled. Grade each answer's **correctness** against the reference "
+        "answer, the same scale the LLM judge uses. Enter scores in `sheet.csv` (`human_score`), "
+        "or list them as `item: score`.",
+        "",
+        RUBRIC,
+    ]
     for it in items:
         lines.append(f"## {it['item']}  ·  {it['category']}  ·  `{it['id']}`")
         for h in it["history"]:
             lines.append(f"> *{h['role']}:* {h['content']}")
-        lines += ["", f"**Question:** {it['question']}", "",
-                  f"**Reference:** {it['reference']}", "",
-                  "**System answer:**", "", *[f"> {ln}" if ln else ">" for ln in it["answer"].splitlines()],
-                  "", "Score: ___", ""]
+        lines += [
+            "",
+            f"**Question:** {it['question']}",
+            "",
+            f"**Reference:** {it['reference']}",
+            "",
+            "**System answer:**",
+            "",
+            *[f"> {ln}" if ln else ">" for ln in it["answer"].splitlines()],
+            "",
+            "Score: ___",
+            "",
+        ]
     (OUT / "sheet.md").write_text("\n".join(lines), encoding="utf-8")
     with (OUT / "sheet.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
@@ -106,7 +127,7 @@ def _kappa(a: list[int], b: list[int], labels: list[int], weights: str | None = 
     n, k = len(a), len(labels)
     idx = {lab: i for i, lab in enumerate(labels)}
     obs = [[0.0] * k for _ in range(k)]
-    for x, y in zip(a, b):
+    for x, y in zip(a, b, strict=False):
         obs[idx[x]][idx[y]] += 1 / n
     pa = [sum(row) for row in obs]
     pb = [sum(obs[i][j] for i in range(k)) for j in range(k)]
@@ -137,7 +158,7 @@ def _spearman(a: list[float], b: list[float]) -> float:
 
     ra, rb = ranks(a), ranks(b)
     ma, mb = sum(ra) / len(ra), sum(rb) / len(rb)
-    cov = sum((x - ma) * (y - mb) for x, y in zip(ra, rb))
+    cov = sum((x - ma) * (y - mb) for x, y in zip(ra, rb, strict=False))
     va = sum((x - ma) ** 2 for x in ra) ** 0.5
     vb = sum((y - mb) ** 2 for y in rb) ** 0.5
     return cov / (va * vb) if va and vb else float("nan")
@@ -160,27 +181,35 @@ def score(args: argparse.Namespace) -> None:
 
     out = {
         "n": n,
-        "exact_agreement": sum(a == b for a, b in zip(llm, hum)) / n,
-        "within_one": sum(abs(a - b) <= 1 for a, b in zip(llm, hum)) / n,
-        "pass_agreement": sum(passed(a) == passed(b) for a, b in zip(llm, hum)) / n,
+        "exact_agreement": sum(a == b for a, b in zip(llm, hum, strict=False)) / n,
+        "within_one": sum(abs(a - b) <= 1 for a, b in zip(llm, hum, strict=False)) / n,
+        "pass_agreement": sum(passed(a) == passed(b) for a, b in zip(llm, hum, strict=False)) / n,
         "pass_kappa": _kappa([passed(x) for x in llm], [passed(x) for x in hum], [0, 1]),
         "weighted_kappa": _kappa(llm, hum, [1, 2, 3, 4, 5], "quadratic"),
         "spearman": _spearman(llm, hum),
         "mean_llm": sum(llm) / n,
         "mean_human": sum(hum) / n,
-        "mean_llm_minus_human": sum(a - b for a, b in zip(llm, hum)) / n,
-        "llm_higher": sum(a > b for a, b in zip(llm, hum)),
-        "llm_lower": sum(a < b for a, b in zip(llm, hum)),
+        "mean_llm_minus_human": sum(a - b for a, b in zip(llm, hum, strict=False)) / n,
+        "llm_higher": sum(a > b for a, b in zip(llm, hum, strict=False)),
+        "llm_lower": sum(a < b for a, b in zip(llm, hum, strict=False)),
     }
     by_cat: dict[str, list[tuple[int, int]]] = defaultdict(list)
-    for a, b, it in zip(llm, hum, [p[2] for p in pairs]):
+    for a, b, it in zip(llm, hum, [p[2] for p in pairs], strict=False):
         by_cat[it["category"]].append((a, b))
-    out["by_category"] = {c: {"n": len(v), "exact": sum(a == b for a, b in v) / len(v),
-                              "pass_agreement": sum(passed(a) == passed(b) for a, b in v) / len(v),
-                              "mean_llm_minus_human": sum(a - b for a, b in v) / len(v)}
-                          for c, v in sorted(by_cat.items())}
-    out["disagreements"] = [{"item": it["item"], "id": it["id"], "run": it["run"], "llm": a, "human": b}
-                            for a, b, it in zip(llm, hum, [p[2] for p in pairs]) if abs(a - b) >= 2]
+    out["by_category"] = {
+        c: {
+            "n": len(v),
+            "exact": sum(a == b for a, b in v) / len(v),
+            "pass_agreement": sum(passed(a) == passed(b) for a, b in v) / len(v),
+            "mean_llm_minus_human": sum(a - b for a, b in v) / len(v),
+        }
+        for c, v in sorted(by_cat.items())
+    }
+    out["disagreements"] = [
+        {"item": it["item"], "id": it["id"], "run": it["run"], "llm": a, "human": b}
+        for a, b, it in zip(llm, hum, [p[2] for p in pairs], strict=False)
+        if abs(a - b) >= 2
+    ]
 
     (OUT / "agreement.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"n = {n}")
@@ -190,8 +219,10 @@ def score(args: argparse.Namespace) -> None:
         print(f"  {k:<22} {out[k]:.3f}")
     print(f"  LLM higher / lower     {out['llm_higher']} / {out['llm_lower']}")
     for c, v in out["by_category"].items():
-        print(f"  {c:<14} n={v['n']:>2}  exact {v['exact']:.0%}  pass-agree {v['pass_agreement']:.0%}  "
-              f"LLM−human {v['mean_llm_minus_human']:+.2f}")
+        print(
+            f"  {c:<14} n={v['n']:>2}  exact {v['exact']:.0%}  pass-agree {v['pass_agreement']:.0%}  "
+            f"LLM−human {v['mean_llm_minus_human']:+.2f}"
+        )
     print(f"  {len(out['disagreements'])} items differ by 2 or more points")
 
 
@@ -200,8 +231,11 @@ def main() -> None:
     sub = parser.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("sample")
     s.add_argument("--dataset", default="benchmarks/eval_set_v2.json")
-    s.add_argument("--runs", nargs="+",
-                   default=["benchmarks/results/mode-1-rag.json", "benchmarks/results/mode-3-agent.json"])
+    s.add_argument(
+        "--runs",
+        nargs="+",
+        default=["benchmarks/results/mode-1-rag.json", "benchmarks/results/mode-3-agent.json"],
+    )
     s.add_argument("--n", type=int, default=40)
     s.add_argument("--seed", type=int, default=0)
     sub.add_parser("score")

@@ -116,8 +116,7 @@ def metric_cis(report: EvalReport, n: int, rng: random.Random) -> dict[str, dict
         if not eligible:
             continue
         boots = [
-            _mean([values[i] for i in _resample(strata, rng) if values[i] is not None])
-            for _ in range(n)
+            _mean([values[i] for i in _resample(strata, rng) if values[i] is not None]) for _ in range(n)
         ]
         lo, hi = _ci(boots)
         out[name] = {"value": _mean(eligible), "ci95": [lo, hi], "n": len(eligible)}
@@ -133,10 +132,15 @@ def category_cis(results: list[EvalResult], n: int, rng: random.Random) -> dict[
             values = [METRICS[name](r) for r in rows]
             if all(v is None for v in values):
                 continue
-            boots = [_mean([values[i] for i in (rng.randrange(len(rows)) for _ in rows) if values[i] is not None])
-                     for _ in range(n)]
-            cat_out[name] = {"value": _mean([v for v in values if v is not None]),
-                             "ci95": list(_ci(boots)), "n": sum(v is not None for v in values)}
+            boots = [
+                _mean([values[i] for i in (rng.randrange(len(rows)) for _ in rows) if values[i] is not None])
+                for _ in range(n)
+            ]
+            cat_out[name] = {
+                "value": _mean([v for v in values if v is not None]),
+                "ci95": list(_ci(boots)),
+                "n": sum(v is not None for v in values),
+            }
         out[cat] = cat_out
     return out
 
@@ -180,8 +184,13 @@ def main() -> None:
     reports = {p.stem: EvalReport.load(p) for p in paths}
     rng = random.Random(args.seed)
 
-    out: dict = {"method": "stratified percentile bootstrap by category", "resamples": args.n,
-                 "seed": args.seed, "runs": {}, "steps": []}
+    out: dict = {
+        "method": "stratified percentile bootstrap by category",
+        "resamples": args.n,
+        "seed": args.seed,
+        "runs": {},
+        "steps": [],
+    }
     for name, rep in reports.items():
         out["runs"][name] = {
             "label": rep.meta.get("label", name),
@@ -196,12 +205,17 @@ def main() -> None:
     for name, run in sorted(out["runs"].items(), key=lambda kv: (kv[1]["group"] or "", kv[1]["order"])):
         groups[run["group"] or ""].append(name)
     for members in groups.values():
-        pairs = list(zip(members, members[1:]))
+        pairs = list(zip(members, members[1:], strict=False))
         if len(members) > 2:
             pairs.append((members[0], members[-1]))  # first row → last row, the whole ladder
         for prev, cur in pairs:
-            out["steps"].append({"from": prev, "to": cur,
-                                 "diff": paired_diff(reports[prev].results, reports[cur].results, args.n, rng)})
+            out["steps"].append(
+                {
+                    "from": prev,
+                    "to": cur,
+                    "diff": paired_diff(reports[prev].results, reports[cur].results, args.n, rng),
+                }
+            )
 
     def pct(m: dict) -> str:
         return f"{m['value']:.1%} [{m['ci95'][0]:.1%}, {m['ci95'][1]:.1%}]"
@@ -217,13 +231,18 @@ def main() -> None:
         for name in members:
             run = out["runs"][name]
             m = run["metrics"]
-            print(f"| {run['label']} | {run['questions']} | {pct(m['hit_rate'])} | {num(m['mrr'], 3)} | "
-                  f"{num(m['correctness'])} | {pct(m['refusal_accuracy'])} |")
+            print(
+                f"| {run['label']} | {run['questions']} | {pct(m['hit_rate'])} | {num(m['mrr'], 3)} | "
+                f"{num(m['correctness'])} | {pct(m['refusal_accuracy'])} |"
+            )
     print("\n## Paired steps (later minus earlier)")
     for step in out["steps"]:
         d = step["diff"]
-        parts = [f"{k} {v['delta']:+.3f} [{v['ci95'][0]:+.3f}, {v['ci95'][1]:+.3f}]{' *' if v['excludes_zero'] else ''}"
-                 for k, v in d.items()]
+        parts = [
+            f"{k} {v['delta']:+.3f} [{v['ci95'][0]:+.3f}, {v['ci95'][1]:+.3f}]"
+            f"{' *' if v['excludes_zero'] else ''}"
+            for k, v in d.items()
+        ]
         print(f"- {step['from']} → {step['to']}: " + "; ".join(parts))
     print("\n(* = 95% interval excludes zero)")
 
