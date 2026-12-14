@@ -1,0 +1,405 @@
+{
+  "comparison": "two_model_judges",
+  "original_judge": "claude-haiku-5-5",
+  "second_judge": "Codex",
+  "n": 40,
+  "exact_agreement": 0.675,
+  "within_one": 1.0,
+  "pass_agreement": 1.0,
+  "pass_kappa": 1.0,
+  "weighted_kappa": 0.912043301759134,
+  "spearman": 0.7636895498589946,
+  "original_mean": 4.075,
+  "independent_mean": 4.2,
+  "original_higher": 4,
+  "original_lower": 9,
+  "original_fractional_scores": 0,
+  "by_category": {
+    "crosslingual": {
+      "n": 10,
+      "exact_agreement": 0.8,
+      "within_one": 1.0,
+      "pass_agreement": 1.0
+    },
+    "factual": {
+      "n": 10,
+      "exact_agreement": 0.7,
+      "within_one": 1.0,
+      "pass_agreement": 1.0
+    },
+    "followup": {
+      "n": 10,
+      "exact_agreement": 0.5,
+      "within_one": 1.0,
+      "pass_agreement": 1.0
+    },
+    "multihop": {
+      "n": 10,
+      "exact_agreement": 0.7,
+      "within_one": 1.0,
+      "pass_agreement": 1.0
+    }
+  },
+  "items": [
+    {
+      "item": 1,
+      "id": "m034",
+      "run": "mode-3-agent",
+      "category": "multihop",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "给出 TestClient 上下文管理器、启动与关闭时机以及共享资源示例。"
+    },
+    {
+      "item": 2,
+      "id": "u021",
+      "run": "mode-1-rag",
+      "category": "followup",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "准确区分默认 request 和 function 作用域的退出时机。"
+    },
+    {
+      "item": 3,
+      "id": "m041",
+      "run": "mode-3-agent",
+      "category": "multihop",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "列出两种 GitHub Actions 配置，并说明缓存可能使 setup-python 更快。"
+    },
+    {
+      "item": 4,
+      "id": "f021",
+      "run": "mode-3-agent",
+      "category": "factual",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "给出了正确的 pydantic 导入语句，并准确区分 FastAPI 的参数辅助项。"
+    },
+    {
+      "item": 5,
+      "id": "f039",
+      "run": "mode-3-agent",
+      "category": "factual",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "明确建议交由 FastAPI 选择 Starlette，并解释了版本关系。"
+    },
+    {
+      "item": 6,
+      "id": "m030",
+      "run": "mode-1-rag",
+      "category": "multihop",
+      "original_score": 4.0,
+      "codex_score": 5,
+      "reason": "正确列出两种命令的重载、绑定地址和默认 ASGI 服务器。"
+    },
+    {
+      "item": 7,
+      "id": "f035",
+      "run": "mode-3-agent",
+      "category": "factual",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "给出正确选项、受信任的 IP 参数和通配符含义。"
+    },
+    {
+      "item": 8,
+      "id": "x039",
+      "run": "mode-3-agent",
+      "category": "crosslingual",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "明确两种编码结果接近，并指出正弦编码可能支持更长序列外推。"
+    },
+    {
+      "item": 9,
+      "id": "f014",
+      "run": "mode-1-rag",
+      "category": "factual",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "给出了 macOS/Linux 与 Windows 的完整独立安装命令。"
+    },
+    {
+      "item": 10,
+      "id": "u047",
+      "run": "mode-3-agent",
+      "category": "followup",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "准确解释两个模型的输入校验、返回职责及 secret_name 的处理。"
+    },
+    {
+      "item": 11,
+      "id": "m036",
+      "run": "mode-1-rag",
+      "category": "multihop",
+      "original_score": 2.0,
+      "codex_score": 3,
+      "reason": "解释了模型字段提取，但未给出 Query() 和禁止额外字段的配置。"
+    },
+    {
+      "item": 12,
+      "id": "f022",
+      "run": "mode-3-agent",
+      "category": "factual",
+      "original_score": 5.0,
+      "codex_score": 4,
+      "reason": "给出了正确选项和示例，但笼统的排除默认值容易误解为排除显式传入的默认值。"
+    },
+    {
+      "item": 13,
+      "id": "x022",
+      "run": "mode-1-rag",
+      "category": "crosslingual",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "给出替换字典、原函数和替代函数的映射，以及恢复操作。"
+    },
+    {
+      "item": 14,
+      "id": "m044",
+      "run": "mode-1-rag",
+      "category": "multihop",
+      "original_score": 1.0,
+      "codex_score": 1,
+      "reason": "拒答，未给出短路径原因和英语成分句法分析结果。"
+    },
+    {
+      "item": 15,
+      "id": "x050",
+      "run": "mode-3-agent",
+      "category": "crosslingual",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "准确说明 FastAPI 的识别规则、Python 默认参数顺序和 Annotated 的用法。"
+    },
+    {
+      "item": 16,
+      "id": "m007",
+      "run": "mode-1-rag",
+      "category": "multihop",
+      "original_score": 1.0,
+      "codex_score": 2,
+      "reason": "提到路径参数和查询校验的背景，未比较两者的类型校验、必填要求或约束。"
+    },
+    {
+      "item": 17,
+      "id": "f009",
+      "run": "mode-1-rag",
+      "category": "factual",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "说明了客户端发送凭据后获取令牌的地址，并体现需要另行创建端点。"
+    },
+    {
+      "item": 18,
+      "id": "f007",
+      "run": "mode-3-agent",
+      "category": "factual",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "说明同步阻塞 I/O 场景，且准确解释了线程池与事件循环的关系。"
+    },
+    {
+      "item": 19,
+      "id": "x018",
+      "run": "mode-1-rag",
+      "category": "crosslingual",
+      "original_score": 1.0,
+      "codex_score": 1,
+      "reason": "未给出问题要求的组件名 APIRouter。"
+    },
+    {
+      "item": 20,
+      "id": "u035",
+      "run": "mode-1-rag",
+      "category": "followup",
+      "original_score": 2.0,
+      "codex_score": 3,
+      "reason": "给出了生产用 fastapi run 的正确建议，但开头回答可以使用 dev，且遗漏默认行为差异。"
+    },
+    {
+      "item": 21,
+      "id": "u044",
+      "run": "mode-3-agent",
+      "category": "followup",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "准确区分 API 应用版本和 OpenAPI 规范版本。"
+    },
+    {
+      "item": 22,
+      "id": "f048",
+      "run": "mode-1-rag",
+      "category": "factual",
+      "original_score": 5.0,
+      "codex_score": 4,
+      "reason": "配置正确，但把 PyTorch 自己托管的索引称为 PyPI 托管。"
+    },
+    {
+      "item": 23,
+      "id": "x036",
+      "run": "mode-1-rag",
+      "category": "crosslingual",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "准确拒绝了 pip.conf 和 PIP_INDEX_URL 两种来源，并给出 uv 配置方式。"
+    },
+    {
+      "item": 24,
+      "id": "x028",
+      "run": "mode-1-rag",
+      "category": "crosslingual",
+      "original_score": 2.0,
+      "codex_score": 3,
+      "reason": "识别了 sub 是实体标识，遗漏应用内唯一性和字符串类型。"
+    },
+    {
+      "item": 25,
+      "id": "u040",
+      "run": "mode-1-rag",
+      "category": "followup",
+      "original_score": 2.0,
+      "codex_score": 2,
+      "reason": "识别了上下文整理这一方向，未给出重排、压缩或过滤的具体建议。"
+    },
+    {
+      "item": 26,
+      "id": "u037",
+      "run": "mode-1-rag",
+      "category": "followup",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "warmup_steps 数值正确。"
+    },
+    {
+      "item": 27,
+      "id": "u010",
+      "run": "mode-3-agent",
+      "category": "followup",
+      "original_score": 4.0,
+      "codex_score": 5,
+      "reason": "解释普通字符串的查询参数推断以及使用 Form 读取表单的原因。"
+    },
+    {
+      "item": 28,
+      "id": "x030",
+      "run": "mode-3-agent",
+      "category": "crosslingual",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "说明共享锁文件，并准确区分锁定范围和运行范围及 --package。"
+    },
+    {
+      "item": 29,
+      "id": "f023",
+      "run": "mode-1-rag",
+      "category": "factual",
+      "original_score": 4.0,
+      "codex_score": 5,
+      "reason": "明确返回可 JSON 序列化的 Python 数据结构，并回答了是否返回字符串。"
+    },
+    {
+      "item": 30,
+      "id": "u026",
+      "run": "mode-3-agent",
+      "category": "followup",
+      "original_score": 2.0,
+      "codex_score": 3,
+      "reason": "给出了已连接项目内核之后的安装方法，遗漏安装 ipykernel 和注册项目内核这一步。"
+    },
+    {
+      "item": 31,
+      "id": "u005",
+      "run": "mode-1-rag",
+      "category": "followup",
+      "original_score": 5.0,
+      "codex_score": 4,
+      "reason": "正确说明自动下载，但最新版本的概括略宽，应以项目要求为准。"
+    },
+    {
+      "item": 32,
+      "id": "m024",
+      "run": "mode-3-agent",
+      "category": "multihop",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "说明独立索引和按硬件选择的构建，并正确配置 explicit 和 torch 的绑定。"
+    },
+    {
+      "item": 33,
+      "id": "m015",
+      "run": "mode-1-rag",
+      "category": "multihop",
+      "original_score": 3.0,
+      "codex_score": 3,
+      "reason": "指出覆盖 get_settings 的方向，遗漏注册 app.dependency_overrides 的具体做法和恢复。"
+    },
+    {
+      "item": 34,
+      "id": "u007",
+      "run": "mode-3-agent",
+      "category": "followup",
+      "original_score": 5.0,
+      "codex_score": 4,
+      "reason": "正确解释 Header 的必要性，但把 convert_underscores 的设置笼统归到 Pydantic 模型。"
+    },
+    {
+      "item": 35,
+      "id": "x037",
+      "run": "mode-3-agent",
+      "category": "crosslingual",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "解释了 softmax 饱和、梯度与点积方差，缩放因子正确。"
+    },
+    {
+      "item": 36,
+      "id": "x025",
+      "run": "mode-1-rag",
+      "category": "crosslingual",
+      "original_score": 4.0,
+      "codex_score": 5,
+      "reason": "给出 FastAPI 与 Starlette 的两个版本分界点并指出此前 name 为首参。"
+    },
+    {
+      "item": 37,
+      "id": "m046",
+      "run": "mode-3-agent",
+      "category": "multihop",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "说明索引与参数解耦、测试时可无训练替换，并给出 Naive RAG 分类。"
+    },
+    {
+      "item": 38,
+      "id": "x003",
+      "run": "mode-3-agent",
+      "category": "crosslingual",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "完整说明抛出带状态码和 detail 的异常以及注册自定义处理器。"
+    },
+    {
+      "item": 39,
+      "id": "f010",
+      "run": "mode-1-rag",
+      "category": "factual",
+      "original_score": 1.0,
+      "codex_score": 1,
+      "reason": "只确认 404 的示例现象，未回答如何抛出 HTTPException。"
+    },
+    {
+      "item": 40,
+      "id": "m022",
+      "run": "mode-3-agent",
+      "category": "multihop",
+      "original_score": 5.0,
+      "codex_score": 5,
+      "reason": "区分构建前端与后端职责，并给出 uv_build 仅支持纯 Python 的限制。"
+    }
+  ]
+}

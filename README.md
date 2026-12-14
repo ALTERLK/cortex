@@ -11,8 +11,8 @@ how each answer was found: the passages it cited, where each one ranked in
 embedding and keyword search, and what the request cost.
 
 Retrieval, the agent loop, and the evaluation harness are written directly
-against an LLM API, with no RAG or agent framework. Every change is
-measured on the same 50 questions before it is kept.
+against an LLM API, with no RAG or agent framework. The current benchmark compares
+four retrieval configurations and five answer modes on 251 questions.
 
 ![Asking a question and opening the evidence behind the answer](docs/assets/demo.gif)
 
@@ -38,40 +38,42 @@ measured on the same 50 questions before it is kept.
 
 ## Measured
 
-50 questions in five categories over 360 documents (FastAPI docs in English
-and Chinese, uv docs, four papers — 8,342 chunks). Model: `claude-haiku-5-5`.
-Full method, per-category results and limitations: [docs/evaluation.md](docs/evaluation.md).
+Cortex v2 uses 251 questions in five categories over 360 documents.
+`claude-haiku-5-5` generates and grades the answers. Cells show the estimate
+and its 95% interval. See the [evaluation method](docs/evaluation.md) and the
+complete [95% confidence intervals](benchmarks/results/ci/v2.json).
 
-**Retrieval — what each stage added**
+**Retrieval**
 
-| Configuration | Hit-rate@5 | MRR | Correctness | Biggest gain |
-|---|---|---|---|---|
-| Dense (BGE-M3) | 77.8% | 0.567 | 3.44 | — |
-| + Hybrid (BM25 + RRF) | 82.2% | 0.589 | 3.48 | cross-lingual 70% → 90% |
-| + Cross-encoder rerank | 84.4% | 0.611 | 3.76 | multi-hop 70% → 90% |
-| + Query rewriting | **88.9%** | **0.644** | **3.90** | follow-up 40% → 80% |
+| Configuration | Hit-rate@5 | MRR | Correctness |
+| --- | --- | --- | --- |
+| Dense (BGE-M3) | 78.1% [72.6%, 83.6%] | 0.618 [0.561, 0.674] | 3.69 [3.51, 3.85] |
+| + Hybrid (BM25 + RRF) | 83.6% [78.6%, 88.6%] | 0.687 [0.633, 0.741] | 3.81 [3.65, 3.97] |
+| + Cross-encoder rerank | 89.1% [85.1%, 93.0%] | 0.696 [0.645, 0.745] | 4.09 [3.94, 4.24] |
+| + Query rewriting | 94.5% [91.0%, 97.5%] | 0.727 [0.679, 0.773] | 4.07 [3.92, 4.22] |
 
-**Answer mode — quality against cost**
+**Answer modes**
 
-| Mode | Correctness | Multi-hop | Cost / 1,000 questions | Latency | Sent to agent |
-|---|---|---|---|---|---|
-| RAG, 5 passages | 3.72 | 2.6 | $0.39 | 3.2 s | — |
-| RAG, 10 passages | 3.88 | 2.6 | $0.50 | 4.4 s | — |
-| Agent | **4.68** | **4.2** | $0.99 | 5.5 s | 100% |
-| Auto — escalate on failure *(default)* | 4.02 | 3.8 | $0.61 | 4.4 s | 22% |
-| Auto — classify first | 3.78 | 2.6 | $0.53 | 4.7 s | 4% |
+| Mode | Correctness | Multi-hop | Cost / 1,000 questions | Latency | Sent to Agent |
+| --- | --- | --- | --- | --- | --- |
+| RAG, 5 passages | 3.97 [3.81, 4.12] | 2.68 [2.30, 3.06] | $0.32 [$0.30, $0.33] | 4.4 s [4.0 s, 4.7 s] | 0.0% [0.0%, 0.0%] |
+| RAG, 10 passages | 4.22 [4.06, 4.36] | 3.32 [2.92, 3.70] | $0.43 [$0.41, $0.44] | 4.1 s [3.9 s, 4.3 s] | 0.0% [0.0%, 0.0%] |
+| Agent | 4.64 [4.53, 4.74] | 4.60 [4.38, 4.78] | $0.87 [$0.82, $0.93] | 7.0 s [6.6 s, 7.4 s] | 100.0% [100.0%, 100.0%] |
+| Auto — escalate on failure | 4.39 [4.26, 4.52] | 3.90 [3.58, 4.20] | $0.54 [$0.48, $0.60] | 6.8 s [6.4 s, 7.2 s] | 31.1% [27.5%, 35.1%] |
+| Auto — classify first | 4.20 [4.05, 4.34] | 3.62 [3.24, 3.96] | $0.48 [$0.43, $0.53] | 8.8 s [8.4 s, 9.2 s] | 13.1% [9.6%, 17.1%] |
 
-Three things the numbers say:
-
-- **The agent is the one change that moves multi-hop questions** (2.6 →
-  4.2), at 2.5× the cost. Passing ten passages to a single call raised
-  hit-rate to 93% and left multi-hop correctness where it was.
-- **Routing up front did not work.** A classifier that picks the hard
-  questions sent 4% of them to the agent and gained nothing, while adding a
-  call to every request. It is kept, selectable, to re-run the test.
-- **Escalating on failure recovers about a third of the gap** for 57% extra
-  cost. Five of its eleven escalations were unanswerable questions that RAG
-  had already refused correctly, which no cheap check can tell apart.
+- Escalating only unresolved questions to the agent reduced estimated LLM cost by
+  **38%** compared with always using the agent. Mean correctness fell from 4.64 to 4.39 out of 5.
+- Hit-rate@5 on the 201 answerable questions was **78.1% → 94.5%**. The
+  paired change was +16.42 [+10.95, +21.89] percentage points.
+- Follow-up hit-rate after reranking and after rewriting was **74.0% → 96.0%**
+  over 50 questions. The paired change was +22.00 [+10.00, +36.00] percentage points.
+- RAG with five passages and Agent scored **2.68 → 4.60** on multi-hop correctness.
+  The paired change was +1.92 [+1.52, +2.32] points. The estimated Agent cost was
+  2.75× that of five-passage RAG.
+- Increasing RAG from five to ten passages improved overall correctness by
+  +0.25 [+0.12, +0.38] points. Auto classify-first improved it by
+  +0.23 [+0.10, +0.36] points relative to five-passage RAG.
 
 ![Evaluation dashboard](docs/assets/eval.png)
 
@@ -173,8 +175,8 @@ with your MCP client; a project-scope [`.mcp.json`](.mcp.json) is included.
 
 ## Limitations
 
-- Correctness is graded by the same model that answers, on 50 questions;
-  treat differences under about 0.2 as noise.
+- The answering model also grades the 201 answerable questions, which may bias scores.
+  The remaining 50 questions use rule-based refusal scoring.
 - The agent's final answer is not streamed token by token.
 - Reranking adds about ten seconds per query on CPU and is off by default.
 - One process only: the index, the rate limits and the job table are local.
