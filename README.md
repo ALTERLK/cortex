@@ -11,8 +11,8 @@ how each answer was found: the passages it cited, where each one ranked in
 embedding and keyword search, and what the request cost.
 
 Retrieval, the agent loop, and the evaluation harness are written directly
-against an LLM API, with no RAG or agent framework. Every change is
-measured on the same 50 questions before it is kept.
+against an LLM API, with no RAG or agent framework. The current benchmark compares
+four retrieval configurations and five answer modes on 251 questions.
 
 ![Asking a question and opening the evidence behind the answer](docs/assets/demo.gif)
 
@@ -62,7 +62,9 @@ complete [95% confidence intervals](benchmarks/results/ci/v2.json).
 | Auto — escalate on failure | 4.39 [4.26, 4.52] | 3.90 [3.58, 4.20] | $0.54 [$0.48, $0.60] | 6.8 s [6.4 s, 7.2 s] | 31.1% [27.5%, 35.1%] |
 | Auto — classify first | 4.20 [4.05, 4.34] | 3.62 [3.24, 3.96] | $0.48 [$0.43, $0.53] | 8.8 s [8.4 s, 9.2 s] | 13.1% [9.6%, 17.1%] |
 
-- Hit-rate@5 across the retrieval ladder was **78.1% → 94.5%**. The
+- Escalating only unresolved questions to the agent reduced estimated LLM cost by
+  **38%** compared with always using the agent. Mean correctness fell from 4.64 to 4.39 out of 5.
+- Hit-rate@5 on the 201 answerable questions was **78.1% → 94.5%**. The
   paired change was +16.42 [+10.95, +21.89] percentage points.
 - Follow-up hit-rate after reranking and after rewriting was **74.0% → 96.0%**
   over 50 questions. The paired change was +22.00 [+10.00, +36.00] percentage points.
@@ -173,8 +175,8 @@ with your MCP client; a project-scope [`.mcp.json`](.mcp.json) is included.
 
 ## Limitations
 
-- Correctness is graded by the same model that answers, on 50 questions;
-  treat differences under about 0.2 as noise.
+- The answering model also grades the 201 answerable questions, which may bias scores.
+  The remaining 50 questions use rule-based refusal scoring.
 - The agent's final answer is not streamed token by token.
 - Reranking adds about ten seconds per query on CPU and is off by default.
 - One process only: the index, the rate limits and the job table are local.
