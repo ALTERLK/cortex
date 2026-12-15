@@ -29,8 +29,10 @@ four retrieval configurations and five answer modes on 251 questions.
 - **An agent that searches for itself.** A tool-use loop with a tool
   registry, citation numbers that stay stable across searches, a token
   budget, and compaction of old tool results.
-- **Evidence for each answer.** The UI shows each passage's rank in both
-  retrievers, its fused and rerank scores, and a timed trace of the request.
+- **Retrieval inspector (React + TypeScript).** Click a citation to jump
+  to its passage in **Sources**. Compare vector and keyword rankings, fusion
+  scores and reranker scores. Open **Trace** to see query rewrites, time
+  spent on each step, LLM calls, token usage and estimated cost.
 - **An evaluation harness** that scores retrieval, answer correctness,
   refusals and citations, and records tokens, latency and cost per question.
 - **Runs locally.** Embedding and search are on your machine; the only
@@ -102,6 +104,25 @@ Tests run offline, with no API key: `uv run pytest`.
 
 ![The evidence panel: passages with their ranks, and a trace of the request](docs/assets/evidence.png)
 
+### Developing the retrieval inspector
+
+The repository includes the compiled panel. You can run Cortex without
+Node.js or a frontend build. To change the panel, edit
+[frontend/inspector.tsx](frontend/inspector.tsx). With Node.js 22 and
+Chrome installed, run these commands from the repository root.
+
+```sh
+cd frontend
+npm ci
+npm test
+```
+
+The test command type-checks the TypeScript, bundles the panel with esbuild
+and opens the chat page in headless Chrome. Playwright simulates a delayed
+streaming response to test refresh, citation navigation, the timing waterfall
+and language switching without an API key. See the [frontend guide](frontend/README.md)
+for the build instructions.
+
 ## How it works
 
 ```mermaid
@@ -133,7 +154,7 @@ src/cortex/
 ├── rag/        retrievers, generator, query rewriter, citation check
 ├── agent/      tool registry, tool-use loop, router, run trace
 ├── eval/       dataset, metrics, pipelines, runner, injection benchmark
-├── api/        FastAPI app and the web UI (static, no build step)
+├── api/        FastAPI app and static web UI, including the prebuilt inspector
 └── mcp_server.py
 benchmarks/     the eval set and every saved run
 scripts/        ingest, serve, launcher, evaluation, checks
