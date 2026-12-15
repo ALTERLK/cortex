@@ -282,3 +282,15 @@ updates at startup and that check hangs where the hub is unreachable.
 project into the image and there was no `.dockerignore`, so `.env` would
 have gone with it. Secrets are now excluded at build time and injected at
 run time.
+
+## React evidence inspector
+
+Only the evidence panel uses React. The existing chat page still owns the
+stream and the message objects. The adapter in `frontend/inspector.tsx`
+exposes show, refresh and close. A citation selects Sources. A new selection
+remounts the view, while a refresh keeps the current selection. React renders
+document excerpts as text, never as HTML.
+
+The production ES module includes React and imports the existing formatting
+and translation helpers. Keep it in Git so that Python installs and offline
+demos need neither Node nor a CDN. See [frontend](../frontend/README.md).

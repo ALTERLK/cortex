@@ -24,3 +24,5 @@ promo/
 study/
 *.md
 !README.md
+
+frontend/

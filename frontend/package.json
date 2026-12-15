@@ -1,0 +1,11 @@
+{
+  "name": "cortex-inspector",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && esbuild inspector.tsx --bundle --format=esm --minify --external:./ui.js --external:./i18n.js --legal-comments=inline --outfile=../src/cortex/api/static/js/inspector.js",
+    "test": "npm run build && node --test inspector.test.mjs"
+  },
+  "dependencies": {"react": "^19.2.0", "react-dom": "^19.2.0"},
+  "devDependencies": {"@types/react": "^19", "@types/react-dom": "^19", "esbuild": "^0.27.0", "typescript": "^5.9.3", "playwright-core": "^1.56.0"}
+}
