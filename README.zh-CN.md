@@ -9,10 +9,12 @@
 一个 Agentic RAG 系统：针对你自己的文档回答问题，并展示每个答案是怎么得出的——
 引用了哪些段落、每个段落在向量检索和关键词检索中各排第几、这次请求花了多少。
 
+[**在线体验检索实验室**](https://alterlk.github.io/cortex/) · [问答回放](https://alterlk.github.io/cortex/chat.html) · [对比评测结果](https://alterlk.github.io/cortex/eval.html)
+
 检索、Agent 循环和评测框架都是直接基于 LLM API 手写的，没有使用任何 RAG 或 Agent 框架。
 新版评测在同一套 251 道题上比较了四种检索配置和五种回答模式。
 
-![提问并查看答案背后的依据](docs/assets/demo.gif)
+[![提问并查看答案背后的依据](docs/assets/demo.gif)](https://alterlk.github.io/cortex/chat.html)
 
 <sub>完整的两分钟演示视频见
 [最新 Release](https://github.com/ALTERLK/cortex/releases/latest) 的附件。</sub>
@@ -173,7 +175,7 @@ uv run python scripts/check_mcp.py     # 一次真实的 stdio 往返测试
 - [架构](docs/architecture.md) — 各部分如何配合
 - [设计决策](docs/decisions.md) — 选了什么、放弃了什么、为什么
 - [评测](docs/evaluation.md) — 方法、结果与局限
-- [部署](docs/deployment.md) — 本地启动器、Docker、公开演示
+- [部署](docs/deployment.md) — 本地启动器、Docker、Hugging Face Spaces
 - [路线图](docs/roadmap.md)
 
 （`docs/` 下的文档为英文。）
@@ -184,7 +186,7 @@ uv run python scripts/check_mcp.py     # 一次真实的 stdio 往返测试
 - Agent 的最终回答不是逐字流式输出的。
 - 重排在 CPU 上每次查询约增加 10 秒，默认关闭。
 - 仅支持单进程：索引、限流计数和任务表都在本地。
-- Docker 镜像和公开演示的构建尚未实际运行过。
+- Docker 镜像和 Hugging Face Space 尚未经过实际测试。
 
 ## 许可证
 

@@ -10,11 +10,13 @@ An agentic RAG system that answers questions over your documents and shows
 how each answer was found: the passages it cited, where each one ranked in
 embedding and keyword search, and what the request cost.
 
+[**Try the retrieval lab**](https://alterlk.github.io/cortex/) · [Replay recorded answers](https://alterlk.github.io/cortex/chat.html) · [Compare evaluation runs](https://alterlk.github.io/cortex/eval.html)
+
 Retrieval, the agent loop, and the evaluation harness are written directly
 against an LLM API, with no RAG or agent framework. The current benchmark compares
 four retrieval configurations and five answer modes on 251 questions.
 
-![Asking a question and opening the evidence behind the answer](docs/assets/demo.gif)
+[![Asking a question and opening the evidence behind the answer](docs/assets/demo.gif)](https://alterlk.github.io/cortex/chat.html)
 
 <sub>The full two-minute walkthrough is attached to the
 [latest release](https://github.com/ALTERLK/cortex/releases/latest).</sub>
@@ -191,7 +193,7 @@ with your MCP client; a project-scope [`.mcp.json`](.mcp.json) is included.
 - [Architecture](docs/architecture.md) — how the parts fit
 - [Design decisions](docs/decisions.md) — what was chosen over what, and why
 - [Evaluation](docs/evaluation.md) — method, results, limitations
-- [Deployment](docs/deployment.md) — local launcher, Docker, public demo
+- [Deployment](docs/deployment.md) — local launcher, Docker, Hugging Face Spaces
 - [Roadmap](docs/roadmap.md)
 
 ## Limitations
@@ -201,7 +203,7 @@ with your MCP client; a project-scope [`.mcp.json`](.mcp.json) is included.
 - The agent's final answer is not streamed token by token.
 - Reranking adds about ten seconds per query on CPU and is off by default.
 - One process only: the index, the rate limits and the job table are local.
-- The Docker image and the public-demo build have not been run yet.
+- The Docker image and the Hugging Face Space are still untested.
 
 ## License
 
