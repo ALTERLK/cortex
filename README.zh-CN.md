@@ -6,13 +6,13 @@
 
 [English](README.md) · **简体中文**
 
-一个 Agentic RAG 系统：针对你自己的文档回答问题，并展示每个答案是怎么得出的——
-引用了哪些段落、每个段落在向量检索和关键词检索中各排第几、这次请求花了多少。
+**“那这个版本号是 OpenAPI 的版本号吗？”** 上一轮，用户刚问过怎么在 FastAPI 文档里设置 `version="2.5.0"`。检索时带不带上这句背景，找到的文档就可能完全不同。
 
 [**在线体验检索实验室**](https://alterlk.github.io/cortex/) · [问答回放](https://alterlk.github.io/cortex/chat.html) · [对比评测结果](https://alterlk.github.io/cortex/eval.html)
 
-检索、Agent 循环和评测框架都是直接基于 LLM API 手写的，没有使用任何 RAG 或 Agent 框架。
-新版评测在同一套 251 道题上比较了四种检索配置和五种回答模式。
+[只用向量检索](https://alterlk.github.io/cortex/#q=u044&stage=1)时，前五条结果里没有标注的那篇指南。[加入重排和问题改写](https://alterlk.github.io/cortex/#q=u044&stage=4)后，它排到了第一。[下一题](https://alterlk.github.io/cortex/#q=u045&stage=4)恰好相反，改写后反而没找到。
+
+Cortex 是一个能逐条核对依据的 RAG 系统。用自己的文档提问，点开引用就能看来源、检索排名和这次回答的成本。检索、Agent 循环和评测框架直接基于 LLM API 实现。网页版回放 251 道题的评测记录。[在本地运行](#快速开始)后就能导入自己的文件。
 
 [![提问并查看答案背后的依据](docs/assets/demo.gif)](https://alterlk.github.io/cortex/chat.html)
 

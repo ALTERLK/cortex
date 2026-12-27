@@ -6,15 +6,18 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-An agentic RAG system that answers questions over your documents and shows
-how each answer was found: the passages it cited, where each one ranked in
-embedding and keyword search, and what the request cost.
+**“Is that version the OpenAPI version?”** The previous question was about
+setting `version="2.5.0"` in FastAPI. That context changes which page a search should find.
 
 [**Try the retrieval lab**](https://alterlk.github.io/cortex/) · [Replay recorded answers](https://alterlk.github.io/cortex/chat.html) · [Compare evaluation runs](https://alterlk.github.io/cortex/eval.html)
 
-Retrieval, the agent loop, and the evaluation harness are written directly
-against an LLM API, with no RAG or agent framework. The current benchmark compares
-four retrieval configurations and five answer modes on 251 questions.
+In [this recorded follow-up](https://alterlk.github.io/cortex/#q=u044&stage=1), dense search missed the expected guide in its first five results.
+[After reranking and rewriting](https://alterlk.github.io/cortex/#q=u044&stage=4), the guide came first.
+[The next example](https://alterlk.github.io/cortex/#q=u045&stage=4) goes the other way.
+
+Cortex lets you trace a RAG answer back to the passages in your documents, see where they ranked and check what the answer cost.
+The retrieval code, agent loop and evaluation harness use the LLM API directly. The browser demo replays a 251-question
+benchmark. [Run Cortex locally](#quickstart) to ask new questions about your own files.
 
 [![Asking a question and opening the evidence behind the answer](docs/assets/demo.gif)](https://alterlk.github.io/cortex/chat.html)
 
