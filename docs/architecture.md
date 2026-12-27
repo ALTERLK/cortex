@@ -140,7 +140,7 @@ turns with each request, and the server caps how many it forwards.
 
 ```mermaid
 flowchart LR
-    D[(eval_set.json<br/>50 questions)] --> P
+    D[(eval_set.json<br/>251 questions)] --> P
     subgraph P [pipeline under test]
         direction TB
         P1[RagPipeline]

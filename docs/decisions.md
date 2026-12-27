@@ -69,8 +69,9 @@ relative to the ingest root keeps them apart, and uploaded documents get an
 **Hybrid, because the two retrievers fail differently.** Embeddings find
 passages that mean the same thing in different words and across languages;
 BM25 finds exact rare tokens — flag names, error codes — that embeddings
-blur. On the evaluation set, adding BM25 raised hit-rate@5 from 77.8% to
-82.2%, almost all of it on Chinese questions over English documents.
+blur. On the evaluation set, adding BM25 raised hit-rate@5 from 78.1% to
+83.6%. Cross-lingual and multi-hop questions gained the most, eight points
+each. Follow-ups did not move, which is what query rewriting is for.
 
 **BM25 is written by hand.** It is short, and the part that matters for
 this corpus is the tokenizer: Chinese has no spaces, so text containing CJK
@@ -91,8 +92,7 @@ dense search only until the next restart.
 
 **Reranking works, and is off by default.** A cross-encoder that reads
 query and passage together re-scores the fused top 20. It raises hit-rate
-to 84.4% and helps multi-hop questions most — and on CPU it adds about ten
-seconds to a query. That is the wrong trade for an interactive demo, so the
+to 89.1%, and on CPU it adds about nine seconds to a query. That is the wrong trade for an interactive demo, so the
 default strategy is `hybrid` and reranking is a setting.
 
 **Follow-ups are rewritten, single questions are not.** "Does it run before
@@ -151,7 +151,7 @@ it can act on, rather than ending the run.
 again; a search that returns nothing new says exactly that. Without it the
 model kept rephrasing the same query — in an early run one question took
 ten searches — and every repeat was re-sent on each later turn. In the
-final evaluation the longest run used five.
+current evaluation a run makes 2.4 tool calls on average and nine at most.
 
 **Limits end in an answer, not an error.** At the step limit or the token
 budget the model is told to answer from what it has. Only if it still
@@ -169,25 +169,25 @@ exists for long runs and is covered by tests.
 
 **The hypothesis was wrong, and the default reflects that.** The plan was a
 router: classify each question up front, send hard ones to the agent, and
-get agent quality at close to RAG cost. Measured, the classifier sent 4% of
-questions to the agent, gained almost nothing, and cost more than RAG on
-every request because it adds a call to each one.
+get agent quality at close to RAG cost. On the first 50 questions the
+classifier sent 4% of them to the agent and gained almost nothing. On the
+current 251 it sends 13% and scores 4.20 against 3.97 for RAG, but it still
+adds a call to every request and costs half as much again.
 
 **Escalate on failure instead.** Auto mode answers with RAG and hands over
-to the agent only when that answer is a refusal or cites nothing — two
-conditions that need no LLM call to detect. It scored 4.02 against the
-classifier's 3.78 for 15% more cost, and an answer that is not escalated
-costs exactly what RAG costs.
+to the agent only when that answer is a refusal, cites nothing, or is only a
+citation number — conditions that need no LLM call to detect. It scored 4.39
+against the classifier's 4.20 for 13% more cost, and an answer that is not
+escalated costs exactly what RAG costs.
 
-**Its ceiling is known, and so is its waste.** Escalation closed about a
-third of the gap between RAG (3.72) and the agent (4.68). Weak RAG answers
-are mostly grounded but incomplete, and nothing short of a judge can see
-that. And a refusal is one of the triggers, so a correctly refused
-unanswerable question is escalated too: five of the eleven escalations in
-the evaluation were exactly that, each paying agent prices to reach the same
-answer. If quality matters more than cost, the agent is the right mode;
-auto is the cost-aware default, not a free lunch. The classifier is kept,
-selectable, so the comparison can be re-run.
+**Its ceiling is known, and so is its waste.** Escalation closed about 60% of
+the gap between RAG (3.97) and the agent (4.64). The remaining weak RAG
+answers are mostly grounded but incomplete, and nothing short of a judge can
+see that. A refusal is one of the triggers, so a correctly refused
+unanswerable question is escalated too: 50 of the 78 escalations in the
+evaluation were unanswerable questions, each paying agent prices for another
+refusal. If quality matters more than cost, use the agent. The classifier is
+kept, selectable, so the comparison can be re-run.
 
 ## Evaluation
 
@@ -209,10 +209,10 @@ client so grading is not charged to the pipeline.
 check, not the judge. Citations are checked by matching numbers against the
 source list. Only the correctness of real answers needs an LLM.
 
-**Known weaknesses are written down.** Fifty questions, one judge that is
-also the answering model, no sampling control on current models, and
-prompts adjusted while looking at this set. [evaluation.md](evaluation.md)
-lists what each of these does to the numbers.
+**Known weaknesses are written down.** The judge is also the answering
+model, current models allow no sampling control, and the prompts were adjusted
+while looking at some of these questions. [evaluation.md](evaluation.md) lists
+what each of these does to the numbers.
 
 ## API
 
@@ -247,11 +247,13 @@ is only trusted when explicitly enabled.
 
 ## Web UI
 
-**Plain HTML, CSS and ES modules.** There is no build step: the browser
-loads the modules as written, and the server ships them as static files.
-For three views this is less machinery than a framework's toolchain. The
-cost is that state handling is by hand — each message is one object,
-stream events update it, and small functions redraw the part that changed.
+**Plain HTML, CSS and ES modules, except the evidence panel.** The chat and
+evaluation pages are served as written, with no build step. State handling is
+by hand: each message is one object, stream events update it, and small
+functions redraw the part that changed. The evidence panel outgrew that and is
+written in React and TypeScript, bundled with esbuild
+([below](#react-evidence-inspector)). The bundle is checked in, so running
+Cortex still needs no Node.js.
 
 **Untrusted text never becomes markup by concatenation.** Answers are
 markdown from a model that has read arbitrary documents. They are converted
