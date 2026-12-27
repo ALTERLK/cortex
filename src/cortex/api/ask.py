@@ -89,9 +89,10 @@ class _Outcome:
 
     @property
     def failed(self) -> bool:
-        """True when the answer is a refusal or cites no retrieved passage.
+        """True when the answer is a refusal, cites no retrieved passage, or is
+        only a citation number.
 
-        Both are detected without an LLM call, which makes this a free
+        All three are detected without an LLM call, which makes this a free
         signal for "the cheap pipeline did not work for this question".
         """
         return is_refusal(self.answer) or not check_citations(self.answer, self.n_sources).grounded
@@ -134,7 +135,7 @@ def _answer_events(body: AskRequest, state: Any) -> Iterator[Event]:
             ).as_dict()
         else:
             # Escalate on failure: try single-shot RAG, and hand over to the
-            # agent only if that answer is a refusal or cites nothing. The
+            # agent only if that answer is a refusal or not grounded. The
             # common case pays nothing extra; the hard case pays for both.
             yield from run(_rag_events(body, state, history))
             if outcome is not None and outcome.failed:

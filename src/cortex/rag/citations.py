@@ -2,9 +2,10 @@
 
 `check_citations` verifies that the [N] markers in an answer point at real
 sources. It cannot tell whether a cited passage actually supports the
-sentence — that needs a judge — but it does catch two cheap, common
-failures: a citation number that matches no retrieved passage, and an
-answer that makes claims with no citations at all.
+sentence — that needs a judge — but it does catch three cheap, common
+failures: a citation number that matches no retrieved passage, an answer
+that makes claims with no citations at all, and a reply that is only a
+citation number with no answer around it.
 
 `is_refusal` recognises the "not in the documents" answer the prompts
 mandate. Together they give a free signal for "this answer did not work",
@@ -60,11 +61,12 @@ class CitationCheck:
 
     cited: list[int]    # distinct valid citation numbers, in order of first use
     invalid: list[int]  # distinct numbers that match no source
+    bare: bool = False  # the reply is citation markers and nothing else
 
     @property
     def grounded(self) -> bool:
-        """True when the answer cites at least one source and no phantom ones."""
-        return bool(self.cited) and not self.invalid
+        """True when there is an answer, it cites a source, and every source exists."""
+        return bool(self.cited) and not self.invalid and not self.bare
 
     def as_dict(self) -> dict:
         return {"cited": self.cited, "invalid": self.invalid, "grounded": self.grounded}
@@ -79,7 +81,7 @@ def check_citations(answer: str, n_sources: int) -> CitationCheck:
         bucket = cited if 1 <= number <= n_sources else invalid
         if number not in bucket:
             bucket.append(number)
-    return CitationCheck(cited=cited, invalid=invalid)
+    return CitationCheck(cited=cited, invalid=invalid, bare=is_bare_citation(answer))
 
 
 _CODE_SPLIT = re.compile(r"(```.*?```|`[^`\n]*`)", re.DOTALL)
@@ -97,3 +99,13 @@ def strip_citations(text: str) -> str:
     parts = _CODE_SPLIT.split(text)
     # re.split with one capture group alternates text, code, text, code, ...
     return "".join(p if i % 2 else _MARKER.sub("", p) for i, p in enumerate(parts))
+
+
+def is_bare_citation(answer: str) -> bool:
+    """True when *answer* is only citation markers, such as "[1]" or "[1][3].".
+
+    Models occasionally name the right passage and stop there. The number is
+    valid, so checking numbers alone would let an empty answer through.
+    """
+    text = strip_citations(answer)
+    return text != answer and not any(ch.isalnum() for ch in text)

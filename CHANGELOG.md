@@ -3,6 +3,10 @@
 ## Unreleased
 
 ### Fixed
+- **A reply that is only a citation no longer counts as an answer.** The model
+  sometimes returned `[1]` and no text. The citation check accepted it, so auto mode
+  did not hand the question to the agent. Such a reply now fails the check, and the
+  generator asks once more.
 - **Follow-up answers no longer "correct" a right answer.** An earlier answer sent back
   as history still carried its `[N]` citation markers, which pointed at the
   previous request's passages. They are now stripped before the history is

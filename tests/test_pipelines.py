@@ -131,6 +131,14 @@ def test_auto_escalate_hands_a_refusal_to_the_agent() -> None:
     assert out.tool_calls == 1
 
 
+def test_auto_escalate_hands_a_bare_citation_to_the_agent() -> None:
+    retriever = FakeRetriever([passage("a.md")])
+    rag = RagPipeline(retriever, Generator(ScriptedLLM(["[1]", "[1]"])))  # the second try is no better
+    agent = AgentPipeline(AgentLoop(
+        ScriptedLLM([search_call("q"), "Agent answer [1]."]), ToolExecutor(retriever)))
+    assert AutoPipeline(rag, agent).run(QAPair("Q?", "x", ["a.md"])).answer == "Agent answer [1]."
+
+
 def test_auto_escalate_hands_an_uncited_answer_to_the_agent() -> None:
     out = build_auto("A confident claim with no citation.").run(QAPair("Q?", "x", ["a.md"]))
     assert out.mode == "agent"

@@ -75,7 +75,7 @@ are checked by `build.py`, and a failed check stops the build.
 | MRR | Mean reciprocal rank of the first passage from an expected document |
 | Correctness | 1–5, an LLM judge comparing the answer with a reference answer |
 | Refusal accuracy | Share of unanswerable questions answered with a refusal, detected by string match — no judge |
-| Valid citations | Share of answers that cite at least one retrieved passage and no number that does not exist |
+| Valid citations | Share of answers that cite at least one retrieved passage and no number that does not exist. The published runs also count [replies without text](#replies-without-text) |
 | Cost | Tokens of every LLM call the pipeline made, times the configured prices; the judge is excluded |
 
 For the agent there is no single ranked list, so its "source found" figure
@@ -136,6 +136,30 @@ with a paired change of +1.92 [+1.52, +2.32] points. Agent cost was
 Relative to five-passage RAG, ten-passage RAG gained
 +0.25 [+0.12, +0.38] points in overall correctness and
 Auto classify-first gained +0.23 [+0.10, +0.36] points.
+
+## Replies without text
+
+In 29 of the 2,259 recorded answers the model returned a citation such as
+`[1]` and nothing else. The judge scored all of them 1 out of 5, but the
+citation check only looked at the numbers and accepted them. In escalate mode
+that meant five of them were returned instead of going to the agent.
+
+| Run | Replies without text | Correctness | Correctness of the other answers |
+| --- | ---: | ---: | ---: |
+| Dense | 3 | 3.69 | 3.72 |
+| + Hybrid | 1 | 3.81 | 3.82 |
+| + Rerank | 3 | 4.09 | 4.13 |
+| + Rewriting | 6 | 4.07 | 4.15 |
+| RAG, 5 passages | 1 | 3.97 | 3.98 |
+| RAG, 10 passages | 5 | 4.22 | 4.28 |
+| Agent | 0 | 4.64 | 4.64 |
+| Auto — escalate on failure | 5 | 4.39 | 4.46 |
+| Auto — classify first | 5 | 4.20 | 4.26 |
+
+They explain why rewriting appears to lower correctness slightly after
+reranking. The check now rejects a reply without text, and the generator asks
+the model once more. The runs were made before that change and have not been
+repeated, so all other tables on this page include these replies.
 
 ## Confidence intervals and v1 comparison
 

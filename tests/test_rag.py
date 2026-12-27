@@ -148,6 +148,51 @@ def test_generator_handles_empty_passages() -> None:
     assert result.answer == "No context answer."
 
 
+class RepliesInTurn:
+    """Gives one canned reply per call, plain or streamed, and keeps what it was sent."""
+
+    def __init__(self, *replies: str) -> None:
+        self._replies = list(replies)
+        self.calls: list[list[dict[str, Any]]] = []
+
+    def chat(self, messages: list[dict[str, Any]], *, temperature: float = 0.3) -> LLMResponse:
+        self.calls.append(messages)
+        return LLMResponse(content=self._replies.pop(0), usage=TokenUsage(100, 5))
+
+    def chat_stream(self, messages: list[dict[str, Any]], *, temperature: float = 0.3):
+        response = self.chat(messages)
+        yield response.content
+        yield response
+
+
+def test_generator_asks_again_when_the_reply_is_only_a_citation() -> None:
+    llm = RepliesInTurn("[1]", "It runs after the response [1].")
+    result = Generator(llm).generate("When does it run?", [make_result()])
+    assert result.answer == "It runs after the response [1]."
+    assert result.usage == TokenUsage(200, 10)  # both calls are paid for
+    assert [m["role"] for m in llm.calls[1]] == ["system", "user", "assistant", "user"]
+    assert llm.calls[1][2]["content"] == "[1]"
+
+
+def test_generator_looks_past_reasoning_when_checking_for_a_bare_citation() -> None:
+    llm = RepliesInTurn("<thinking>Passage 1 has it.</thinking>[1]", "It does [1].")
+    assert Generator(llm).generate("Q?", [make_result()]).answer == "It does [1]."
+
+
+def test_generator_asks_again_only_once() -> None:
+    llm = RepliesInTurn("[1]", "[1]")
+    assert Generator(llm).generate("Q?", [make_result()]).answer == "[1]"
+    assert len(llm.calls) == 2
+
+
+def test_streaming_generator_asks_again_and_ends_with_the_second_reply() -> None:
+    llm = RepliesInTurn("[1]", "It does [1].")
+    *deltas, final = Generator(llm).generate_stream("Q?", [make_result()])
+    assert deltas == ["[1]", "It does [1]."]
+    assert final.answer == "It does [1]."
+    assert final.usage == TokenUsage(200, 10)
+
+
 def test_generator_inserts_history_between_system_and_question() -> None:
     llm = FakeLLM()
     history = [

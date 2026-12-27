@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from cortex.rag.citations import check_citations, strip_citations
+import pytest
+
+from cortex.rag.citations import check_citations, is_bare_citation, strip_citations
 
 
 def test_valid_citations_are_collected_in_order_of_first_use() -> None:
@@ -44,6 +46,19 @@ def test_duplicates_are_reported_once() -> None:
     check = check_citations("[9] and again [9], plus [1] and [1].", n_sources=1)
     assert check.cited == [1]
     assert check.invalid == [9]
+
+
+@pytest.mark.parametrize("answer", ["[1]", "[1][3]", " [2]. ", "[1]\n\n[2]", "**[1]**"])
+def test_a_reply_that_is_only_citations_is_not_grounded(answer: str) -> None:
+    check = check_citations(answer, n_sources=5)
+    assert check.cited and not check.invalid
+    assert check.bare
+    assert not check.grounded
+
+
+@pytest.mark.parametrize("answer", ["Yes [1].", "是的 [1]", "8080 [2]", "`items[0]` [1]", ""])
+def test_short_answers_are_not_mistaken_for_bare_citations(answer: str) -> None:
+    assert not is_bare_citation(answer)
 
 
 def test_as_dict_shape() -> None:

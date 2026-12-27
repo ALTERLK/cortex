@@ -75,7 +75,7 @@ class AutoPipeline:
 
     With a router, one LLM call classifies the question up front
     ("classify"). Without one, RAG answers first and the agent takes over
-    only if that answer is a refusal or cites nothing ("escalate").
+    only if that answer is a refusal or not grounded ("escalate").
     """
 
     def __init__(self, rag: RagPipeline, agent: AgentPipeline, router: QueryRouter | None = None) -> None:
