@@ -26,8 +26,8 @@ benchmark. [Run Cortex locally](#quickstart) to ask new questions about your own
 
 ## What it does
 
-- **Cited answers.** Every claim points at a passage; a deterministic check
-  flags citation numbers that match no source.
+- **Cited answers.** Click a citation to read the passage. Cortex flags
+  answers with no citations or with numbers that match no source.
 - **Hybrid retrieval.** Embeddings (BGE-M3) and a hand-written BM25 fused by
   reciprocal rank, with optional cross-encoder reranking and rewriting of
   follow-up questions. Chinese questions work over English documents.
