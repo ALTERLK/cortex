@@ -11,6 +11,18 @@
       content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self' data:; base-uri 'none'; form-action 'none'"
     />
     <title>Cortex · Retrieval lab</title>
+    <link rel="canonical" href="https://alterlk.github.io/cortex/">
+    <meta name="description" content="Trace two FastAPI questions through dense search, hybrid retrieval, reranking and rewriting. Inspect the passages that moved up or fell out of the top five.">
+    <meta property="og:title" content="Cortex · RAG retrieval lab">
+    <meta property="og:description" content="Trace two FastAPI questions through dense search, hybrid retrieval, reranking and rewriting. Inspect the passages that moved up or fell out of the top five.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alterlk.github.io/cortex/">
+    <meta property="og:image" content="https://alterlk.github.io/cortex/social-preview.png">
+    <meta property="og:image:width" content="1600">
+    <meta property="og:image:height" content="900">
+    <meta property="og:image:alt" content="Two FastAPI questions. Rewriting brings the expected page to first place in one search and drops it out of the first five in the other.">
+    <meta name="twitter:card" content="summary_large_image">
+    <noscript><style>html,body{height:auto!important;display:block!important;overflow:auto!important}body>header,body>main,body>.app,body>footer{display:none!important}.archive-note{max-width:42rem;margin:10vh auto;padding:0 1.3rem;font:17px/1.6 system-ui,sans-serif}.archive-note p{margin:1rem 0}.archive-note a{color:inherit;text-decoration:underline}</style></noscript>
     <style>
       @font-face {
   font-family: Inter;
@@ -1235,6 +1247,13 @@ dialog header h2 {
     </style>
   </head>
   <body>
+    <noscript>
+      <article class="archive-note">
+        <h1>Cortex · RAG retrieval lab</h1>
+        <p>A FastAPI version question missed its source in the first five results. Reranking placed the guide fourth and a rewrite brought it to first. For the next question, about datetime formats, rewriting dropped the guide from first place out of the top five.</p>
+        <p>Enable JavaScript to explore the recordings, or read the <a href="https://github.com/ALTERLK/cortex/blob/main/docs/evaluation.md">evaluation notes</a> and <a href="https://github.com/ALTERLK/cortex">source on GitHub</a>.</p>
+      </article>
+    </noscript>
     <header class="headrow">
       <div class="inner spread">
         <div class="brand row">
@@ -1473,7 +1492,6 @@ dialog header h2 {
         </aside>
       </div>
       <p class="sr-only" role="status" id="status"></p>
-      <noscript>Enable JavaScript to compare the recorded retrieval runs.</noscript>
     </main>
     <footer class="appfoot inner spread">
       <span id="scope"></span>

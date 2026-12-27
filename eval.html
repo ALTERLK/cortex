@@ -6,6 +6,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cortex Evaluation</title>
+    <link rel="canonical" href="https://alterlk.github.io/cortex/eval.html">
+    <meta name="description" content="Compare nine recorded evaluation runs on a set of 251 questions, including 50 with no answer in the source documents.">
+    <meta property="og:title" content="Cortex · Retrieval evaluation">
+    <meta property="og:description" content="Compare nine recorded evaluation runs on a set of 251 questions, including 50 with no answer in the source documents.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alterlk.github.io/cortex/eval.html">
+    <meta property="og:image" content="https://alterlk.github.io/cortex/social-preview.png">
+    <meta property="og:image:width" content="1600">
+    <meta property="og:image:height" content="900">
+    <meta property="og:image:alt" content="Two FastAPI questions. Rewriting brings the expected page to first place in one search and drops it out of the first five in the other.">
+    <meta name="twitter:card" content="summary_large_image">
+    <noscript><style>html,body{height:auto!important;display:block!important;overflow:auto!important}body>header,body>main,body>.app,body>footer{display:none!important}.archive-note{max-width:42rem;margin:10vh auto;padding:0 1.3rem;font:17px/1.6 system-ui,sans-serif}.archive-note p{margin:1rem 0}.archive-note a{color:inherit;text-decoration:underline}</style></noscript>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='3.2' fill='%232a63f6'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='%232a63f6' stroke-width='1.6' opacity='.6'/%3E%3C/svg%3E">
   <script>
     try {
@@ -18,6 +30,13 @@
   <link rel="stylesheet" href="./css/eval.css">
 </head>
 <body>
+    <noscript>
+      <article class="archive-note">
+        <h1>Cortex · Retrieval evaluation</h1>
+        <p>Nine evaluation runs share a set of 251 questions. For 201 questions the documents contain an answer. For the other 50, the system should recognise when it lacks evidence.</p>
+        <p>Enable JavaScript to explore the recordings, or read the <a href="https://github.com/ALTERLK/cortex/blob/main/docs/evaluation.md">evaluation notes</a> and <a href="https://github.com/ALTERLK/cortex">source on GitHub</a>.</p>
+      </article>
+    </noscript>
   <div class="app">
     <aside class="sidebar" id="sidebar"></aside>
 
