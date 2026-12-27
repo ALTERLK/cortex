@@ -6,18 +6,16 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**“Is that version the OpenAPI version?”** The previous question was about
-setting `version="2.5.0"` in FastAPI. That context changes which page a search should find.
+Cortex answers questions about your own documents and shows the passages behind each answer: where
+they ranked in every retrieval step and what the answer cost. The retrieval code, agent loop and
+evaluation harness call the LLM API directly, without a RAG or agent framework.
 
-[**Try the retrieval lab**](https://alterlk.github.io/cortex/) · [Replay recorded answers](https://alterlk.github.io/cortex/chat.html) · [Compare evaluation runs](https://alterlk.github.io/cortex/eval.html)
-
-In [this recorded follow-up](https://alterlk.github.io/cortex/#q=u044&stage=1), dense search missed the expected guide in its first five results.
-[After reranking and rewriting](https://alterlk.github.io/cortex/#q=u044&stage=4), the guide came first.
-[The next example](https://alterlk.github.io/cortex/#q=u045&stage=4) goes the other way.
-
-Cortex lets you trace a RAG answer back to the passages in your documents, see where they ranked and check what the answer cost.
-The retrieval code, agent loop and evaluation harness use the LLM API directly. The browser demo replays a 251-question
-benchmark. [Run Cortex locally](#quickstart) to ask new questions about your own files.
+The [retrieval lab](https://alterlk.github.io/cortex/) replays a 251-question benchmark in the browser. Pick a question and compare
+what each step ranked first. In [this follow-up](https://alterlk.github.io/cortex/#q=u044&stage=1), dense search missed the expected
+guide in its first five results; [after reranking and rewriting](https://alterlk.github.io/cortex/#q=u044&stage=4) it came first.
+[The next question](https://alterlk.github.io/cortex/#q=u045&stage=4) goes the other way. The [recorded answers](https://alterlk.github.io/cortex/chat.html) and
+the [evaluation runs](https://alterlk.github.io/cortex/eval.html) have their own pages. To ask about your own files,
+[run Cortex locally](#quickstart).
 
 [![Asking a question and opening the evidence behind the answer](docs/assets/demo.gif)](https://alterlk.github.io/cortex/chat.html)
 
@@ -45,7 +43,7 @@ benchmark. [Run Cortex locally](#quickstart) to ask new questions about your own
 
 ## Measured
 
-Cortex v2 uses 251 questions in five categories over 360 documents.
+The benchmark has 251 questions in five categories over 360 documents.
 `claude-haiku-5-5` generates and grades the answers. Cells show the estimate
 and its 95% interval. See the [evaluation method](docs/evaluation.md) and the
 complete [95% confidence intervals](benchmarks/results/ci/v2.json).
@@ -136,7 +134,7 @@ flowchart LR
     M -->|rag| R[retrieve once] --> G[generate with citations]
     M -->|agent| A["tool-use loop:<br/>search · read around · list"]
     M -->|auto| R
-    G --> C{"refusal or<br/>nothing cited?"}
+    G --> C{"refusal or<br/>no cited answer?"}
     C -->|"auto: yes"| A
     C -->|no| O[answer + evidence]
     A --> O
@@ -145,7 +143,7 @@ flowchart LR
 - `rag` retrieves once and answers. Fast and cheap.
 - `agent` lets the model plan its own searches and read around a hit.
 - `auto` answers with `rag` and hands over to the agent only when that
-  answer is a refusal or cites nothing.
+  answer is a refusal, cites nothing or is only a citation number.
 
 [docs/architecture.md](docs/architecture.md) covers ingest, retrieval,
 the agent loop, streaming and the evaluation harness.
