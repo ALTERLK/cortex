@@ -32,10 +32,33 @@ const svg = (body, size = 16) =>
 
 /* Static, trusted SVG markup. */
 export const ICONS = {
-  logo: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-    <circle cx="12" cy="12" r="3.2" fill="currentColor"/>
-    <circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.55"/>
-    <circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/></svg>`,
+  library: `<svg viewBox="0 0 178 94" width="178" height="94" fill="none" stroke="currentColor"
+      stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 86h172m-161 4h132" opacity=".55"/>
+    <rect x="12" y="26" width="11" height="60" rx="1"/>
+    <path d="M14 33h7m-7 3h7m-3.5 9v19M14 76h7"/>
+    <rect x="25" y="13" width="17" height="73" rx="1.5" fill="currentColor" fill-opacity=".1"/>
+    <path d="M25 19h17m-17 4h17m-17 49h17m-17 4h17M33.5 40l3 5-3 5-3-5z"/>
+    <rect x="44" y="21" width="8" height="65" rx="1" fill="currentColor"/>
+    <path d="M45 29h6m-6 42h6m-6 3h6" stroke="var(--bg)"/>
+    <g transform="translate(67 21) rotate(12)">
+      <rect width="13" height="63" rx="1"/>
+      <path d="M2 9h9M2 12h9m-4.5 8v21m-3 12h6"/>
+    </g>
+    <path d="M157 86H82a5 5 0 0 1 0-10h75m-2 0v10M86 79h69m-9 3H86"/>
+    <path d="M83 76h66a6 6 0 0 0 0-12H83z" fill="currentColor" fill-opacity=".13"/>
+    <path d="M86 64v12m4-12v12m8-6h25m17-6v12"/>
+    <path d="M149 64H92a4.5 4.5 0 0 1 0-9h57m-2 0v9m-52-6h29m10 0h13"/>
+    <path d="M124 58v11l4-3 4 3V58z" fill="#b97447" stroke="none"/>
+    <path d="M94 54q-5-3-1-8c3-4 8-3 12-3l36 4-1 7z"/>
+    <path d="M89 49C88 31 111 30 119 42c4-8 16-14 30-10l-7 13M118 41q12-18 25-26l4 15m-29 11c-6-13-16-17-31-15l4 12"/>
+  </svg>`,
+  logo: `<svg viewBox="0 0 32 32" width="22" height="22" fill="none" aria-hidden="true">
+            <path d="M27.5 7A13 13 0 1 0 27.5 25" stroke="currentColor" stroke-width="2.6"/>
+            <path d="M24 10.4A8.2 8.2 0 1 0 24 21.6" stroke="currentColor" stroke-width="2.6"/>
+            <path d="M20.5 13.8A3.5 3.5 0 1 0 20.5 18.2" stroke="currentColor" stroke-width="2.6"/>
+            <path d="M26 14h4v4h-4z" fill="currentColor"/>
+          </svg>`,
   chat: svg('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'),
   chart: svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
   plus: svg('<path d="M12 5v14M5 12h14"/>'),

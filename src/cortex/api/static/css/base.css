@@ -1,9 +1,7 @@
 /* Base styles and the app shell shared by every page.
  *
  * Performance budget (keep it when editing):
- *  - backdrop-filter is used on two fixed surfaces only: the composer and
- *    the mobile top bar. Content that scrolls never blurs what is behind
- *    it — a blur over scrolling content is re-sampled on every frame.
+ *  - Only the fixed mobile top bar blurs content behind it.
  *  - Animations change transform and opacity only, which the compositor
  *    handles without layout or paint.
  */
@@ -17,7 +15,7 @@ body {
   font-size: var(--text-md);
   line-height: 1.55;
   color: var(--text);
-  background: var(--glow), var(--bg);
+  background: var(--bg);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -75,10 +73,10 @@ a:hover { text-decoration: underline; }
 .brand-mark { color: var(--accent); flex-shrink: 0; }
 
 .brand-name {
-  font-size: var(--text-lg);
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font: 600 25px/1.1 var(--font-title);
+  letter-spacing: -0.04em;
 }
+.brand-mark svg { display: block; height: 28px; width: 28px; }
 
 .brand-version {
   margin-left: auto;
@@ -105,7 +103,7 @@ a:hover { text-decoration: underline; }
 }
 
 .nav-link:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
-.nav-link.active { background: var(--accent-soft); color: var(--accent); }
+.nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 590; box-shadow: inset 2px 0 var(--accent); }
 .nav-link svg { flex-shrink: 0; }
 
 .sidebar-body {
@@ -175,7 +173,7 @@ a:hover { text-decoration: underline; }
   align-items: center;
   gap: 5px;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--surface-2);
   color: var(--text-2);
   font-size: var(--text-xs);
@@ -258,7 +256,7 @@ a:hover { text-decoration: underline; }
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
   }
-  .topbar .brand-name { font-size: var(--text-md); }
+  .topbar .brand-name { font-size: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

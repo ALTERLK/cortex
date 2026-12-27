@@ -73,15 +73,21 @@ export function mountChat(inspector) {
   function renderWelcome() {
     chat.replaceChildren(
       h("div", { class: "col welcome", id: "welcome" },
-        h("h1", {}, h("span", { text: t("welcome.title") }), h("span", { text: t("welcome.title2") })),
-        h("p", { text: t("welcome.body") }),
-        h("div", { class: "examples" }, ...EXAMPLES.map((ex) =>
+        h("header", { class: "welcome-head" },
+          h("div", {}, h("h1", { text: t("welcome.title") }), h("p", { text: t("welcome.body") })),
+          icon("library", "library-mark")),
+        h("div", { class: "welcome-index" },
+          h("h2", { text: t("welcome.title2") }),
+          h("a", { class: "lab-link", href: "/static/lab.html" },
+            h("span", { text: t("welcome.lab") }), icon("send"))),
+        h("div", { class: "examples" }, ...EXAMPLES.map((ex, i) =>
           h("button", {
             class: "example", type: "button",
             onclick: () => { setMode(ex.mode); send(ex.q[getLang()]); },
           },
-            h("span", { class: "chip", text: t(ex.tag) }),
-            h("span", { class: "q", text: ex.q[getLang()] }))))),
+            h("span", { class: "mono ix", "aria-hidden": "true", text: String(i + 1).padStart(2, "0") }),
+            h("span", { class: "q", text: ex.q[getLang()] }),
+            h("span", { class: "kind", text: t(ex.tag) }), icon("send"))))),
     );
   }
 

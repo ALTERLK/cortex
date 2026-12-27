@@ -283,6 +283,22 @@ project into the image and there was no `.dockerignore`, so `.env` would
 have gone with it. Secrets are now excluded at build time and injected at
 run time.
 
+## Retrieval lab
+
+The lab uses the four checked-in v2 retrieval reports. It loads on demand
+from Chat or Evaluation and makes no API calls. The comparison keeps all
+five ranked slots, including repeated paths. Labelled excerpts come from the
+evaluation set and are separate from retrieved paths. Hit@5 uses only the
+201 answerable questions. The transition filters compare dense search with
+the complete pipeline, including regressions.
+
+Edit the [lab sources](../frontend/lab) and run
+`python scripts/build_retrieval_lab.py` to refresh the packaged page.
+The builder checks question alignment, first-hit ranks and reported rates.
+Add `--offline lab.html` for a portable preview with embedded fonts. The
+interface shares the app's language and theme preferences. Model responses
+and reference material stay in their original languages.
+
 ## React evidence inspector
 
 Only the evidence panel uses React. The existing chat page still owns the

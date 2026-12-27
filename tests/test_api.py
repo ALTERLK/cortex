@@ -483,6 +483,17 @@ def test_index_serves_html(client: TestClient) -> None:
     assert "Cortex" in resp.text
 
 
+def test_retrieval_lab_and_fonts_served(client: TestClient) -> None:
+    page = client.get("/static/lab.html")
+    assert page.status_code == 200
+    assert 'id="records"' in page.text
+    assert "__DATA__" not in page.text
+    for name in ("InterVariable.woff2", "JetBrainsMono-Regular.woff2"):
+        response = client.get(f"/static/fonts/{name}")
+        assert response.status_code == 200
+        assert response.content.startswith(b"wOF2")
+
+
 def test_static_css_served(client: TestClient) -> None:
     for sheet in ("tokens.css", "base.css", "chat.css"):
         resp = client.get(f"/static/css/{sheet}")
