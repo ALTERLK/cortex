@@ -1,0 +1,166 @@
+/* Design tokens.
+ *
+ * Layout concept: a three-pane workbench — navigation and the document
+ * library on the left, the conversation in the middle, the evidence for
+ * the selected answer on the right.
+ *
+ * Colour carries meaning in one place only: the three retrieval signals.
+ * Dense (embedding) rank, sparse (BM25) rank, and the rerank score each
+ * have a hue, used wherever that signal appears. Everything else is a
+ * paper tone with an ink-green accent.
+ *
+ * Every colour is declared here on :root (light values) and redefined for
+ * dark. Component CSS only ever reads tokens, so both themes stay in sync.
+ */
+
+@font-face {
+  font-family: Inter;
+  src: url("../fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* surfaces */
+  --bg: #faf9f5;
+  --surface: #fffefa;
+  --surface-2: #efefe9;
+  --surface-3: #e4e7df;
+  --overlay: rgba(250, 249, 245, 0.82);
+  --border: #d8dcd4;
+  --border-strong: #b9c3b9;
+
+  /* text */
+  --text: #202e2a;
+  --text-2: #515d59;
+  --text-3: #606a66;
+
+  /* accent */
+  --accent: #135e51;
+  --accent-hover: #114438;
+  --accent-contrast: #fffefa;
+  --accent-soft: rgba(21, 99, 81, 0.10);
+  --accent-ring: rgba(21, 99, 81, 0.35);
+
+  /* retrieval signals */
+  --dense: #6a55d8;
+  --dense-soft: rgba(106, 85, 216, 0.14);
+  --sparse: #935708;
+  --sparse-soft: rgba(184, 110, 6, 0.14);
+  --rerank: #096b60;
+  --rerank-soft: rgba(11, 144, 121, 0.14);
+
+  /* status */
+  --ok: #106942;
+  --warn: #935708;
+  --warn-soft: rgba(168, 105, 10, 0.12);
+  --err: #cc3d3d;
+  --err-soft: rgba(204, 61, 61, 0.10);
+
+  --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-2: 0 8px 28px rgba(16, 24, 40, 0.12);
+  --glow: none;
+
+  /* type */
+  --font-title: Georgia, "Palatino Linotype", "Times New Roman", "Songti SC", SimSun, serif;
+  --font-ui: "Inter", "Segoe UI Variable Text", "Segoe UI", -apple-system, "SF Pro Text",
+             "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Cascadia Mono", "SF Mono", Consolas,
+               "Microsoft YaHei UI", monospace;
+  --text-xs: 0.72rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.75rem;
+
+  /* shape and rhythm */
+  --radius-sm: 4px;
+  --radius-md: 7px;
+  --radius-lg: 9px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --sidebar-w: 272px;
+  --inspector-w: 400px;
+  --measure: 46rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #171d1c;
+    --surface: #1d2523;
+    --surface-2: #26302d;
+    --surface-3: #303a36;
+    --overlay: rgba(23, 29, 28, 0.78);
+    --border: #343f3b;
+    --border-strong: #50615a;
+    --text: #eeefe7;
+    --text-2: #c1cac2;
+    --text-3: #a5b2ac;
+    --accent: #8ed5bd;
+    --accent-hover: #ade4d0;
+    --accent-contrast: #12241e;
+    --accent-soft: rgba(123, 212, 185, 0.14);
+    --accent-ring: rgba(123, 212, 185, 0.45);
+    --dense: #a393ff;
+    --dense-soft: rgba(163, 147, 255, 0.16);
+    --sparse: #f1aa52;
+    --sparse-soft: rgba(241, 170, 82, 0.15);
+    --rerank: #45d3b6;
+    --rerank-soft: rgba(69, 211, 182, 0.14);
+    --ok: #3fcf8e;
+    --warn: #f0b44e;
+    --warn-soft: rgba(240, 180, 78, 0.12);
+    --err: #ff7a7a;
+    --err-soft: rgba(255, 122, 122, 0.12);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-2: 0 12px 36px rgba(0, 0, 0, 0.5);
+    --glow: none;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171d1c;
+  --surface: #1d2523;
+  --surface-2: #26302d;
+  --surface-3: #303a36;
+  --overlay: rgba(23, 29, 28, 0.78);
+  --border: #343f3b;
+  --border-strong: #50615a;
+  --text: #eeefe7;
+  --text-2: #c1cac2;
+  --text-3: #a5b2ac;
+  --accent: #8ed5bd;
+  --accent-hover: #ade4d0;
+  --accent-contrast: #12241e;
+  --accent-soft: rgba(123, 212, 185, 0.14);
+  --accent-ring: rgba(123, 212, 185, 0.45);
+  --dense: #a393ff;
+  --dense-soft: rgba(163, 147, 255, 0.16);
+  --sparse: #f1aa52;
+  --sparse-soft: rgba(241, 170, 82, 0.15);
+  --rerank: #45d3b6;
+  --rerank-soft: rgba(69, 211, 182, 0.14);
+  --ok: #3fcf8e;
+  --warn: #f0b44e;
+  --warn-soft: rgba(240, 180, 78, 0.12);
+  --err: #ff7a7a;
+  --err-soft: rgba(255, 122, 122, 0.12);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 12px 36px rgba(0, 0, 0, 0.5);
+  --glow: none;
+}
