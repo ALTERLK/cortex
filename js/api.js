@@ -35,10 +35,14 @@ export async function ask({question, mode}, {signal, onEvent}) {
   const label = (cn()?"评测回放":"Recorded answer") + " · " + item.id + " · " +
     ({auto:"Auto",rag:"RAG",agent:"Agent"})[mode];
   const cited = [...new Set([...answer.matchAll(/\[(\d+)\]/g)].map(m=>Number(m[1])))];
+  const invalid = cited.filter(i => i<1 || i>paths.length);
+  // A few recorded replies are only a citation number, with no answer around it.
+  const text = answer.replace(/\[\d+\]/g, "");
   onEvent("sources", paths.map(source => ({source, chunk_index:null, text:""})));
   onEvent("answer", {text:"*"+label+"*\n\n"+answer});
   onEvent("done", {...stats,citations:{
-    cited: cited.filter(i => i>=1 && i<=paths.length),
-    invalid: cited.filter(i => i<1 || i>paths.length)
+    cited: cited.filter(i => !invalid.includes(i)),
+    invalid,
+    grounded: cited.length>0 && !invalid.length && /[^\s\p{P}]/u.test(text)
   }});
 }

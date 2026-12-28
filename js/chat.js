@@ -212,11 +212,14 @@ export function mountChat(inspector) {
 
   /* What the server's deterministic citation check found. */
   function verification(done) {
-    const { cited = [], invalid = [] } = done.citations ?? {};
+    const { cited = [], invalid = [], grounded = true } = done.citations ?? {};
     if (done.refusal) return h("span", { class: "verify", text: t("foot.refusal") });
     if (invalid.length) {
       return h("span", { class: "verify warn" }, icon("alert"),
         t("foot.invalid", { list: invalid.map((n) => `[${n}]`).join(", ") }));
+    }
+    if (cited.length && !grounded) {
+      return h("span", { class: "verify warn" }, icon("alert"), t("foot.bare"));
     }
     if (cited.length) {
       return h("span", { class: "verify ok" }, icon("check"),
