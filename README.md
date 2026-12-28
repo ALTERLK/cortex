@@ -88,7 +88,7 @@ Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 
 ```sh
 uv sync                                   # install
-copy .env.example .env                    # set LLM_API_KEY, LLM_BASE_URL, LLM_MODEL
+cp .env.example .env                      # set LLM_API_KEY, LLM_BASE_URL, LLM_MODEL
 uv run python scripts/fetch_corpus.py     # optional: fetch the 360-document demo corpus
 uv run python scripts/ingest.py corpus    # build the index (downloads BGE-M3, ~2.3 GB, once)
 ```

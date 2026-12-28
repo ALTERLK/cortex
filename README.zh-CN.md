@@ -72,7 +72,7 @@ Cortex 用你自己的文档回答问题，并列出每个回答依据的原文�
 
 ```sh
 uv sync                                   # 安装依赖
-copy .env.example .env                    # 填写 LLM_API_KEY、LLM_BASE_URL、LLM_MODEL
+cp .env.example .env                      # 填写 LLM_API_KEY、LLM_BASE_URL、LLM_MODEL
 uv run python scripts/fetch_corpus.py     # 可选：获取 360 篇演示语料
 uv run python scripts/ingest.py corpus    # 构建索引（首次会下载 BGE-M3，约 2.3 GB）
 ```

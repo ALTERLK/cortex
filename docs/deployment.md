@@ -32,7 +32,7 @@ First-time setup, before the launcher can pass its checks:
 
 ```sh
 uv sync                                   # install dependencies
-copy .env.example .env                    # then set LLM_API_KEY, LLM_BASE_URL, LLM_MODEL
+cp .env.example .env                      # then set LLM_API_KEY, LLM_BASE_URL, LLM_MODEL
 uv run python scripts/fetch_corpus.py     # optional: the 360-document demo corpus
 uv run python scripts/ingest.py corpus    # build the index (downloads BGE-M3, ~2.3 GB, once)
 ```
