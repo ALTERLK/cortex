@@ -134,7 +134,7 @@ const cards = names.map((_, i) => {
     stage = i;
     renderStage();
   };
-  card.querySelector("small").textContent = String(i + 1).padStart(2, "0");
+  card.querySelector("small").textContent = i + 1;
   $("stages").append(card);
   $("rates").append(rate);
   return { card, rate };
