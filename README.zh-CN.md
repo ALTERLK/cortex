@@ -88,7 +88,7 @@ start.bat
 
 测试完全离线、不需要 API key：`uv run pytest`。
 
-![依据面板：段落及其排名，以及请求的分步链路](docs/assets/evidence.png)
+![依据面板：列出每个段落的向量检索排名、关键词排名和融合得分](docs/assets/evidence.png)
 
 ### 开发检索调试面板
 

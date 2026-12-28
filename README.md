@@ -105,7 +105,7 @@ index the sample document instead: `uv run python scripts/ingest.py examples`.
 
 Tests run offline, with no API key: `uv run pytest`.
 
-![The evidence panel: passages with their ranks, and a trace of the request](docs/assets/evidence.png)
+![The evidence panel lists each passage with its embedding rank, keyword rank and fused score](docs/assets/evidence.png)
 
 ### Developing the retrieval inspector
 
