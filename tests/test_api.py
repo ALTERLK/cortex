@@ -19,8 +19,8 @@ from cortex.agent.router import Route
 from cortex.agent.trace import Span
 from cortex.api.app import create_app
 from cortex.ingest.store import RetrievalTrace, SearchResult
-from cortex.llm.base import TokenUsage
-from cortex.rag.generator import GeneratorResponse
+from cortex.llm.base import LLMResponse, TokenUsage
+from cortex.rag.generator import Generator, GeneratorResponse
 
 # ---------------------------------------------------------------------------
 # Fakes
@@ -58,6 +58,7 @@ class _FakeGenerator:
             answer=self._ANSWER,
             passages=passages,
             usage=TokenUsage(input_tokens=100, output_tokens=50),
+            spans=[Span(kind="llm", name="generate", ms=10.0, input_tokens=100, output_tokens=50)],
         )
 
     def generate_stream(
@@ -648,6 +649,28 @@ def test_stream_emits_rewrite_event(client: TestClient) -> None:
     assert events[1][0] == "sources"
     # The rewrite and the retrieval are both reported as timed steps.
     assert [d["name"] for e, d in events if e == "step"] == ["rewrite", "retrieve", "generate"]
+
+
+class _CitationThenAnswer:
+    """An LLM whose first reply is only a citation, so the generator asks a second time."""
+
+    def __init__(self) -> None:
+        self._replies = ["[1]", "It does [1]."]
+
+    def chat_stream(self, messages, *, temperature=0.3):
+        reply = self._replies.pop(0)
+        yield reply
+        yield LLMResponse(content=reply, usage=TokenUsage(100, 5))
+
+
+def test_a_second_request_to_the_model_is_reported_as_its_own_step() -> None:
+    with TestClient(_make_app(generator=Generator(_CitationThenAnswer()))) as c:
+        data = c.post("/ask", json={"question": "Q?"}).json()
+    assert data["answer"] == "It does [1]."
+    # The evidence panel counts these steps as "LLM calls".
+    assert [(s["kind"], s["name"]) for s in data["spans"]] == [
+        ("tool", "retrieve"), ("llm", "generate"), ("llm", "generate")]
+    assert (data["input_tokens"], data["output_tokens"]) == (200, 10)
 
 
 def test_rag_answer_citations_are_checked(client: TestClient) -> None:

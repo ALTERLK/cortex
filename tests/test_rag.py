@@ -193,6 +193,15 @@ def test_streaming_generator_asks_again_and_ends_with_the_second_reply() -> None
     assert final.usage == TokenUsage(200, 10)
 
 
+def test_every_request_to_the_model_is_timed_and_counted() -> None:
+    plain = Generator(RepliesInTurn("[1]", "It does [1].")).generate("Q?", [make_result()])
+    *_, streamed = Generator(RepliesInTurn("[1]", "It does [1].")).generate_stream("Q?", [make_result()])
+    for result in (plain, streamed):
+        assert [(s.kind, s.name, s.input_tokens, s.output_tokens) for s in result.spans] == [
+            ("llm", "generate", 100, 5)] * 2
+    assert len(Generator(FakeLLM()).generate("Q?", [make_result()]).spans) == 1
+
+
 def test_generator_inserts_history_between_system_and_question() -> None:
     llm = FakeLLM()
     history = [

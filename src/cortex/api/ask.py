@@ -201,7 +201,6 @@ def _rag_events(body: AskRequest, state: Any, history: list[dict]) -> Iterator[E
     # client even when a tag is split across two deltas.
     filt = ThinkingStreamFilter()
     final: GeneratorResponse | None = None
-    started = time.perf_counter()
     for item in state.generator.generate_stream(body.question, passages, history):
         if isinstance(item, GeneratorResponse):
             final = item
@@ -215,10 +214,8 @@ def _rag_events(body: AskRequest, state: Any, history: list[dict]) -> Iterator[E
 
     answer = strip_thinking(final.answer) if final else ""
     usage = final.usage if final else TokenUsage(0, 0)
-    yield "step", Span(
-        kind="llm", name="generate", ms=_elapsed_ms(started),
-        input_tokens=usage.input_tokens, output_tokens=usage.output_tokens,
-    ).as_dict()
+    for span in final.spans if final else ():
+        yield "step", span.as_dict()
     yield "answer", {"text": answer}
     yield "_outcome", _Outcome(answer, n_sources=len(passages), usage=usage)
 

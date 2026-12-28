@@ -7,9 +7,11 @@ LLMClient protocol, so the generator works with any provider.
 
 from __future__ import annotations
 
+import time
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 
+from cortex.agent.trace import Span
 from cortex.ingest.store import SearchResult
 from cortex.llm.base import LLMClient, LLMResponse, TokenUsage
 from cortex.llm.postprocess import strip_thinking
@@ -50,12 +52,15 @@ class GeneratorResponse:
     Attributes:
         answer:   The LLM's response text, with inline [N] citations.
         passages: The retrieved passages that were given as context.
-        usage:    Token counts for cost tracking.
+        usage:    Token counts for cost tracking, summed over all LLM calls.
+        spans:    One timed step per LLM call. There are two when the first
+                  reply was only a citation.
     """
 
     answer: str
     passages: list[SearchResult] = field(default_factory=list)
     usage: TokenUsage = field(default_factory=lambda: TokenUsage(0, 0))
+    spans: list[Span] = field(default_factory=list)
 
 
 class Generator:
@@ -85,13 +90,18 @@ class Generator:
         A reply that is only a citation is sent back once.
         """
         messages = self._build_messages(question, passages, history)
-        # Low temperature for factual, grounded answers.
-        response = self._llm.chat(messages, temperature=0.1)
-        answer, usage = response.content or "", response.usage
-        if _needs_words(answer):
-            response = self._llm.chat(_ask_again(messages, answer), temperature=0.1)
-            answer, usage = response.content or "", _add_usage(usage, response.usage)
-        return GeneratorResponse(answer=answer, passages=passages, usage=usage)
+        answer = ""
+        spans: list[Span] = []
+        for _ in range(2):
+            started = time.perf_counter()
+            # Low temperature for factual, grounded answers.
+            response = self._llm.chat(messages, temperature=0.1)
+            spans.append(_span(started, response.usage))
+            answer = response.content or ""
+            if not _needs_words(answer):
+                break
+            messages = _ask_again(messages, answer)
+        return GeneratorResponse(answer, passages, _total_usage(spans), spans)
 
     def generate_stream(
         self,
@@ -107,22 +117,25 @@ class Generator:
         the final item holds the second reply and replaces it.
         """
         messages = self._build_messages(question, passages, history)
-        answer, usage = "", TokenUsage(0, 0)
+        answer = ""
+        spans: list[Span] = []
         for _ in range(2):
+            started = time.perf_counter()
             final: LLMResponse | None = None
             for item in self._llm.chat_stream(messages, temperature=0.1):
                 if isinstance(item, LLMResponse):
                     final = item
                 else:
                     yield item
+            spans.append(_span(started, final.usage if final else TokenUsage(0, 0)))
             if final is None:
                 break
-            answer, usage = final.content or "", _add_usage(usage, final.usage)
+            answer = final.content or ""
             if not _needs_words(answer):
                 break
             messages = _ask_again(messages, answer)
 
-        yield GeneratorResponse(answer=answer, passages=passages, usage=usage)
+        yield GeneratorResponse(answer, passages, _total_usage(spans), spans)
 
     def _build_messages(
         self,
@@ -162,8 +175,13 @@ def _ask_again(messages: list[dict], reply: str) -> list[dict]:
     ]
 
 
-def _add_usage(a: TokenUsage, b: TokenUsage) -> TokenUsage:
-    return TokenUsage(a.input_tokens + b.input_tokens, a.output_tokens + b.output_tokens)
+def _span(started: float, usage: TokenUsage) -> Span:
+    ms = round((time.perf_counter() - started) * 1000, 1)
+    return Span("llm", "generate", ms, usage.input_tokens, usage.output_tokens)
+
+
+def _total_usage(spans: list[Span]) -> TokenUsage:
+    return TokenUsage(sum(s.input_tokens for s in spans), sum(s.output_tokens for s in spans))
 
 
 def _build_user_message(question: str, passages: list[SearchResult], fenced: bool = True) -> str:
