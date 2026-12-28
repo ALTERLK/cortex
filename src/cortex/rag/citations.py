@@ -15,6 +15,7 @@ which is what lets auto mode escalate to the agent only when needed.
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass
 
 # Phrases that signal an honest refusal. The system prompts mandate the
@@ -101,11 +102,21 @@ def strip_citations(text: str) -> str:
     return "".join(p if i % 2 else _MARKER.sub("", p) for i, p in enumerate(parts))
 
 
+# Symbols that say nothing on their own outside code: Markdown marks, arrows
+# and the shapes used as bullets.
+_DECORATION = re.compile(r"[`>+|~=^\u2190-\u21ff\u25a0-\u25ff]")
+
+
 def is_bare_citation(answer: str) -> bool:
     """True when *answer* is only citation markers, such as "[1]" or "[1][3].".
 
     Models occasionally name the right passage and stop there. The number is
-    valid, so checking numbers alone would let an empty answer through.
+    valid, so checking numbers alone would let an empty answer through. Code
+    and symbols count as content, because "`->` [1]" can be a full answer.
     """
-    text = strip_citations(answer)
-    return text != answer and not any(ch.isalnum() for ch in text)
+    parts = _CODE_SPLIT.split(answer)
+    prose, markers = _MARKER.subn("", "\n".join(parts[::2]))
+    code = "".join(parts[1::2]).strip("` \n")
+    return markers > 0 and not code and not any(
+        unicodedata.category(ch)[0] in "LNS" for ch in _DECORATION.sub("", prose)
+    )

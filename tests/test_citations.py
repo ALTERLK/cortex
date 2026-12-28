@@ -48,7 +48,10 @@ def test_duplicates_are_reported_once() -> None:
     assert check.invalid == [9]
 
 
-@pytest.mark.parametrize("answer", ["[1]", "[1][3]", " [2]. ", "[1]\n\n[2]", "**[1]**"])
+@pytest.mark.parametrize("answer", [
+    "[1]", "[1][3]", " [2]. ", "[1]\n\n[2]", "**[1]**",
+    "- [1]", "+ [2]", "> [1]", "| [1] |", "~~[3]~~", "● [1]", "→ [2]",
+])
 def test_a_reply_that_is_only_citations_is_not_grounded(answer: str) -> None:
     check = check_citations(answer, n_sources=5)
     assert check.cited and not check.invalid
@@ -56,7 +59,11 @@ def test_a_reply_that_is_only_citations_is_not_grounded(answer: str) -> None:
     assert not check.grounded
 
 
-@pytest.mark.parametrize("answer", ["Yes [1].", "是的 [1]", "8080 [2]", "`items[0]` [1]", ""])
+@pytest.mark.parametrize("answer", [
+    "Yes [1].", "是的 [1]", "8080 [2]", "`items[0]` [1]", "",
+    # A single symbol can be the whole answer.
+    "`->` [1]", "`#` [1].", "`|` [2]", "`**` [1]", "`{}` [2]", "√ [1]", "≥ [2]",
+])
 def test_short_answers_are_not_mistaken_for_bare_citations(answer: str) -> None:
     assert not is_bare_citation(answer)
 
