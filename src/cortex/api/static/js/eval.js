@@ -295,12 +295,12 @@ function takeaways(group, baseline) {
         : null);
   });
   return h("div", { class: "takeaways" },
-    h("div", { class: "eyebrow", text: t("ev.take.title") }), h("ul", {}, ...items));
+    h("div", { class: "group-title", text: t("ev.take.title") }), h("ul", {}, ...items));
 }
 
 /* Scatter: cost on x, correctness on y. Both axes are drawn from the data. */
 function tradeoffPlot(group) {
-  const W = 380, H = 250, M = { l: 58, r: 16, t: 14, b: 38 };
+  const W = 326, H = 250, M = { l: 50, r: 18, t: 14, b: 42 };
   const pts = group.filter((r) => r.summary.avg_cost_usd != null);
   if (!pts.length) return h("span");
   const xs = pts.map((r) => r.summary.avg_cost_usd);
@@ -320,7 +320,7 @@ function tradeoffPlot(group) {
   }
   const step = xMax / 4;
   for (let i = 0; i <= 4; i += 1) {
-    const label = s("text", { x: x(step * i), y: H - M.b + 15, "text-anchor": "middle" });
+    const label = s("text", { x: x(step * i), y: H - M.b + 17, "text-anchor": "middle" });
     label.textContent = per1k(step * i);
     svg.append(label);
   }
@@ -344,7 +344,7 @@ function tradeoffPlot(group) {
   const OFFSETS = [[10, -9, "start"], [-10, -9, "end"], [10, 15, "start"], [-10, 15, "end"],
                    [0, -13, "middle"], [0, 21, "middle"], [10, -24, "start"], [-10, -24, "end"]];
   for (const d of dots) {
-    const width = d.text.length * 6.3;
+    const width = d.text.length * 6.6;
     let choice = null;
     for (const [dx, dy, anchor] of OFFSETS) {
       const tx = d.cx + dx;

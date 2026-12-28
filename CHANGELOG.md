@@ -23,6 +23,8 @@
 ### Changed
 - The example questions on the welcome screen follow the interface language, so the
   Chinese interface shows Chinese questions.
+- The chat, evaluation and lab pages share a plainer look: neutral backgrounds, headings
+  in the body font, and no text below 12 px. Sources an answer did not cite stay readable.
 
 ## 1.1.0 — 2026-11-15
 

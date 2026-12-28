@@ -266,10 +266,6 @@ an image URL in an answer would make the browser fetch it.
 at pinned versions. The interface works with no internet connection, which
 matters for a demo.
 
-**Blur only where nothing scrolls under it.** `backdrop-filter` is limited
-to the composer and the mobile top bar. A blur over scrolling content is
-recomputed every frame.
-
 ## Deployment
 
 **The launcher checks before it starts.** A missing key, an empty index or

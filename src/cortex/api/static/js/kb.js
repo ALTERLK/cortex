@@ -44,7 +44,7 @@ export function mountKnowledgeBase(container, statsPromise) {
   container.append(
     h("div", { class: "kb" },
       h("div", { class: "kb-head" },
-        h("div", { class: "eyebrow", dataset: { i18n: "kb.title" } }), statsEl, configEl),
+        h("div", { class: "group-title", dataset: { i18n: "kb.title" } }), statsEl, configEl),
       filterEl, listEl, dropzone, fileInput),
   );
 
