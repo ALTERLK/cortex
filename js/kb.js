@@ -8,7 +8,7 @@ export async function mountKnowledgeBase(container, statsPromise) {
   const config=h("div",{class:"kb-config"});
   const filter=h("input",{class:"kb-filter",id:"kb-filter",type:"search",autocomplete:"off"});
   const list=h("div",{class:"kb-list"});
-  const groupLabel=h("div",{class:"eyebrow"});
+  const groupLabel=h("div",{class:"group-title"});
   container.append(h("div",{class:"kb"},
     h("div",{class:"kb-head"},groupLabel,statsEl,config),filter,list));
   const [stats,{documents}]=await Promise.all([statsPromise,getJSON("/documents")]);

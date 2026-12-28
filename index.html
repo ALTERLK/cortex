@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/HR9rOjLEUdzcLkFmTzjlqQg5iYbP1THHgR6MLWAIsg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BgGm7RMqD+pp1RS5qcrNoOckqUY8BBSvRyk4EiZJqGo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
@@ -39,39 +39,38 @@
 :root {
   color-scheme: light;
   --sans: Inter, "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
-  --serif: Georgia, "Palatino Linotype", "Times New Roman", "Songti SC", SimSun, serif;
   --mono: JB, Consolas, "Microsoft YaHei UI", monospace;
-  --paper: #faf9f5;
-  --panel: #fffefa;
-  --ink: #202e2a;
-  --sub: #515d59;
-  --muted: #626c67;
-  --hair: #d8dcd4;
-  --line: #b9c3b9;
-  --accent: #135e51;
-  --deep: #134c42;
-  --wash: #e6eee8;
-  --faint: #efefe9;
-  --warn: #94462b;
-  --track: #e1e4dc;
-  --bar: #8aa59b;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --ink: #1f1f22;
+  --sub: #4d4e54;
+  --muted: #62636a;
+  --hair: #e1e1e4;
+  --line: #c6c6cc;
+  --accent: #8a2d63;
+  --wash: #f6eef2;
+  --faint: #f4f4f5;
+  --ok: #1a7a36;
+  --warn: #a04a00;
+  --track: #e4e4e7;
+  --bar: #a9a9b2;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #171d1c;
-  --panel: #1d2523;
-  --ink: #eeefe7;
-  --sub: #c1cac2;
-  --muted: #a5b2ac;
-  --hair: #343f3b;
-  --line: #50615a;
-  --accent: #8ed5bd;
-  --deep: #ade4d0;
-  --wash: #263e36;
-  --faint: #26302d;
-  --warn: #ffb398;
-  --track: #36433e;
-  --bar: #688c7d;
+  --bg: #18181a;
+  --panel: #1f1f22;
+  --ink: #ececee;
+  --sub: #c3c3c9;
+  --muted: #a1a1a9;
+  --hair: #333338;
+  --line: #55555c;
+  --accent: #e79abf;
+  --wash: #3a2a33;
+  --faint: #28282c;
+  --ok: #4cc38a;
+  --warn: #f2a65a;
+  --track: #37373c;
+  --bar: #77777f;
 }
 * {
   box-sizing: border-box;
@@ -83,7 +82,7 @@
 }
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
   font: 14px/1.55 var(--sans);
   font-variant-numeric: tabular-nums;
@@ -177,24 +176,22 @@ code,
   border-bottom: 1px solid var(--hair);
 }
 .headrow > .inner {
-  min-height: 68px;
+  min-height: 52px;
 }
 .brand {
-  font: 600 26px/1 var(--serif);
-  letter-spacing: -1.2px;
+  font-size: 16px;
+  font-weight: 640;
 }
 .brand svg {
   color: var(--accent);
-  width: 30px;
-  height: 30px;
 }
 .brand span {
-  font: 500 13px/1.3 var(--sans);
+  font-size: 13px;
+  font-weight: 450;
   color: var(--sub);
-  letter-spacing: 0;
   border-left: 1px solid var(--line);
-  padding-left: 17px;
-  margin-left: 10px;
+  padding-left: 12px;
+  margin-left: 4px;
 }
 .navend {
   gap: 24px;
@@ -222,7 +219,7 @@ code,
 .controls button,
 #close,
 .c-browse button {
-  border-radius: 5px;
+  border-radius: 4px;
   min-width: 34px;
   min-height: 34px;
   justify-content: center;
@@ -236,22 +233,21 @@ code,
   color: var(--accent);
 }
 .index-bar {
-  margin-top: clamp(20px, 3.4vh, 45px);
+  margin-top: 20px;
 }
 .c-tag {
-  gap: 13px;
+  gap: 7px;
   color: var(--muted);
   font-size: 12px;
 }
 .c-tag code {
   font-size: 12px;
-  color: var(--accent);
+  color: var(--ink);
 }
 .c-tag > * + *::before {
-  content: "/";
-  font-family: var(--mono);
-  margin-right: 13px;
-  color: var(--line);
+  content: "·";
+  margin-right: 7px;
+  color: var(--muted);
 }
 #category {
   color: var(--sub);
@@ -271,7 +267,7 @@ code,
 }
 #q-browser::after {
   content: "/";
-  font: 11px var(--mono);
+  font: 12px/1.4 var(--mono);
   color: var(--muted);
   padding: 1px 5px;
   border: 1px solid var(--hair);
@@ -284,20 +280,21 @@ code,
   white-space: nowrap;
 }
 .c-heading {
-  padding: 14px 0 clamp(23px, 3.5vh, 42px);
-  border-bottom: 1.5px solid var(--ink);
+  padding: 12px 0 18px;
+  border-bottom: 1px solid var(--line);
 }
 #question {
   scroll-margin-top: 20px;
-  font: normal clamp(34px, 3.45vw, 50px) / 1.16 var(--serif);
-  letter-spacing: -0.035em;
-  max-width: 45ch;
+  font-size: 22px;
+  font-weight: 620;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  max-width: 70ch;
   overflow-wrap: anywhere;
-  text-wrap: balance;
   outline: 0;
 }
 .c-prev {
-  margin-top: 14px;
+  margin-top: 6px;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.6;
@@ -328,7 +325,7 @@ code,
   display: grid;
   grid-template-columns: minmax(0, 1.44fr) minmax(390px, 1fr);
   gap: clamp(25px, 3.6vw, 60px);
-  margin-top: 26px;
+  margin-top: 20px;
 }
 .c-grid,
 .c-analysis {
@@ -340,16 +337,14 @@ code,
 }
 .c-label {
   color: var(--ink);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 620;
-  letter-spacing: -0.012em;
   gap: 12px;
 }
 .c-label > :last-child {
   font-size: 12px;
   font-weight: 430;
   color: var(--muted);
-  letter-spacing: 0;
 }
 .c-label > .row {
   flex-wrap: wrap;
@@ -357,34 +352,33 @@ code,
 }
 #active-model {
   color: var(--accent);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 510;
   padding-left: 12px;
   border-left: 1px solid var(--line);
 }
 .c-text {
-  font: 400 17px/1.8 var(--sans);
+  font-size: 15px;
+  line-height: 1.7;
   min-width: 0;
-  margin: 15px 0 19px;
-  letter-spacing: -0.012em;
+  margin: 10px 0 14px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 .c-text code,
 #modal-text code {
-  font-size: 0.85em;
+  font-size: max(12px, 0.87em);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   background: var(--faint);
   padding: 1px 4px;
   border-radius: 3px;
-  letter-spacing: 0;
 }
 .c-cite {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  font: 500 11px/1 var(--mono);
+  font: 500 12px/1 var(--mono);
   vertical-align: super;
   min-width: 19px;
   min-height: 18px;
@@ -393,12 +387,13 @@ code,
   border-radius: 3px;
   margin-inline: 2px;
 }
-.c-cite:hover {
+.c-cite:hover,
+.c-cite.linked {
   background: var(--accent);
-  color: var(--paper);
+  color: var(--bg);
 }
 .c-score {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted);
   gap: 9px;
   flex-wrap: wrap;
@@ -452,7 +447,7 @@ code,
 }
 .c-file small,
 .c-file code {
-  font: 11.5px var(--mono);
+  font: 12px var(--mono);
   color: var(--muted);
 }
 .c-file svg {
@@ -463,20 +458,17 @@ code,
 }
 .c-file.labelled svg:first-of-type {
   display: block;
-  color: var(--accent);
+  color: var(--ok);
 }
 .c-file.labelled svg:last-of-type {
   display: none;
 }
-.c-file.labelled,
+.c-file.labelled {
+  font-weight: 600;
+}
 .c-step[aria-pressed="true"] {
   background: var(--wash);
-  color: var(--deep);
-  font-weight: 570;
-}
-.c-file.labelled code,
-.c-file.labelled small {
-  color: var(--accent);
+  font-weight: 600;
 }
 .c-file:hover,
 .c-step:hover,
@@ -485,16 +477,10 @@ code,
   color: var(--accent);
 }
 .c-file.linked {
-  box-shadow: inset 2px 0 var(--accent);
-  color: var(--deep);
   background: var(--wash);
 }
-.c-cite.linked {
-  color: var(--paper);
-  background: var(--accent);
-}
 #hit {
-  color: var(--accent);
+  color: var(--ok);
 }
 #hit.missed {
   color: var(--warn);
@@ -528,9 +514,9 @@ code,
   width: 100%;
 }
 .stage-legend {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
-  margin: 18px 0 7px;
+  margin: 12px 0 6px;
 }
 .stage-legend :first-child,
 .stage-legend :nth-child(2),
@@ -538,25 +524,15 @@ code,
   text-align: left;
 }
 .c-step {
-  min-height: 43px;
+  min-height: 38px;
   border-top: 1px solid var(--hair);
-  font-size: 12px;
-  position: relative;
+  font-size: 13px;
 }
 .c-step:last-child {
   border-bottom: 1px solid var(--hair);
 }
-.c-step[aria-pressed="true"]::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--accent);
-}
 .c-step small {
-  font: 10px var(--mono);
+  font-size: 12px;
   color: var(--muted);
 }
 .c-step .row {
@@ -570,7 +546,7 @@ code,
 }
 .c-track b {
   font-weight: 500;
-  font-size: 11.5px;
+  font-size: 12px;
   white-space: nowrap;
 }
 .c-marks {
@@ -589,8 +565,7 @@ code,
 }
 .stage-score,
 .stage-time {
-  font: 11.5px var(--mono);
-  letter-spacing: -0.02em;
+  font: 12px var(--mono);
 }
 .c-bars {
   margin: 12px 0 14px;
@@ -637,7 +612,7 @@ code,
   font-size: 12px;
   font-weight: 550;
   min-height: 30px;
-  color: var(--accent);
+  color: var(--ok);
   gap: 4px;
 }
 #c-loss {
@@ -649,7 +624,7 @@ code,
 }
 .c-jump small {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 .appfoot {
   font-size: 12px;
@@ -670,17 +645,17 @@ dialog {
   min-height: 130px;
   padding: 0;
   border: 1px solid var(--line);
-  box-shadow: 0 25px 70px #10181430;
+  box-shadow: 0 8px 28px #0000002e;
   background: var(--panel);
   color: var(--ink);
-  border-radius: 9px;
+  border-radius: 6px;
   overflow: hidden;
 }
 dialog:has(.compare-grid) {
   width: min(1020px, 94vw);
 }
 dialog::backdrop {
-  background: #09191660;
+  background: #00000059;
 }
 dialog header {
   display: flex;
@@ -690,11 +665,11 @@ dialog header {
   border-bottom: 1px solid var(--hair);
 }
 dialog header h2 {
-  font: 500 22px/1.3 var(--serif);
-  letter-spacing: -0.02em;
+  font-size: 16px;
+  font-weight: 620;
 }
 #modal-text {
-  max-height: calc(88dvh - 68px);
+  max-height: calc(88dvh - 64px);
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 20px 25px 25px;
@@ -723,11 +698,10 @@ dialog header h2 {
 #modal-text pre {
   font: 12px/1.6 var(--mono);
   background: var(--faint);
-  border-radius: 5px;
+  border-radius: 4px;
 }
 #modal-text blockquote {
-  border-left: 2px solid var(--accent);
-  background: var(--wash);
+  border-left: 2px solid var(--line);
   font-size: 13px;
 }
 .cq-search {
@@ -735,7 +709,7 @@ dialog header h2 {
   align-items: center;
   gap: 8px;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 4px;
   padding: 0 11px;
   color: var(--muted);
 }
@@ -793,16 +767,18 @@ dialog header h2 {
 }
 #q-list small,
 #q-list .mono {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 #q-list p {
   padding: 16px 0;
 }
 #modal-text .compare-question {
-  font: normal 22px/1.34 var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
   color: var(--ink);
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 .compare-grid {
   display: grid;
@@ -819,7 +795,7 @@ dialog header h2 {
   padding: 8px 10px;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 4px;
 }
 .compare-metrics {
   display: grid;
@@ -834,11 +810,10 @@ dialog header h2 {
 .compare-metrics strong {
   display: block;
   font: 500 13px/1.9 var(--mono);
-  color: var(--accent);
+  color: var(--ink);
 }
 .compare-grid .c-text {
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 14px;
 }
 .compare-sources {
   padding-left: 20px;
@@ -850,7 +825,7 @@ dialog header h2 {
   padding: 3px;
 }
 .compare-sources .labelled {
-  color: var(--accent);
+  color: var(--ok);
 }
 .compare-sources li:focus {
   outline: 1px solid var(--accent);
@@ -896,14 +871,8 @@ dialog header h2 {
   .c-analysis {
     padding-left: 28px;
   }
-  .c-text {
-    font-size: 16px;
-  }
   .c-step small {
     display: none;
-  }
-  .c-grid .c-score {
-    font-size: 12px;
   }
   .stage-legend,
   .c-step {
@@ -957,59 +926,25 @@ dialog header h2 {
   .c-marks i {
     width: 6px;
   }
-  .c-heading {
-    padding-top: 14px;
-  }
   .navend {
     gap: 16px;
   }
   .c-score {
     gap: 8px;
   }
-  .brand span {
-    font-size: 12px;
-  }
 }
 @media (max-width: 735px) {
   .inner {
     width: calc(100% - 38px);
   }
-  .headrow > .inner {
-    min-height: 60px;
-  }
-  .brand {
-    font-size: 23px;
-    gap: 6px;
-  }
-  .brand svg {
-    width: 26px;
-    height: 26px;
-  }
-  .brand span {
-    padding-left: 12px;
-    margin-left: 6px;
-  }
   .navend {
-    font-size: 12px;
     gap: 12px;
   }
   .controls {
     padding-left: 9px;
   }
   .index-bar {
-    margin-top: 20px;
     gap: 10px;
-  }
-  .c-tag,
-  .c-browse #q-browser,
-  #q-position {
-    font-size: 11.5px;
-  }
-  .c-tag {
-    gap: 8px;
-  }
-  .c-tag > * + *::before {
-    margin-right: 8px;
   }
   #q-browser {
     padding: 5px 9px;
@@ -1019,19 +954,10 @@ dialog header h2 {
     display: none;
   }
   #question {
-    font-size: 32px;
-    letter-spacing: -0.025em;
-  }
-  .c-heading {
-    padding-bottom: 22px;
-  }
-  .c-prev {
-    font-size: 12.5px;
-    margin-top: 9px;
+    font-size: 20px;
   }
   .appfoot {
     flex-wrap: wrap;
-    font-size: 11px;
     padding-bottom: 16px;
     margin-top: 22px;
   }
@@ -1040,18 +966,12 @@ dialog header h2 {
     gap: 5px;
     grid-template-columns: 19px minmax(0, 1fr) auto 17px;
   }
-  .c-file small {
-    font-size: 10.5px;
-  }
   .compare-grid {
     grid-template-columns: 1fr;
     gap: 24px;
   }
   dialog header {
     padding: 10px 14px;
-  }
-  dialog header h2 {
-    font-size: 20px;
   }
   #modal-text {
     padding: 15px 14px;
@@ -1061,7 +981,6 @@ dialog header h2 {
     gap: 3px;
   }
   #q-cats button {
-    font-size: 11.5px;
     padding: 6px;
   }
   #q-list button {
@@ -1089,9 +1008,6 @@ dialog header h2 {
   .controls::before {
     display: none;
   }
-  .brand span {
-    font-size: 12px;
-  }
   .c-browse {
     justify-content: space-between;
     width: 100%;
@@ -1104,33 +1020,17 @@ dialog header h2 {
     flex-direction: column-reverse;
     align-items: flex-start;
     margin-top: 14px;
-    gap: 20px;
+    gap: 16px;
   }
   .c-heading {
     padding-top: 8px;
-    padding-bottom: 17px;
-  }
-  #question {
-    font-size: clamp(27px, 7vw, 33px);
-    line-height: 1.16;
+    padding-bottom: 14px;
   }
   .c-report {
-    margin-top: 18px;
+    margin-top: 16px;
   }
   .c-score .c-dots i {
     width: 9px;
-  }
-  .c-text {
-    font-size: 15.5px;
-    line-height: 1.7;
-    margin: 10px 0 11px;
-  }
-  .c-label {
-    font-size: 14px;
-  }
-  .c-label > :last-child,
-  #active-model {
-    font-size: 11.5px;
   }
   .c-step small {
     display: none;
@@ -1148,18 +1048,11 @@ dialog header h2 {
     gap: 4px;
   }
   .c-step {
-    font-size: 11.5px;
+    font-size: 12px;
     min-height: 42px;
-  }
-  .stage-score,
-  .stage-time {
-    font-size: 11px;
   }
   .c-track {
     gap: 6px;
-  }
-  .c-track b {
-    font-size: 11px;
   }
   .c-jump small {
     flex-basis: 100%;
@@ -1177,8 +1070,6 @@ dialog header h2 {
   .c-rate {
     min-height: 34px;
   }
-}
-@media (max-width: 605px) {
   .headrow:not(:has(.server:not([hidden]))) > .inner {
     padding-block: 8px;
     min-height: 56px;
@@ -1191,9 +1082,8 @@ dialog header h2 {
     gap: 0;
   }
   .headrow:not(:has(.server:not([hidden]))) .brand span {
-    font-size: 11.5px;
     padding-left: 8px;
-    margin-left: 3px;
+    margin-left: 0;
   }
 }
 @media (max-width: 364px) {
@@ -1213,27 +1103,11 @@ dialog header h2 {
     grid-template-columns: 1.3fr 0.76fr 0.38fr 0.83fr;
     gap: 3px;
   }
-  .stage-time,
-  .stage-score {
-    font-size: 10px;
-  }
   .c-marks {
     display: none;
   }
   .c-rate {
     grid-template-columns: 96px 1fr 50px;
-  }
-  .c-file {
-    font-size: 12px;
-  }
-  .c-file small {
-    font-size: 10px;
-  }
-  .c-cite {
-    font-size: 10px;
-  }
-  .navend {
-    gap: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1257,7 +1131,7 @@ dialog header h2 {
     <header class="headrow">
       <div class="inner spread">
         <div class="brand row">
-          <svg viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" aria-hidden="true">
             <path d="M27.5 7A13 13 0 1 0 27.5 25" stroke="currentColor" stroke-width="2.6" />
             <path d="M24 10.4A8.2 8.2 0 1 0 24 21.6" stroke="currentColor" stroke-width="2.6" />
             <path d="M20.5 13.8A3.5 3.5 0 1 0 20.5 18.2" stroke="currentColor" stroke-width="2.6" />
@@ -1449,7 +1323,7 @@ dialog header h2 {
           </section>
           <section class="c-bottom" data-label="Overall document retrieval">
             <div class="c-label spread">
-              <strong data-text="Document Hit@5"></strong>
+              <span data-text="Document Hit@5"></span>
               <span id="size"></span>
             </div>
             <div class="c-bars" id="rates"></div>
@@ -1750,7 +1624,7 @@ const cards = names.map((_, i) => {
     stage = i;
     renderStage();
   };
-  card.querySelector("small").textContent = String(i + 1).padStart(2, "0");
+  card.querySelector("small").textContent = i + 1;
   $("stages").append(card);
   $("rates").append(rate);
   return { card, rate };

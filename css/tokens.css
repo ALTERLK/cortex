@@ -4,10 +4,9 @@
  * library on the left, the conversation in the middle, the evidence for
  * the selected answer on the right.
  *
- * Colour carries meaning in one place only: the three retrieval signals.
- * Dense (embedding) rank, sparse (BM25) rank, and the rerank score each
- * have a hue, used wherever that signal appears. Everything else is a
- * paper tone with an ink-green accent.
+ * Dense (embedding) rank, sparse (BM25) rank and the rerank score each
+ * have a hue, used wherever that signal appears. Green, amber and red
+ * report status. Everything else is neutral grey with a plum accent.
  *
  * Every colour is declared here on :root (light values) and redefined for
  * dark. Component CSS only ever reads tokens, so both themes stay in sync.
@@ -30,61 +29,57 @@
   color-scheme: light;
 
   /* surfaces */
-  --bg: #faf9f5;
-  --surface: #fffefa;
-  --surface-2: #efefe9;
-  --surface-3: #e4e7df;
-  --overlay: rgba(250, 249, 245, 0.82);
-  --border: #d8dcd4;
-  --border-strong: #b9c3b9;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f1f1f3;
+  --surface-3: #e4e4e7;
+  --side: #f7f7f8;
+  --border: #dedee2;
+  --border-strong: #c0c0c7;
 
   /* text */
-  --text: #202e2a;
-  --text-2: #515d59;
-  --text-3: #606a66;
+  --text: #1f1f22;
+  --text-2: #4d4e54;
+  --text-3: #62636a;
 
   /* accent */
-  --accent: #135e51;
-  --accent-hover: #114438;
-  --accent-contrast: #fffefa;
-  --accent-soft: rgba(21, 99, 81, 0.10);
-  --accent-ring: rgba(21, 99, 81, 0.35);
+  --accent: #8a2d63;
+  --accent-hover: #6f2450;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(138, 45, 99, 0.09);
+  --accent-ring: rgba(138, 45, 99, 0.45);
 
   /* retrieval signals */
   --dense: #6a55d8;
-  --dense-soft: rgba(106, 85, 216, 0.14);
   --sparse: #935708;
-  --sparse-soft: rgba(184, 110, 6, 0.14);
-  --rerank: #096b60;
-  --rerank-soft: rgba(11, 144, 121, 0.14);
+  --rerank: #0b6a92;
+  --rerank-soft: rgba(11, 106, 146, 0.12);
 
   /* status */
-  --ok: #106942;
+  --ok: #1a7a36;
   --warn: #935708;
   --warn-soft: rgba(168, 105, 10, 0.12);
-  --err: #cc3d3d;
-  --err-soft: rgba(204, 61, 61, 0.10);
+  --err: #b92d2d;
+  --err-soft: rgba(185, 45, 45, 0.10);
 
-  --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.06);
-  --shadow-2: 0 8px 28px rgba(16, 24, 40, 0.12);
-  --glow: none;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-2: 0 6px 24px rgba(0, 0, 0, 0.14);
 
   /* type */
-  --font-title: Georgia, "Palatino Linotype", "Times New Roman", "Songti SC", SimSun, serif;
   --font-ui: "Inter", "Segoe UI Variable Text", "Segoe UI", -apple-system, "SF Pro Text",
              "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Code", "Cascadia Mono", "SF Mono", Consolas,
                "Microsoft YaHei UI", monospace;
-  --text-xs: 0.72rem;
+  --text-xs: 0.75rem;
   --text-sm: 0.8125rem;
   --text-md: 0.9375rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.75rem;
+  --text-lg: 1rem;
+  --text-xl: 1.375rem;
 
   /* shape and rhythm */
   --radius-sm: 4px;
-  --radius-md: 7px;
-  --radius-lg: 9px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -100,67 +95,61 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #171d1c;
-    --surface: #1d2523;
-    --surface-2: #26302d;
-    --surface-3: #303a36;
-    --overlay: rgba(23, 29, 28, 0.78);
-    --border: #343f3b;
-    --border-strong: #50615a;
-    --text: #eeefe7;
-    --text-2: #c1cac2;
-    --text-3: #a5b2ac;
-    --accent: #8ed5bd;
-    --accent-hover: #ade4d0;
-    --accent-contrast: #12241e;
-    --accent-soft: rgba(123, 212, 185, 0.14);
-    --accent-ring: rgba(123, 212, 185, 0.45);
+    --bg: #18181a;
+    --surface: #1f1f22;
+    --surface-2: #28282c;
+    --surface-3: #37373c;
+    --side: #1e1e21;
+    --border: #333338;
+    --border-strong: #55555c;
+    --text: #ececee;
+    --text-2: #c3c3c9;
+    --text-3: #a1a1a9;
+    --accent: #e79abf;
+    --accent-hover: #f2b8d2;
+    --accent-contrast: #2b0f1d;
+    --accent-soft: rgba(231, 154, 191, 0.15);
+    --accent-ring: rgba(231, 154, 191, 0.5);
     --dense: #a393ff;
-    --dense-soft: rgba(163, 147, 255, 0.16);
     --sparse: #f1aa52;
-    --sparse-soft: rgba(241, 170, 82, 0.15);
-    --rerank: #45d3b6;
-    --rerank-soft: rgba(69, 211, 182, 0.14);
-    --ok: #3fcf8e;
+    --rerank: #62c0ea;
+    --rerank-soft: rgba(98, 192, 234, 0.14);
+    --ok: #4cc38a;
     --warn: #f0b44e;
     --warn-soft: rgba(240, 180, 78, 0.12);
-    --err: #ff7a7a;
-    --err-soft: rgba(255, 122, 122, 0.12);
+    --err: #ff8080;
+    --err-soft: rgba(255, 128, 128, 0.12);
     --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-2: 0 12px 36px rgba(0, 0, 0, 0.5);
-    --glow: none;
+    --shadow-2: 0 6px 24px rgba(0, 0, 0, 0.45);
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #171d1c;
-  --surface: #1d2523;
-  --surface-2: #26302d;
-  --surface-3: #303a36;
-  --overlay: rgba(23, 29, 28, 0.78);
-  --border: #343f3b;
-  --border-strong: #50615a;
-  --text: #eeefe7;
-  --text-2: #c1cac2;
-  --text-3: #a5b2ac;
-  --accent: #8ed5bd;
-  --accent-hover: #ade4d0;
-  --accent-contrast: #12241e;
-  --accent-soft: rgba(123, 212, 185, 0.14);
-  --accent-ring: rgba(123, 212, 185, 0.45);
+  --bg: #18181a;
+  --surface: #1f1f22;
+  --surface-2: #28282c;
+  --surface-3: #37373c;
+  --side: #1e1e21;
+  --border: #333338;
+  --border-strong: #55555c;
+  --text: #ececee;
+  --text-2: #c3c3c9;
+  --text-3: #a1a1a9;
+  --accent: #e79abf;
+  --accent-hover: #f2b8d2;
+  --accent-contrast: #2b0f1d;
+  --accent-soft: rgba(231, 154, 191, 0.15);
+  --accent-ring: rgba(231, 154, 191, 0.5);
   --dense: #a393ff;
-  --dense-soft: rgba(163, 147, 255, 0.16);
   --sparse: #f1aa52;
-  --sparse-soft: rgba(241, 170, 82, 0.15);
-  --rerank: #45d3b6;
-  --rerank-soft: rgba(69, 211, 182, 0.14);
-  --ok: #3fcf8e;
+  --rerank: #62c0ea;
+  --rerank-soft: rgba(98, 192, 234, 0.14);
+  --ok: #4cc38a;
   --warn: #f0b44e;
   --warn-soft: rgba(240, 180, 78, 0.12);
-  --err: #ff7a7a;
-  --err-soft: rgba(255, 122, 122, 0.12);
+  --err: #ff8080;
+  --err-soft: rgba(255, 128, 128, 0.12);
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-2: 0 12px 36px rgba(0, 0, 0, 0.5);
-  --glow: none;
+  --shadow-2: 0 6px 24px rgba(0, 0, 0, 0.45);
 }
