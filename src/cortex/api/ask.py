@@ -89,10 +89,10 @@ class _Outcome:
 
     @property
     def failed(self) -> bool:
-        """True when the answer is a refusal, cites no retrieved passage, or is
-        only a citation number.
+        """True when the answer is a refusal, cites nothing or a passage that
+        does not exist, or is only a citation number.
 
-        All three are detected without an LLM call, which makes this a free
+        All of these are detected without an LLM call, which makes this a free
         signal for "the cheap pipeline did not work for this question".
         """
         return is_refusal(self.answer) or not check_citations(self.answer, self.n_sources).grounded

@@ -175,10 +175,11 @@ current 251 it sends 13% and scores 4.20 against 3.97 for RAG, but it still
 adds a call to every request and costs half as much again.
 
 **Escalate on failure instead.** Auto mode answers with RAG and hands over
-to the agent only when that answer is a refusal, cites nothing, or is only a
-citation number — conditions that need no LLM call to detect. It scored 4.39
-against the classifier's 4.20 for 13% more cost, and an answer that is not
-escalated costs exactly what RAG costs.
+to the agent only when that answer is a refusal, cites nothing or a passage
+that does not exist, or is only a citation number. None of this needs an LLM
+call to detect. This strategy scored 4.39 against the classifier's 4.20 for
+13% more cost, and an answer that is not escalated costs exactly what RAG
+costs.
 
 **Its ceiling is known, and so is its waste.** Escalation closed about 60% of
 the gap between RAG (3.97) and the agent (4.64). The remaining weak RAG

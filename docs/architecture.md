@@ -106,12 +106,13 @@ and their results appended; when it answers in text the loop ends.
 
 ### Auto mode
 
-`auto` runs single-pass RAG first. If the answer is a refusal, or cites no
-retrieved passage, the request is handed to the agent and the first pass is
-discarded. Both conditions are detected by string checks, so the common
-case costs exactly what RAG costs. A second strategy, in which one LLM call
-classifies the question before anything runs, is kept for comparison; see
-[evaluation.md](evaluation.md) for how the two measure up.
+`auto` runs single-pass RAG first. If the answer is a refusal, cites nothing
+or a passage that does not exist, or is only a citation number, the request
+is handed to the agent and the first pass is discarded. String checks detect
+all of this, so the common case costs exactly what RAG costs. A second
+strategy, in which one LLM call classifies the question before anything
+runs, is kept for comparison; see [evaluation.md](evaluation.md) for how the
+two measure up.
 
 ### Streaming
 

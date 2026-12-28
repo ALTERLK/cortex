@@ -143,7 +143,8 @@ flowchart LR
 - `rag` retrieves once and answers. Fast and cheap.
 - `agent` lets the model plan its own searches and read around a hit.
 - `auto` answers with `rag` and hands over to the agent only when that
-  answer is a refusal, cites nothing or is only a citation number.
+  answer is a refusal, cites nothing or a passage that does not exist, or
+  is only a citation number.
 
 [docs/architecture.md](docs/architecture.md) covers ingest, retrieval,
 the agent loop, streaming and the evaluation harness.

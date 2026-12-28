@@ -122,7 +122,7 @@ flowchart LR
 
 - `rag`：检索一次后直接作答，最快最省。
 - `agent`：由模型自己规划多次检索，并可以阅读命中段落的上下文。
-- `auto`：先用 `rag` 作答，只有当回答是拒答、没有任何引用，或只有一个引用编号时，才交给 Agent。
+- `auto`：先用 `rag` 作答，只有当回答是拒答、没有引用、引用了不存在的段落，或只有一个引用编号时，才交给 Agent。
 
 入库、检索、Agent 循环、流式输出和评测框架的细节见 [docs/architecture.md](docs/architecture.md)。
 

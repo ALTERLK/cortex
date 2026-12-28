@@ -48,7 +48,7 @@ class Settings(BaseSettings):
     # --- agent ---
     # How mode="auto" decides between single-shot RAG and the agent:
     # "escalate" = answer with RAG first; hand over to the agent only when
-    #              that answer is a refusal or cites nothing.
+    #              that answer is a refusal or has no valid citation.
     # "classify" = one LLM call predicts, before answering, which pipeline
     #              the question needs.
     auto_strategy: str = "escalate"
