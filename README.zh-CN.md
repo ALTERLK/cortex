@@ -77,10 +77,16 @@ uv run python scripts/fetch_corpus.py     # 可选：获取 360 篇演示语料
 uv run python scripts/ingest.py corpus    # 构建索引（首次会下载 BGE-M3，约 2.3 GB）
 ```
 
-然后启动——Windows 用 `start.bat`，macOS/Linux 用 `./start.sh`：
+然后在 Windows 上启动：
+
+```powershell
+.\start.bat
+```
+
+macOS 和 Linux 用：
 
 ```sh
-start.bat
+./start.sh
 ```
 
 启动器会依次检查密钥、索引、模型缓存和 LLM 服务是否可用，自动选择空闲端口并打开浏览器。

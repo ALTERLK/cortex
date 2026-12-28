@@ -20,6 +20,8 @@
   as history still carried its `[N]` citation markers, which pointed at the
   previous request's passages. They are now stripped before the history is
   forwarded.
+- `./start.sh` failed with "permission denied" because the file was not marked as
+  executable.
 
 ### Changed
 - The example questions on the welcome screen follow the interface language, so the

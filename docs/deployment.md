@@ -11,9 +11,16 @@ Three ways to run Cortex, from simplest to most exposed.
 
 ## Local launcher
 
+On Windows, double-click `start.bat` or run it in a terminal:
+
+```powershell
+.\start.bat
+```
+
+On macOS and Linux:
+
 ```sh
-start.bat            # Windows: double-click, or run in a terminal
-./start.sh           # macOS / Linux
+./start.sh
 ```
 
 Both run `scripts/demo.py`, which checks the setup before starting:

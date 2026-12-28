@@ -93,10 +93,16 @@ uv run python scripts/fetch_corpus.py     # optional: fetch the 360-document dem
 uv run python scripts/ingest.py corpus    # build the index (downloads BGE-M3, ~2.3 GB, once)
 ```
 
-Then start it — `start.bat` on Windows, `./start.sh` on macOS/Linux:
+Then start it on Windows:
+
+```powershell
+.\start.bat
+```
+
+or on macOS and Linux:
 
 ```sh
-start.bat
+./start.sh
 ```
 
 The launcher checks the key, the index, the model cache and the provider,
