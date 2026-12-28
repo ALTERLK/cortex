@@ -19,7 +19,10 @@ const events = [
   ["step",{kind:"llm",name:"answer",ms:600,input_tokens:1000,output_tokens:10}],
   ["answer",{text:"Answer [1]"}], ["done",done],
 ];
-const stream = events.map(([name,data]) => "event: "+name+"\ndata: "+JSON.stringify(data)+"\n\n").join("");
+const sse = list => list.map(([name,data]) => "event: "+name+"\ndata: "+JSON.stringify(data)+"\n\n").join("");
+// The server marks a reply without text as not grounded, although its citation number is valid.
+const bare = [["sources",sources], ["answer",{text:"[1]"}],
+  ["done",{...done, citations:{cited:[1],invalid:[],grounded:false}}]];
 
 test("chat, evidence and timing waterfall work offline", {timeout:20000}, async ctx => {
   const browser = await chromium.launch({channel:"chrome",headless:true});
@@ -31,12 +34,14 @@ test("chat, evidence and timing waterfall work offline", {timeout:20000}, async 
   let release;
   const blocked = new Promise(resolve => { release = resolve; });
   let received;
+  let asked = 0;
   const request = new Promise(resolve => { received = resolve; });
   await page.route("**/*", route => {
     const path = new URL(route.request().url()).pathname;
     if (path === "/ask/stream") {
       received();
-      return blocked.then(() => route.fulfill({contentType:"text/event-stream",body:stream}));
+      const body = sse(asked++ ? bare : events);
+      return blocked.then(() => route.fulfill({contentType:"text/event-stream",body}));
     }
     if (path === "/stats") return route.fulfill({json:{version:"1",llm_model:"mock",documents:2,chunks:2,retrieval_mode:"hybrid"}});
     if (path === "/documents") return route.fulfill({json:{documents:[]}});
@@ -92,6 +97,14 @@ test("chat, evidence and timing waterfall work offline", {timeout:20000}, async 
   await find(".unused.focus").waitFor();
   assert.equal(await page.locator(".app.inspector-open").count(),1);
   await find(".icon-btn").click();
+  const label = page.locator(".verify").last();
+  assert.equal(await label.getAttribute("class"),"verify ok");
+  await page.fill("#question","again");
+  await page.press("#question","Enter");
+  await page.locator(".verify.warn").waitFor();
+  assert.equal(await label.textContent(),"只有引用编号，没有回答");
+  await page.evaluate(async()=> (await import("/static/js/i18n.js")).setLang("en"));
+  assert.equal(await label.textContent(),"only a citation, no answer");
   assert.deepEqual(errors,[]);
 });
 
