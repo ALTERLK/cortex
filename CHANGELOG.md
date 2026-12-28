@@ -3,8 +3,8 @@
 ## Unreleased
 
 ### Added
-- **A 251-question evaluation set** with verbatim evidence for every answerable
-  question, 95% bootstrap intervals and a blind check of 40 scores by a second model.
+- **A 251-question evaluation set** with verbatim evidence for the 156 new answerable
+  questions, 95% bootstrap intervals and a blind check of 40 scores by a second model.
 - **Retrieval lab**: step through the four retrieval stages for each benchmark
   question and compare what each one ranked first.
 - The evidence panel is rewritten in React and TypeScript. The bundle is checked

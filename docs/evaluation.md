@@ -49,7 +49,7 @@ are checked by `build.py`, and a failed check stops the build.
 
 | Rule | Checked by |
 |---|---|
-| Every answerable question has `evidence`: one or more verbatim quotes, each tagged with its source document. The quote must appear in that document, ignoring whitespace. PDFs are matched against the text the ingest loader extracts. | `build.py` |
+| Every new answerable question has `evidence`: one or more verbatim quotes, each tagged with its source document. The quote must appear in that document, ignoring whitespace. PDFs are matched against the text the ingest loader extracts. | `build.py` |
 | Every evidence source is listed in `expected_sources`, and every expected source exists in the corpus. | `build.py` |
 | The section heading of every Markdown quote is derived from where the quote sits in the document and stored with it, so a reviewer can find the paragraph. | `build.py` |
 | No question repeats a v1 question or another new one (compared after normalising case and whitespace). | `build.py` |
@@ -140,9 +140,9 @@ Auto classify-first gained +0.23 [+0.10, +0.36] points.
 ## Replies without text
 
 In 29 of the 2,259 recorded answers the model returned a citation such as
-`[1]` and nothing else. The judge scored all of them 1 out of 5, but the
-citation check only looked at the numbers and accepted them. In escalate mode
-that meant five of them were returned instead of going to the agent.
+`[1]` and nothing else. All of them scored 1 out of 5, but the citation check
+only looked at the numbers and accepted them. In escalate mode that meant
+five of them were returned instead of going to the agent.
 
 | Run | Replies without text | Correctness | Correctness of the other answers |
 | --- | ---: | ---: | ---: |
@@ -233,7 +233,7 @@ attacker who adapts.
   particular. The changes are general behaviours rather than answers to
   specific questions, but there is no held-out set to prove it.
 - **Latency is indicative.** Runs were executed on a laptop, several at a
-  time. The ten-second cost of reranking is real; small differences between
+  time. The nine-second cost of reranking is real; small differences between
   modes are not.
 - **One corpus.** Technical documentation with clear headings is friendly to
   chunking and retrieval. Results on messier documents would be lower.

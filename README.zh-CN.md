@@ -6,7 +6,7 @@
 
 [English](README.md) · **简体中文**
 
-Cortex 用你自己的文档回答问题，并列出每个回答依据的原文、原文在各检索步骤中的排名和这次回答的成本。检索、Agent 循环和评测框架直接调用 LLM API，没有使用现成的 RAG 或 Agent 框架。
+Cortex 用你自己的文档回答问题，并列出每个回答依据的原文、原文在各检索步骤中的排名和这次回答的成本。检索、Agent 循环和评测框架都是项目自己的代码，没有使用现成的 RAG 或 Agent 框架。
 
 [检索实验室](https://alterlk.github.io/cortex/)可以在浏览器里回放 251 道评测题，逐步对比每一步排在最前的文档。例如[这道追问](https://alterlk.github.io/cortex/#q=u044&stage=1)只用向量检索时，前五条结果里没有标注的那篇指南；[加入重排和问题改写](https://alterlk.github.io/cortex/#q=u044&stage=4)后，它排到了第一。[下一题](https://alterlk.github.io/cortex/#q=u045&stage=4)恰好相反，改写后反而没找到。另外还有[问答回放](https://alterlk.github.io/cortex/chat.html)和[评测结果](https://alterlk.github.io/cortex/eval.html)。想用自己的文件提问，请[在本地运行](#快速开始)。
 
@@ -180,10 +180,10 @@ uv run python scripts/check_mcp.py     # 一次真实的 stdio 往返测试
 
 - 201 道可回答题由生成答案的同一个模型评分，可能存在偏差。其余 50 道题通过规则判断拒答是否正确。
 - Agent 的最终回答不是逐字流式输出的。
-- 重排在 CPU 上每次查询约增加 10 秒，默认关闭。
+- 重排在 CPU 上每次查询约增加 9 秒，默认关闭。
 - 仅支持单进程：索引、限流计数和任务表都在本地。
 - Docker 镜像和 Hugging Face Space 尚未经过实际测试。
 
 ## 许可证
 
-[MIT](LICENSE)
+代码使用 [MIT 许可证](LICENSE)。评测集里的短引文来自 FastAPI 和 uv 的文档以及四篇论文，沿用各自的许可条款。

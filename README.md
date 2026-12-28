@@ -7,8 +7,8 @@
 **English** · [简体中文](README.zh-CN.md)
 
 Cortex answers questions about your own documents and shows the passages behind each answer: where
-they ranked in every retrieval step and what the answer cost. The retrieval code, agent loop and
-evaluation harness call the LLM API directly, without a RAG or agent framework.
+they ranked in every retrieval step and what the answer cost. Retrieval, the agent loop and the
+evaluation harness are the project's own code, without a RAG or agent framework.
 
 The [retrieval lab](https://alterlk.github.io/cortex/) replays a 251-question benchmark in the browser. Pick a question and compare
 what each step ranked first. In [this follow-up](https://alterlk.github.io/cortex/#q=u044&stage=1), dense search missed the expected
@@ -203,10 +203,11 @@ with your MCP client; a project-scope [`.mcp.json`](.mcp.json) is included.
 - The answering model also grades the 201 answerable questions, which may bias scores.
   The remaining 50 questions use rule-based refusal scoring.
 - The agent's final answer is not streamed token by token.
-- Reranking adds about ten seconds per query on CPU and is off by default.
+- Reranking adds about nine seconds per query on CPU and is off by default.
 - One process only: the index, the rate limits and the job table are local.
 - The Docker image and the Hugging Face Space are still untested.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) for the code. The short quotations in the benchmark come from the
+FastAPI and uv documentation and four papers and keep their own terms.

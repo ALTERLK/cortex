@@ -186,9 +186,9 @@ the gap between RAG (3.97) and the agent (4.64). The remaining weak RAG
 answers are mostly grounded but incomplete, and nothing short of a judge can
 see that. A refusal is one of the triggers, so a correctly refused
 unanswerable question is escalated too: 50 of the 78 escalations in the
-evaluation were unanswerable questions, each paying agent prices for another
-refusal. If quality matters more than cost, use the agent. The classifier is
-kept, selectable, so the comparison can be re-run.
+evaluation were unanswerable questions, and the agent refused 48 of those at
+agent prices. If quality matters more than cost, use the agent. The
+classifier is kept, selectable, so the comparison can be re-run.
 
 ## Evaluation
 

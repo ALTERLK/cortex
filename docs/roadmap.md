@@ -44,5 +44,5 @@ Ordered by how much the evaluation says each would help.
   mostly phrasing mismatches that hybrid search and reranking already
   recover; fine-tuning costs far more than it would return here.
 - **A JavaScript framework for the whole UI.** Only the evidence panel has
-  enough state to need one, and it uses React. The other pages are plain
-  modules with no build step.
+  enough state to need one, and it uses React. The rest of the chat page and
+  the evaluation page are plain modules with no build step.
